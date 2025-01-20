@@ -36,10 +36,16 @@ const Round = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
+
+    console.log("==>revealed Postion", this.registry.get('revealedPos'));
+    console.log("==>mystery Postion", this.registry.get('mysteryPos'));
+    console.log("==>grid Value", this.registry.get('gridValue'));
+    let currentPlayer = this.game.config.firstPlayer;
+
     const Bg = this.add.image(
       200,
       400,
-      this.game.config.firstPlayer === "blue" ? "battlebluebg" : "battleredbg"
+      currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
     );
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
     const BattleBanner = this.add.image(200, 20, "battlebanner");
@@ -56,7 +62,7 @@ const Round = {
       .text(
         200,
         54,
-        this.game.config.firstPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn",
+        currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn",
         {
           fontSize: "18px",
           fontFamily: "Arial",
@@ -80,9 +86,9 @@ const Round = {
     hourlass.setScale(1.5);
 
     const caretArrow = this.add.image(
-      this.game.config.firstPlayer === "blue" ? 170 : 230,
+      currentPlayer === "blue" ? 170 : 230,
       140,
-      this.game.config.firstPlayer === "blue" ? "caretleft" : "caretright"
+      currentPlayer === "blue" ? "caretleft" : "caretright"
     );
     const player1 = this.add.image(100, 120, "player1");
     const player1Name = this.add
@@ -168,19 +174,10 @@ const Round = {
     const getRandomPosition = (min, max) =>
       Math.floor(Math.random() * (max - min + 1)) + min;
 
-    const revealedPositions = this.game.config.revealedPositions || [];
-    let mysteryTilePos = this.game.config.mysteryTilePos;
+    const revealedPositions = this.registry.get('revealedPos');
+    let mysteryTilePos = this.registry.get('mysteryPos');
+    const gridValue = this.registry.get('gridValue')
 
-    while (revealedPositions.length < 2) {
-      const randomPos = getRandomPosition(0, 15);
-      if (!revealedPositions.includes(randomPos)) {
-        revealedPositions.push(randomPos);
-      }
-    }
-
-    do {
-      mysteryTilePos = getRandomPosition(0, 15);
-    } while (revealedPositions.includes(mysteryTilePos));
     let tileIndex = 0;
 
     for (let row = 0; row < gridSize; row++) {
@@ -192,8 +189,9 @@ const Round = {
           tile = this.add
             .image(x, y, "unreveal")
             .setDisplaySize(tileSize, tileSize);
+
           this.add
-            .text(x, y, getRandomPosition(2, 5), {
+            .text(x, y, gridValue[tileIndex], {
               fontSize: "24px",
               fontFamily: "Arial",
               color: "#ffffff",
@@ -201,10 +199,12 @@ const Round = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
+
         } else if (tileIndex === mysteryTilePos) {
           tile = this.add
             .image(x, y, "mystery")
             .setDisplaySize(tileSize, tileSize);
+            
         } else {
           tile = this.add
             .image(x, y, "unreveal")
@@ -212,6 +212,7 @@ const Round = {
         }
 
         tile.setInteractive();
+        
 
         ((index) => {
           tile.on("pointerdown", () => {
@@ -219,22 +220,56 @@ const Round = {
             if (index === mysteryTilePos) {
               console.log("Mystery tile clicked!");
               tile = this.add
-                .image(x, y, this.game.config.firstPlayer==="red"?"red":"blue")
+                .image(x, y, currentPlayer==="red"?"red":"blue")
                 .setDisplaySize(tileSize, tileSize);
+                this.add
+                .text(x, y, gridValue[index], {
+                  fontSize: "24px",
+                  fontFamily: "Arial",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
             } else if (revealedPositions.includes(index)) {
               console.log("Revealed tile clicked!");
               tile = this.add
-                .image(x, y, this.game.config.firstPlayer==="red"?"red":"blue")
+                .image(x, y, currentPlayer==="red"?"red":"blue")
                 .setDisplaySize(tileSize, tileSize);
+                this.add
+                .text(x, y, gridValue[index], {
+                  fontSize: "24px",
+                  fontFamily: "Arial",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
             } else {
               console.log("Unrevealed tile clicked!");
               tile = this.add
-                .image(x, y, this.game.config.firstPlayer==="red"?"red":"blue")
+                .image(x, y, currentPlayer==="red"?"red":"blue")
                 .setDisplaySize(tileSize, tileSize);
+                this.add
+                .text(x, y, gridValue[index], {
+                  fontSize: "24px",
+                  fontFamily: "Arial",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
             }
+            currentPlayer = (currentPlayer === "red") ? "blue" : "red";
+            console.log(currentPlayer);
+            
+            turnText.setText(currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn");
+            caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
+            caretArrow.setTexture(currentPlayer === "blue" ? "caretleft" : "caretright");
+            Bg.setTexture(currentPlayer === "blue" ? "battlebluebg" : "battleredbg");
           });
         })(tileIndex);
-
+        
         tileIndex++;
       }
     }

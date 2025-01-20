@@ -135,18 +135,20 @@ const StartGame = {
 
     const getRandomPosition = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     
-    const revealedPositions = this.game.config.revealedPositions || [];
-    let mysteryTilePos = this.game.config.mysteryTilePos;
+    const revealedPositions = [];
+    let mysteryTilePos;
 
     while(revealedPositions.length < 2) {
       const randomPos = getRandomPosition(0, 15);
       if (!revealedPositions.includes(randomPos)) {
         revealedPositions.push(randomPos);
+        this.registry.set('revealedPos', revealedPositions);
       }
     }
     
     do {
       mysteryTilePos = getRandomPosition(0, 15);
+      this.registry.set('mysteryPos', mysteryTilePos);
     } while (revealedPositions.includes(mysteryTilePos));
     let tileIndex = 0;
 
@@ -157,8 +159,9 @@ const StartGame = {
         let tile;
         if (revealedPositions.includes(tileIndex)) {
           tile = this.add.image(x, y, "unreveal").setDisplaySize(tileSize, tileSize);
+          let randomValue = getRandomPosition(2, 5);
           this.add
-          .text(x, y, getRandomPosition(2, 5), {
+          .text(x, y, randomValue, {
             fontSize: "24px",
             fontFamily: "Arial",
             color: "#ffffff",
@@ -166,10 +169,13 @@ const StartGame = {
             fontWeight: "bold",
           })
           .setOrigin(0.5, 0.5);
+          this.registry.set('gridValue', [...this.registry.get('gridValue') || [], randomValue]);
         } else if(tileIndex === mysteryTilePos) {
           tile = this.add.image(x, y, "mystery").setDisplaySize(tileSize, tileSize);
+          this.registry.set('gridValue', [...this.registry.get('gridValue') || [], getRandomPosition(2, 5)]);
         } else {
           tile = this.add.image(x, y, "unreveal").setDisplaySize(tileSize, tileSize);
+          this.registry.set('gridValue', [...this.registry.get('gridValue') || [], getRandomPosition(2, 5)]);
         }
         tileIndex++;
       }

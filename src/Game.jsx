@@ -10,12 +10,6 @@ import Round from "./Home/Round";
 const Game = () => {
   const gameRef = useRef(null);
 
-  const revealedPositions = [];
-  const unRevealedPostions = [];
-  let mysteryTilePos;
-  let gridValue = []; // reserve all grid value once game started
-  let firstPlayer;
-
   useEffect(() => {
     const config = {
       type: Phaser.AUTO,
@@ -29,11 +23,11 @@ const Game = () => {
         autoCenter: Phaser.Scale.CENTER_BOTH,
       },
       //global value
-      revealedPositions: revealedPositions,
-      unRevealedPostions: unRevealedPostions,
-      mysteryTilePos: mysteryTilePos,
-      gridValue: gridValue,
-      firstPlayer: firstPlayer,
+      revealedPositions: [],
+      unRevealedPostions: [],
+      mysteryTilePos: null,
+      gridValue: [],
+      firstPlayer: null,
 
     };
 
