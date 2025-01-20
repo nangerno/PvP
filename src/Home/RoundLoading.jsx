@@ -50,7 +50,7 @@ const RoundLoading = {
     homeGif.setScale(0.43);
 
     this.add
-      .text(200, 400, `Round ${this.registry.get("currentRound")}`, {
+      .text(200, 400, `Round ${this.registry.get("currentRound") + 1}`, {
         fontSize: "28px",
         fontFamily: "Arial",
         color: "#ffffff",

@@ -55,7 +55,7 @@ const Round3 = {
       const BattleBanner = this.add.image(200, 20, "battlebanner");
       BattleBanner.setDisplaySize(this.cameras.main.width, 120);
       this.add
-        .text(200, 30, "Round 2", {
+        .text(200, 30, "Round 3", {
           fontSize: "24px",
           fontFamily: "Arial",
           color: "#ffffff",
@@ -178,20 +178,23 @@ const Round3 = {
       console.log("------red--->", this.registry.get("playerRedClickedPos"));
       const revealedPositions = this.registry.get("revealedPos");
       let mysteryTilePos = this.registry.get("mysteryPos");
+      let round2RewardPos = this.registry.get("round2RewardPos");
       const gridValue = this.registry.get("gridValue");
   
-      let round2RewardPos;
+      let trapPos;
       do {
-        round2RewardPos = getRandomPosition(0, 15);
-        this.registry.set("round2RewardPos", round2RewardPos);
+        trapPos = getRandomPosition(0, 15);
+        this.registry.set("trapPos", trapPos);
       } while (
-        revealedPositions.includes(round2RewardPos) ||
-        this.registry.get("playerBlueClickedPos").includes(round2RewardPos) ||
-        this.registry.get("playerRedClickedPos").includes(round2RewardPos) ||
-        mysteryTilePos === round2RewardPos
+        revealedPositions.includes(trapPos) ||
+        this.registry.get("playerBlueClickedPos").includes(trapPos) ||
+        this.registry.get("playerRedClickedPos").includes(trapPos) ||
+        mysteryTilePos === trapPos ||
+        round2RewardPos === trapPos
       );
-      this.registry.set("round2RewardPos", round2RewardPos);
-      console.log("==>round2RewardPos", round2RewardPos);
+      this.registry.set("trapPos", trapPos);
+      console.log("==>trapPos", trapPos);
+
       let tileIndex = 0;
   
       for (let row = 0; row < gridSize; row++) {
@@ -266,7 +269,7 @@ const Round3 = {
               totalClicked++;
               if (totalClicked == clickLimit)
                 this.time.delayedCall(2000, () => {
-                  this.registry.set("currentRound", 2);
+                  this.registry.set("currentRound", 3);
                   tile.disableInteractive();
                   this.scene.start("RoundLoading");
                 });
