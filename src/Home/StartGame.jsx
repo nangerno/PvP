@@ -30,6 +30,10 @@ const StartGame = {
       "cointail",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
+    this.load.spritesheet("home-background", "home-background.png", {
+      frameWidth: 5760 / 6,
+      frameHeight: 5400 / 10,
+    });
   },
   create: function () {
     const Bg = this.add.image(200, 400, "battlebg");
@@ -221,7 +225,57 @@ const StartGame = {
       this.time.delayedCall(4000, () => {
         coin.destroy();
         this.game.config.firstPlayer = isHeads?'blue':'red';
-        this.scene.start("Round");
+
+        this.anims.create({
+          key: "homeBackgroundAnim",
+          frames: this.anims.generateFrameNumbers("home-background", {
+            start: 0,
+            end: 59,
+          }),
+          frameRate: 30,
+          repeat: -1,
+        });
+        const homeGif = this.add
+          .sprite(200, 400, "home-background")
+          .play("homeBackgroundAnim");
+        homeGif.setScale(0.43);
+    
+        const matchingText = this.add
+          .text(200, 400, "Round 1", {
+            fontSize: "28px",
+            fontFamily: "Arial",
+            color: "#ffffff",
+            align: "center",
+          })
+          .setOrigin(0.5, 0.5);
+        this.add
+          .text(200, 430, "2 tiles are revealed.", {
+            fontSize: "20px",
+            fontFamily: "Arial",
+            color: "#ffffff",
+            align: "center",
+          })
+          .setOrigin(0.5, 0.5);
+
+        this.add
+          .text(
+            200,
+            54,
+            this.game.config.firstPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn",
+            {
+              fontSize: "18px",
+              fontFamily: "Arial",
+              color: "#ffffff",
+              align: "center",
+            }
+          )
+          .setOrigin(0.5, 0.5);
+
+        this.time.delayedCall(2000, () => {
+          this.scene.start("Round");
+        });
+
+        
       });
       
     });
