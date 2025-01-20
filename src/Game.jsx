@@ -11,7 +11,9 @@ const Game = () => {
   const gameRef = useRef(null);
 
   const revealedPositions = [];
+  const unRevealedPostions = [];
   let mysteryTilePos;
+  let gridValue = []; // reserve all grid value once game started
   let firstPlayer;
 
   useEffect(() => {
@@ -28,8 +30,11 @@ const Game = () => {
       },
       //global value
       revealedPositions: revealedPositions,
+      unRevealedPostions: unRevealedPostions,
       mysteryTilePos: mysteryTilePos,
+      gridValue: gridValue,
       firstPlayer: firstPlayer,
+
     };
 
     const game = new Phaser.Game(config);

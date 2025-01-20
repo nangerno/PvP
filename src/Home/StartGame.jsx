@@ -220,7 +220,7 @@ const StartGame = {
       });
     };
     coin.setInteractive();
-    coin.on("pointerdown", () => {
+    
       throwCoin();
       this.time.delayedCall(4000, () => {
         coin.destroy();
@@ -286,8 +286,6 @@ const StartGame = {
 
         
       });
-      
-    });
   },
   update: function () {},
 };
