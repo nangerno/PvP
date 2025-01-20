@@ -41,7 +41,8 @@ const Round = {
     console.log("==>mystery Postion", this.registry.get('mysteryPos'));
     console.log("==>grid Value", this.registry.get('gridValue'));
     let currentPlayer = this.game.config.firstPlayer;
-
+    this.registry.set('playerBlueClickedPos', []);
+    this.registry.set('playerRedClickedPos', []);
     const Bg = this.add.image(
       200,
       400,
@@ -213,62 +214,103 @@ const Round = {
 
         tile.setInteractive();
         
-
         ((index) => {
-          tile.on("pointerdown", () => {
-            console.log(`Tile clicked at index: ${index}`);
-            if (index === mysteryTilePos) {
-              console.log("Mystery tile clicked!");
-              tile = this.add
-                .image(x, y, currentPlayer==="red"?"red":"blue")
-                .setDisplaySize(tileSize, tileSize);
-                this.add
-                .text(x, y, gridValue[index], {
-                  fontSize: "24px",
-                  fontFamily: "Arial",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-            } else if (revealedPositions.includes(index)) {
-              console.log("Revealed tile clicked!");
-              tile = this.add
-                .image(x, y, currentPlayer==="red"?"red":"blue")
-                .setDisplaySize(tileSize, tileSize);
-                this.add
-                .text(x, y, gridValue[index], {
-                  fontSize: "24px",
-                  fontFamily: "Arial",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-            } else {
-              console.log("Unrevealed tile clicked!");
-              tile = this.add
-                .image(x, y, currentPlayer==="red"?"red":"blue")
-                .setDisplaySize(tileSize, tileSize);
-                this.add
-                .text(x, y, gridValue[index], {
-                  fontSize: "24px",
-                  fontFamily: "Arial",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-            }
-            currentPlayer = (currentPlayer === "red") ? "blue" : "red";
-            console.log(currentPlayer);
-            
-            turnText.setText(currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn");
-            caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
-            caretArrow.setTexture(currentPlayer === "blue" ? "caretleft" : "caretright");
-            Bg.setTexture(currentPlayer === "blue" ? "battlebluebg" : "battleredbg");
-          });
-        })(tileIndex);
+            tile.on("pointerdown", () => {
+              console.log(`Tile clicked at index: ${index}`);
+          
+              // Get the clicked player's last position
+              let lastPosition = currentPlayer === "blue" 
+              ? this.registry.get('playerBlueClickedPos').length > 0 
+                ? this.registry.get('playerBlueClickedPos').slice(-1)[0]
+                : undefined 
+              : this.registry.get('playerRedClickedPos').length > 0 
+                ? this.registry.get('playerRedClickedPos').slice(-1)[0]
+                : undefined;
+          
+              // Helper function to check if the move is valid
+              const isAdjacent = (lastPos, newPos) => {
+                const gridSize = 4; // Assuming a 4x4 grid
+                const lastRow = Math.floor(lastPos / gridSize);
+                const lastCol = lastPos % gridSize;
+                const newRow = Math.floor(newPos / gridSize);
+                const newCol = newPos % gridSize;
+          
+                // Check if the new position is adjacent to the last position (horizontal, vertical, or diagonal)
+                const rowDiff = Math.abs(lastRow - newRow);
+                const colDiff = Math.abs(lastCol - newCol);
+                return (rowDiff <= 1 && colDiff <= 1);
+              };
+          
+              // If the player hasn't clicked any tile yet, or it's their first move, allow the click
+              if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+                // Update the tile and move the player
+                if (index === mysteryTilePos) {
+                  console.log("Mystery tile clicked!");
+                  tile = this.add
+                    .image(x, y, currentPlayer === "red" ? "red" : "blue")
+                    .setDisplaySize(tileSize, tileSize);
+                  this.add
+                    .text(x, y, gridValue[index], {
+                      fontSize: "24px",
+                      fontFamily: "Arial",
+                      color: "#ffffff",
+                      align: "center",
+                      fontWeight: "bold",
+                    })
+                    .setOrigin(0.5, 0.5);
+                  currentPlayer === "blue"
+                    ? this.registry.set('playerBlueClickedPos', [...this.registry.get('playerBlueClickedPos') || [], index])
+                    : this.registry.set('playerRedClickedPos', [...this.registry.get('playerRedClickedPos') || [], index]);
+                } else if (revealedPositions.includes(index)) {
+                  console.log("Revealed tile clicked!");
+                  tile = this.add
+                    .image(x, y, currentPlayer === "red" ? "red" : "blue")
+                    .setDisplaySize(tileSize, tileSize);
+                  this.add
+                    .text(x, y, gridValue[index], {
+                      fontSize: "24px",
+                      fontFamily: "Arial",
+                      color: "#ffffff",
+                      align: "center",
+                      fontWeight: "bold",
+                    })
+                    .setOrigin(0.5, 0.5);
+                  currentPlayer === "blue"
+                    ? this.registry.set('playerBlueClickedPos', [...this.registry.get('playerBlueClickedPos') || [], index])
+                    : this.registry.set('playerRedClickedPos', [...this.registry.get('playerRedClickedPos') || [], index]);
+                } else {
+                  console.log("Unrevealed tile clicked!");
+                  tile = this.add
+                    .image(x, y, currentPlayer === "red" ? "red" : "blue")
+                    .setDisplaySize(tileSize, tileSize);
+                  this.add
+                    .text(x, y, gridValue[index], {
+                      fontSize: "24px",
+                      fontFamily: "Arial",
+                      color: "#ffffff",
+                      align: "center",
+                      fontWeight: "bold",
+                    })
+                    .setOrigin(0.5, 0.5);
+                  currentPlayer === "blue"
+                    ? this.registry.set('playerBlueClickedPos', [...this.registry.get('playerBlueClickedPos') || [], index])
+                    : this.registry.set('playerRedClickedPos', [...this.registry.get('playerRedClickedPos') || [], index]);
+                }
+          
+                // Toggle the player and update the UI
+                currentPlayer = currentPlayer === "red" ? "blue" : "red";
+                console.log(currentPlayer);
+                console.log("------blue--->", this.registry.get('playerBlueClickedPos'));
+                console.log("------red--->", this.registry.get('playerRedClickedPos'));
+                turnText.setText(currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn");
+                caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
+                caretArrow.setTexture(currentPlayer === "blue" ? "caretleft" : "caretright");
+                Bg.setTexture(currentPlayer === "blue" ? "battlebluebg" : "battleredbg");
+              } else {
+                console.log("Invalid move: Not adjacent to the last position.");
+              }
+            });
+          })(tileIndex);
         
         tileIndex++;
       }
