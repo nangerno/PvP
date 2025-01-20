@@ -219,17 +219,17 @@ const Round = {
             if (index === mysteryTilePos) {
               console.log("Mystery tile clicked!");
               tile = this.add
-                .image(x, y, "red")
+                .image(x, y, this.game.config.firstPlayer==="red"?"red":"blue")
                 .setDisplaySize(tileSize, tileSize);
             } else if (revealedPositions.includes(index)) {
               console.log("Revealed tile clicked!");
               tile = this.add
-                .image(x, y, "red")
+                .image(x, y, this.game.config.firstPlayer==="red"?"red":"blue")
                 .setDisplaySize(tileSize, tileSize);
             } else {
               console.log("Unrevealed tile clicked!");
               tile = this.add
-                .image(x, y, "red")
+                .image(x, y, this.game.config.firstPlayer==="red"?"red":"blue")
                 .setDisplaySize(tileSize, tileSize);
             }
           });
