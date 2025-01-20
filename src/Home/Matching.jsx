@@ -1,7 +1,6 @@
 const Matching = {
   key: "Matching",
   preload: function () {
-    // this.load.setPath("assets");
     const assets = [
       "bg",
       "card",

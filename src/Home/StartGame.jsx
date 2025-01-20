@@ -1,7 +1,6 @@
 const StartGame = {
   key: "StartGame",
   preload: function () {
-    // this.load.setPath("assets");
     const assets = [
       "bg",
       "card",
@@ -133,22 +132,23 @@ const StartGame = {
     const startY = 300;
     const spacing = 10;
 
-    const getRandomPosition = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-    
+    const getRandomPosition = (min, max) =>
+      Math.floor(Math.random() * (max - min + 1)) + min;
+
     const revealedPositions = [];
     let mysteryTilePos;
 
-    while(revealedPositions.length < 2) {
+    while (revealedPositions.length < 2) {
       const randomPos = getRandomPosition(0, 15);
       if (!revealedPositions.includes(randomPos)) {
         revealedPositions.push(randomPos);
-        this.registry.set('revealedPos', revealedPositions);
+        this.registry.set("revealedPos", revealedPositions);
       }
     }
-    
+
     do {
       mysteryTilePos = getRandomPosition(0, 15);
-      this.registry.set('mysteryPos', mysteryTilePos);
+      this.registry.set("mysteryPos", mysteryTilePos);
     } while (revealedPositions.includes(mysteryTilePos));
     let tileIndex = 0;
 
@@ -158,29 +158,45 @@ const StartGame = {
         const y = startY + row * (tileSize + spacing);
         let tile;
         if (revealedPositions.includes(tileIndex)) {
-          tile = this.add.image(x, y, "unreveal").setDisplaySize(tileSize, tileSize);
+          tile = this.add
+            .image(x, y, "unreveal")
+            .setDisplaySize(tileSize, tileSize);
           let randomValue = getRandomPosition(2, 5);
           this.add
-          .text(x, y, randomValue, {
-            fontSize: "24px",
-            fontFamily: "Arial",
-            color: "#ffffff",
-            align: "center",
-            fontWeight: "bold",
-          })
-          .setOrigin(0.5, 0.5);
-          this.registry.set('gridValue', [...this.registry.get('gridValue') || [], randomValue]);
-        } else if(tileIndex === mysteryTilePos) {
-          tile = this.add.image(x, y, "mystery").setDisplaySize(tileSize, tileSize);
-          this.registry.set('gridValue', [...this.registry.get('gridValue') || [], getRandomPosition(2, 5)]);
+            .text(x, y, randomValue, {
+              fontSize: "24px",
+              fontFamily: "Arial",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
+          this.registry.set("gridValue", [
+            ...(this.registry.get("gridValue") || []),
+            randomValue,
+          ]);
+        } else if (tileIndex === mysteryTilePos) {
+          tile = this.add
+            .image(x, y, "mystery")
+            .setDisplaySize(tileSize, tileSize);
+          this.registry.set("gridValue", [
+            ...(this.registry.get("gridValue") || []),
+            getRandomPosition(2, 5),
+          ]);
         } else {
-          tile = this.add.image(x, y, "unreveal").setDisplaySize(tileSize, tileSize);
-          this.registry.set('gridValue', [...this.registry.get('gridValue') || [], getRandomPosition(2, 5)]);
+          tile = this.add
+            .image(x, y, "unreveal")
+            .setDisplaySize(tileSize, tileSize);
+          this.registry.set("gridValue", [
+            ...(this.registry.get("gridValue") || []),
+            getRandomPosition(2, 5),
+          ]);
         }
         tileIndex++;
       }
-
     }
+    
+
     const centerX = this.cameras.main.width / 2;
     const centerY = this.cameras.main.height / 2;
     const coin = this.add.sprite(centerX, centerY, "coinhead");
@@ -188,8 +204,8 @@ const StartGame = {
     const throwCoin = () => {
       this.tweens.add({
         targets: coin,
-        scale: 3,
-        angle: 1080,
+        scale: 2,
+        angle: 360,
         duration: 1500,
         ease: "Cubic.easeOut",
         onComplete: () => {
@@ -205,73 +221,82 @@ const StartGame = {
           
         },
       });
-    };
-    
-      throwCoin();
-      this.time.delayedCall(4000, () => {
-        coin.destroy();
-        this.game.config.firstPlayer = isHeads?'blue':'red';
-
-        this.anims.create({
-          key: "homeBackgroundAnim",
-          frames: this.anims.generateFrameNumbers("home-background", {
-            start: 0,
-            end: 59,
-          }),
-          frameRate: 30,
-          repeat: -1,
-        });
-        const homeGif = this.add
-          .sprite(200, 400, "home-background")
-          .play("homeBackgroundAnim");
-        homeGif.setScale(0.43);
-    
-        const matchingText = this.add
-          .text(200, 400, "Round 1", {
-            fontSize: "28px",
-            fontFamily: "Arial",
-            color: "#ffffff",
-            align: "center",
-          })
-          .setOrigin(0.5, 0.5);
-        this.add
-          .text(200, 430, "2 tiles are revealed.", {
-            fontSize: "20px",
-            fontFamily: "Arial",
-            color: "#ffffff",
-            align: "center",
-          })
-          .setOrigin(0.5, 0.5);
-
-        this.add
-          .text(
-            200,
-            54,
-            this.game.config.firstPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn",
-            {
-              fontSize: "18px",
-              fontFamily: "Arial",
-              color: "#ffffff",
-              align: "center",
-            }
-          )
-          .setOrigin(0.5, 0.5);
-        
-          this.add
-          .text(200, 210, "It's your turn!", {
-            fontSize: "24px",
-            fontFamily: "Arial",
-            color: "#ffffff",
-            align: "center",
-          })
-          .setOrigin(0.5, 0.5);
-
-        this.time.delayedCall(2000, () => {
-          this.scene.start("Round");
-        });
-
-        
+    }
+    throwCoin();
+    this.game.config.firstPlayer = isHeads ? "blue" : "red";
+    this.time.delayedCall(2000, () => {
+      this.add
+      .text(200, 210, isHeads?"You flipped Heads!":"You flipped Tails!", {
+        fontSize: "24px",
+        fontFamily: "Arial",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+    })
+    this.time.delayedCall(4000, () => {
+      coin.destroy();
+  
+      this.anims.create({
+        key: "homeBackgroundAnim",
+        frames: this.anims.generateFrameNumbers("home-background", {
+          start: 0,
+          end: 59,
+        }),
+        frameRate: 30,
+        repeat: -1,
       });
+      const homeGif = this.add
+        .sprite(200, 400, "home-background")
+        .play("homeBackgroundAnim");
+      homeGif.setScale(0.43);
+
+      const matchingText = this.add
+        .text(200, 400, "Round 1", {
+          fontSize: "28px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+      this.add
+        .text(200, 430, "2 tiles are revealed.", {
+          fontSize: "20px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+
+      this.add
+        .text(
+          200,
+          54,
+          this.game.config.firstPlayer === "blue"
+            ? "Mark's Turn"
+            : "Lily’s Turn",
+          {
+            fontSize: "18px",
+            fontFamily: "Arial",
+            color: "#ffffff",
+            align: "center",
+          }
+        )
+        .setOrigin(0.5, 0.5);
+
+      // this.add
+      //   .text(200, 210, "It's your turn!", {
+      //     fontSize: "24px",
+      //     fontFamily: "Arial",
+      //     color: "#ffffff",
+      //     align: "center",
+      //   })
+      //   .setOrigin(0.5, 0.5);
+
+      this.time.delayedCall(2000, () => {
+        this.scene.start("Round1");
+      });
+    });
   },
   update: function () {},
 };

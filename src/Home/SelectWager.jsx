@@ -1,7 +1,6 @@
 const SelectWager = {
   key: "SelectWager",
   preload: function () {
-    // this.load.setPath("assets");
     const assets = [
       "bg",
       "card",
@@ -155,6 +154,7 @@ const SelectWager = {
     });
     LogoText.setOrigin(0.5, 0.5);
 
+    // Main menu
     const menuBackground = this.add.image(200, 770, "menu");
     menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);
     const menuContainer = this.add.container(200, 770);
@@ -171,6 +171,7 @@ const SelectWager = {
         console.log(`menu ${i + 1} clicked!`);
       });
       menuContainer.add(icon);
+      
     }
   },
   update: function () {},

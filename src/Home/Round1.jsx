@@ -1,7 +1,6 @@
-const Round = {
-  key: "Round",
+const Round1 = {
+  key: "Round1",
   preload: function () {
-    // this.load.setPath("assets");
     const assets = [
       "bg",
       "card",
@@ -32,6 +31,7 @@ const Round = {
       "cointail",
       "caretleft",
       "caretright",
+      "roundmystery",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -40,15 +40,19 @@ const Round = {
     console.log("==>revealed Postion", this.registry.get('revealedPos'));
     console.log("==>mystery Postion", this.registry.get('mysteryPos'));
     console.log("==>grid Value", this.registry.get('gridValue'));
+
     let currentPlayer = this.game.config.firstPlayer;
+
     this.registry.set('playerBlueClickedPos', []);
     this.registry.set('playerRedClickedPos', []);
+
     const Bg = this.add.image(
       200,
       400,
       currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
     );
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
+
     const BattleBanner = this.add.image(200, 20, "battlebanner");
     BattleBanner.setDisplaySize(this.cameras.main.width, 120);
     this.add
@@ -166,21 +170,22 @@ const Round = {
     );
     BattleFooter.setDisplaySize(this.cameras.main.width, 120);
 
+
+    // Round 1 Logic here
+
     const tileSize = 60;
     const gridSize = 4;
     const startX = 90;
     const startY = 300;
     const spacing = 10;
-
-    const getRandomPosition = (min, max) =>
-      Math.floor(Math.random() * (max - min + 1)) + min;
+    const clickLimit = 2;
 
     const revealedPositions = this.registry.get('revealedPos');
-    let mysteryTilePos = this.registry.get('mysteryPos');
-    const gridValue = this.registry.get('gridValue')
+    const mysteryTilePos = this.registry.get('mysteryPos');
+    const gridValue = this.registry.get('gridValue');
 
     let tileIndex = 0;
-
+    let totalClicked = 0;
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -203,7 +208,7 @@ const Round = {
 
         } else if (tileIndex === mysteryTilePos) {
           tile = this.add
-            .image(x, y, "mystery")
+            .image(x, y, "roundmystery")
             .setDisplaySize(tileSize, tileSize);
             
         } else {
@@ -217,7 +222,11 @@ const Round = {
         ((index) => {
             tile.on("pointerdown", () => {
               console.log(`Tile clicked at index: ${index}`);
-          
+              totalClicked++;
+              if(totalClicked == clickLimit) this.time.delayedCall(2000, () => {
+                this.scene.start("RoundLoading");
+              });
+
               // Get the clicked player's last position
               let lastPosition = currentPlayer === "blue" 
               ? this.registry.get('playerBlueClickedPos').length > 0 
@@ -227,23 +236,18 @@ const Round = {
                 ? this.registry.get('playerRedClickedPos').slice(-1)[0]
                 : undefined;
           
-              // Helper function to check if the move is valid
               const isAdjacent = (lastPos, newPos) => {
-                const gridSize = 4; // Assuming a 4x4 grid
                 const lastRow = Math.floor(lastPos / gridSize);
                 const lastCol = lastPos % gridSize;
                 const newRow = Math.floor(newPos / gridSize);
                 const newCol = newPos % gridSize;
           
-                // Check if the new position is adjacent to the last position (horizontal, vertical, or diagonal)
                 const rowDiff = Math.abs(lastRow - newRow);
                 const colDiff = Math.abs(lastCol - newCol);
                 return (rowDiff <= 1 && colDiff <= 1);
               };
           
-              // If the player hasn't clicked any tile yet, or it's their first move, allow the click
               if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
-                // Update the tile and move the player
                 if (index === mysteryTilePos) {
                   console.log("Mystery tile clicked!");
                   tile = this.add
@@ -299,15 +303,14 @@ const Round = {
           
                 // Toggle the player and update the UI
                 currentPlayer = currentPlayer === "red" ? "blue" : "red";
-                console.log(currentPlayer);
-                console.log("------blue--->", this.registry.get('playerBlueClickedPos'));
-                console.log("------red--->", this.registry.get('playerRedClickedPos'));
+                console.log("----current player ---------->>>",currentPlayer);
+                
                 turnText.setText(currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn");
                 caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
                 caretArrow.setTexture(currentPlayer === "blue" ? "caretleft" : "caretright");
                 Bg.setTexture(currentPlayer === "blue" ? "battlebluebg" : "battleredbg");
               } else {
-                console.log("Invalid move: Not adjacent to the last position.");
+                console.log("Invalid move");
               }
             });
           })(tileIndex);
@@ -319,4 +322,4 @@ const Round = {
   update: function () {},
 };
 
-export default Round;
+export default Round1;

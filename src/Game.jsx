@@ -5,7 +5,9 @@ import SelectWager from "./Home/SelectWager";
 import Matching from "./Home/Matching";
 import MatchingFound from "./Home/MatchingFound";
 import StartGame from "./Home/StartGame"
-import Round from "./Home/Round";
+import Round1 from "./Home/Round1";
+import Round2 from "./Home/Round2";
+import RoundLoading from "./Home/RoundLoading";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -17,16 +19,12 @@ const Game = () => {
       height: 800,
       parent: gameRef.current,
       backgroundColor: "#021744",
-      scene: [Home, SelectWager, Matching, MatchingFound, StartGame, Round],
+      scene: [Home, SelectWager, Matching, MatchingFound, StartGame, Round1, Round2, RoundLoading],
       scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
       },
       //global value
-      revealedPositions: [],
-      unRevealedPostions: [],
-      mysteryTilePos: null,
-      gridValue: [],
       firstPlayer: null,
 
     };
