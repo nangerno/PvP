@@ -26,6 +26,8 @@ const StartGame = {
       "cointail",
       "red",
       "blue",
+      "coinhead",
+      "cointail",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -129,14 +131,16 @@ const StartGame = {
 
     const getRandomPosition = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     
-    const revealedPositions = [];
+    const revealedPositions = this.game.config.revealedPositions || [];
+    let mysteryTilePos = this.game.config.mysteryTilePos;
+
     while(revealedPositions.length < 2) {
       const randomPos = getRandomPosition(0, 15);
       if (!revealedPositions.includes(randomPos)) {
         revealedPositions.push(randomPos);
       }
     }
-    let mysteryTilePos;
+    
     do {
       mysteryTilePos = getRandomPosition(0, 15);
     } while (revealedPositions.includes(mysteryTilePos));
@@ -184,8 +188,43 @@ const StartGame = {
 
         tileIndex++;
       }
-      
+
     }
+    const centerX = this.cameras.main.width / 2;
+    const centerY = this.cameras.main.height / 2;
+    const coin = this.add.sprite(centerX, centerY, "coinhead");
+    const isHeads = Math.random() > 0.5;
+    const throwCoin = () => {
+      this.tweens.add({
+        targets: coin,
+        scale: 3,
+        angle: 1080,
+        duration: 1500,
+        ease: "Cubic.easeOut",
+        onComplete: () => {
+          coin.setTexture(isHeads ? "coinhead" : "cointail");
+          this.tweens.add({
+            targets: coin,
+            scale: 1,
+            y: centerY,
+            angle: 0,
+            duration: 500,
+            ease: "Cubic.easeIn",
+          });
+          
+        },
+      });
+    };
+    coin.setInteractive();
+    coin.on("pointerdown", () => {
+      throwCoin();
+      this.time.delayedCall(4000, () => {
+        coin.destroy();
+        this.game.config.firstPlayer = isHeads?'blue':'red';
+        this.scene.start("Round");
+      });
+      
+    });
   },
   update: function () {},
 };
