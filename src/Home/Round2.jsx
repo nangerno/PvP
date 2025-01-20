@@ -169,6 +169,8 @@ const Round2 = {
     const startX = 90;
     const startY = 300;
     const spacing = 10;
+    const clickLimit = 2;
+    let totalClicked = 0;
 
     const getRandomPosition = (min, max) =>
       Math.floor(Math.random() * (max - min + 1)) + min;
@@ -191,7 +193,7 @@ const Round2 = {
     this.registry.set("round2RewardPos", round2RewardPos);
     console.log("==>round2RewardPos", round2RewardPos);
     let tileIndex = 0;
-    let RoundOneclicklimit = 0;
+
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -257,14 +259,16 @@ const Round2 = {
         }
 
         tile.setInteractive();
-
+        
         ((index) => {
           tile.on("pointerdown", () => {
             console.log(`Tile clicked at index: ${index}`);
-            RoundOneclicklimit++;
-            if (RoundOneclicklimit == 2)
+            totalClicked++;
+            if (totalClicked == clickLimit)
               this.time.delayedCall(2000, () => {
-                this.scene.start("Round2");
+                this.registry.set("currentRound", 2);
+                tile.disableInteractive();
+                this.scene.start("RoundLoading");
               });
             // Get the clicked player's last position
             let lastPosition =
@@ -386,7 +390,8 @@ const Round2 = {
                 currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
               );
             } else {
-              console.log("Invalid move: Not adjacent to the last position.");
+              console.log("Invalid move");
+              totalClicked--;
             }
           });
         })(tileIndex);

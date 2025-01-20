@@ -224,6 +224,8 @@ const Round1 = {
               console.log(`Tile clicked at index: ${index}`);
               totalClicked++;
               if(totalClicked == clickLimit) this.time.delayedCall(2000, () => {
+                tile.disableInteractive();
+                this.registry.set("currentRound", 1);
                 this.scene.start("RoundLoading");
               });
 
@@ -311,6 +313,7 @@ const Round1 = {
                 Bg.setTexture(currentPlayer === "blue" ? "battlebluebg" : "battleredbg");
               } else {
                 console.log("Invalid move");
+                totalClicked--;
               }
             });
           })(tileIndex);
