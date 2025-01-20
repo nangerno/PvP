@@ -270,6 +270,15 @@ const StartGame = {
             }
           )
           .setOrigin(0.5, 0.5);
+        
+          this.add
+          .text(200, 210, "It's your turn!", {
+            fontSize: "24px",
+            fontFamily: "Arial",
+            color: "#ffffff",
+            align: "center",
+          })
+          .setOrigin(0.5, 0.5);
 
         this.time.delayedCall(2000, () => {
           this.scene.start("Round");
