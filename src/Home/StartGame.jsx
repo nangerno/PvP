@@ -171,25 +171,6 @@ const StartGame = {
         } else {
           tile = this.add.image(x, y, "unreveal").setDisplaySize(tileSize, tileSize);
         }
-
-        tile.setInteractive();
-
-        ((index) => {
-          tile.on("pointerdown", () => {
-            console.log(`Tile clicked at index: ${index}`);
-            if (index === mysteryTilePos) {
-              console.log("Mystery tile clicked!");
-              tile = this.add.image(x, y, "red").setDisplaySize(tileSize, tileSize);
-            } else if (revealedPositions.includes(index)) {
-              console.log("Revealed tile clicked!");
-              tile = this.add.image(x, y, "red").setDisplaySize(tileSize, tileSize);
-            } else {
-              console.log("Unrevealed tile clicked!");
-              tile = this.add.image(x, y, "red").setDisplaySize(tileSize, tileSize);
-            }
-          });
-        })(tileIndex);
-
         tileIndex++;
       }
 
@@ -219,7 +200,6 @@ const StartGame = {
         },
       });
     };
-    coin.setInteractive();
     
       throwCoin();
       this.time.delayedCall(4000, () => {
