@@ -218,14 +218,6 @@ const Round1 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
-            const currentPlayerKey =
-              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
-            const currentPlayerScore = this.registry.get(currentPlayerKey);
-
-            this.registry.set(
-              currentPlayerKey,
-              currentPlayerScore + gridValue[index]
-            );
             totalClicked++;
             if (totalClicked == clickLimit) {
               tilesGroup.children.iterate((tile) => {
@@ -258,6 +250,14 @@ const Round1 = {
             };
 
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+              const currentPlayerKey =
+              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+            const currentPlayerScore = this.registry.get(currentPlayerKey);
+
+            this.registry.set(
+              currentPlayerKey,
+              currentPlayerScore + gridValue[index]
+            );
               if (index === mysteryTilePos) {
                 console.log("Mystery tile clicked!");
                 tile = this.add

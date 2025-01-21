@@ -312,23 +312,6 @@ const Round2 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
-            const currentPlayerKey =
-              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
-            const currentPlayerScore = this.registry.get(currentPlayerKey);
-
-            this.registry.set(
-              currentPlayerKey,
-              currentPlayerScore + gridValue[index]
-            );
-            console.log(
-              "BlueTotalScore====>",
-              this.registry.get("playerBlueScore")
-            );
-            console.log(
-              "RedTotalScore====>",
-              this.registry.get("playerRedScore")
-            );
-
             console.log(`Tile clicked at index: ${index}`);
             totalClicked++;
 
@@ -367,6 +350,14 @@ const Round2 = {
 
             // If the player hasn't clicked any tile yet, or it's their first move, allow the click
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+              const currentPlayerKey =
+              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+            const currentPlayerScore = this.registry.get(currentPlayerKey);
+
+            this.registry.set(
+              currentPlayerKey,
+              currentPlayerScore + gridValue[index]
+            );
               // Update the tile and move the player
               if (index === mysteryTilePos) {
                 console.log("Mystery tile clicked!");
