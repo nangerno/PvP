@@ -195,7 +195,7 @@ const Round2 = {
 
     let tileIndex = 0;
     const tilesGroup = this.add.group();
-    
+
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -224,13 +224,20 @@ const Round2 = {
               .setDisplaySize(tileSize, tileSize);
           }
           this.add
-            .text(x, y, mysteryTilePos===tileIndex?this.registry.get("mysteryValue"):gridValue[tileIndex], {
-              fontSize: "24px",
-              fontFamily: "Arial",
-              color: "#ffffff",
-              align: "center",
-              fontWeight: "bold",
-            })
+            .text(
+              x,
+              y,
+              mysteryTilePos === tileIndex
+                ? this.registry.get("mysteryValue")
+                : gridValue[tileIndex],
+              {
+                fontSize: "24px",
+                fontFamily: "Arial",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              }
+            )
             .setOrigin(0.5, 0.5);
         } else if (tileIndex === mysteryTilePos) {
           const isRedTile = this.registry
@@ -316,13 +323,18 @@ const Round2 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
-            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
-            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
-            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
-        
+            const playerBlueClickedPos =
+              this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos =
+              this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [
+              ...playerBlueClickedPos,
+              ...playerRedClickedPos,
+            ];
+
             if (allClickedPositions.includes(index)) {
               console.log("already revealed!");
-              return; 
+              return;
             }
 
             totalClicked++;
@@ -362,13 +374,13 @@ const Round2 = {
             // If the player hasn't clicked any tile yet, or it's their first move, allow the click
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
               const currentPlayerKey =
-              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
-            const currentPlayerScore = this.registry.get(currentPlayerKey);
+                currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+              const currentPlayerScore = this.registry.get(currentPlayerKey);
 
-            this.registry.set(
-              currentPlayerKey,
-              currentPlayerScore + gridValue[index]
-            );
+              this.registry.set(
+                currentPlayerKey,
+                currentPlayerScore + gridValue[index]
+              );
               // Update the tile and move the player
               if (index === mysteryTilePos) {
                 console.log("Mystery tile clicked!");

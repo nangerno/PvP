@@ -213,20 +213,24 @@ const Round1 = {
         }
 
         tile.setInteractive();
-        
+
         tilesGroup.add(tile);
 
         ((index) => {
           tile.on("pointerdown", () => {
-            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
-            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
-            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
-        
+            const playerBlueClickedPos =
+              this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos =
+              this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [
+              ...playerBlueClickedPos,
+              ...playerRedClickedPos,
+            ];
+
             if (allClickedPositions.includes(index)) {
               console.log("already revealed!");
-              return; 
+              return;
             }
-
 
             totalClicked++;
             if (totalClicked == clickLimit) {
@@ -261,13 +265,13 @@ const Round1 = {
 
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
               const currentPlayerKey =
-              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
-            const currentPlayerScore = this.registry.get(currentPlayerKey);
+                currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+              const currentPlayerScore = this.registry.get(currentPlayerKey);
 
-            this.registry.set(
-              currentPlayerKey,
-              currentPlayerScore + gridValue[index]
-            );
+              this.registry.set(
+                currentPlayerKey,
+                currentPlayerScore + gridValue[index]
+              );
               if (index === mysteryTilePos) {
                 console.log("Mystery tile clicked!");
                 tile = this.add
@@ -343,7 +347,7 @@ const Round1 = {
 
               // Toggle the player and update the UI
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
-              
+
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );

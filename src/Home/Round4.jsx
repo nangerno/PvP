@@ -336,16 +336,21 @@ const Round4 = {
 
         tile.setInteractive();
         tilesGroup.add(tile);
-        
+
         ((index) => {
           tile.on("pointerdown", () => {
-            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
-            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
-            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
-        
+            const playerBlueClickedPos =
+              this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos =
+              this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [
+              ...playerBlueClickedPos,
+              ...playerRedClickedPos,
+            ];
+
             if (allClickedPositions.includes(index)) {
               console.log("already revealed!");
-              return; 
+              return;
             }
 
             totalClicked++;

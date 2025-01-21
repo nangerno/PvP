@@ -221,7 +221,7 @@ const StartGame = {
         return reward.value.value;
       }
       return reward.value;
-    }
+    };
 
     this.registry.set("round2RewardValue", getFinalValue(round2RewardValue));
     this.registry.set("round5RewardValue", getFinalValue(round5RewardValue));

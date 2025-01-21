@@ -18,7 +18,6 @@ const SelectWager = {
       "progressbar",
       "confirmbutton",
       "player1",
-
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
 
@@ -160,18 +159,24 @@ const SelectWager = {
     const menuContainer = this.add.container(200, 770);
     const iconWidth = 64;
     const totalIcons = 5;
-    const spacing = (this.cameras.main.width - totalIcons * iconWidth) / (totalIcons + 1);
+    const spacing =
+      (this.cameras.main.width - totalIcons * iconWidth) / (totalIcons + 1);
 
     for (let i = 0; i < totalIcons; i++) {
-      const x = -this.cameras.main.width / 2 + spacing + i * (iconWidth + spacing) + iconWidth / 2;
+      const x =
+        -this.cameras.main.width / 2 +
+        spacing +
+        i * (iconWidth + spacing) +
+        iconWidth / 2;
       const y = -10;
-      const icon = this.add.image(x, y, `menu${i + 1}`).setDisplaySize(iconWidth, iconWidth);
+      const icon = this.add
+        .image(x, y, `menu${i + 1}`)
+        .setDisplaySize(iconWidth, iconWidth);
       icon.setInteractive();
       icon.on("pointerdown", () => {
         console.log(`menu ${i + 1} clicked!`);
       });
       menuContainer.add(icon);
-      
     }
   },
   update: function () {},

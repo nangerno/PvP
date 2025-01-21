@@ -74,14 +74,14 @@ const Victory = {
 
     const rematchButton = this.add.image(100, 435, "rematch");
     rematchButton.setInteractive();
-    rematchButton.on("pointerdown", ()=> {
-        this.scene.start("Matching");
-    })
+    rematchButton.on("pointerdown", () => {
+      this.scene.start("Matching");
+    });
     const nextMatchButton = this.add.image(300, 435, "nextmatch");
     nextMatchButton.setInteractive();
     nextMatchButton.on("pointerdown", () => {
-        this.scene.start("Matching");
-    })
+      this.scene.start("Matching");
+    });
     this.time.delayedCall(2000, () => {
       // this.scene.stop("Matching");
       // this.scene.start("MatchingFound");

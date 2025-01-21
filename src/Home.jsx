@@ -3,10 +3,18 @@ const Home = {
   preload: function () {
     // this.load.setPath("assets");
     const assets = [
-      "bg", "card", "selectwagertext", "match-bg", "logo-background",
-      "logo", "home-menu", "progressbar", "confirmbutton", "player1",
+      "bg",
+      "card",
+      "selectwagertext",
+      "match-bg",
+      "logo-background",
+      "logo",
+      "home-menu",
+      "progressbar",
+      "confirmbutton",
+      "player1",
     ];
-    assets.forEach(asset => this.load.image(asset, `${asset}.png`));
+    assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     this.load.image("player1", "player1.png");
   },
   create: function () {

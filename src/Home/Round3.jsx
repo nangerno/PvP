@@ -352,13 +352,18 @@ const Round3 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
-            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
-            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
-            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
-        
+            const playerBlueClickedPos =
+              this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos =
+              this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [
+              ...playerBlueClickedPos,
+              ...playerRedClickedPos,
+            ];
+
             if (allClickedPositions.includes(index)) {
               console.log("already revealed!");
-              return; 
+              return;
             }
 
             totalClicked++;
@@ -371,8 +376,8 @@ const Round3 = {
                 this.registry.set("currentRound", 3);
                 this.scene.start("RoundLoading");
               });
-            } 
-            
+            }
+
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0

@@ -24,7 +24,7 @@ const Matching = {
   create: function () {
     const Bg = this.add.image(200, 400, "bg");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
-    
+
     this.add.image(200, 70, "logo-background");
     const logo = this.add.image(200, 40, "logo");
     logo.setScale(0.3);
@@ -36,7 +36,7 @@ const Matching = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    
+
     this.add.image(200, 760, "home-menu");
 
     const MatchBg = this.add.image(200, 400, "match-bg");
@@ -64,7 +64,7 @@ const Matching = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-      
+
     this.time.delayedCall(5000, () => {
       this.scene.stop("Matching");
       this.scene.start("MatchingFound");
