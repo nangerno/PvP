@@ -36,10 +36,6 @@ const Round1 = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    console.log("==>revealed Postion", this.registry.get("revealedPos"));
-    console.log("==>mystery Postion", this.registry.get("mysteryPos"));
-    console.log("==>grid Value", this.registry.get("gridValue"));
-
     let currentPlayer = this.game.config.firstPlayer;
 
     this.registry.set("playerBlueClickedPos", []);
@@ -229,14 +225,6 @@ const Round1 = {
             this.registry.set(
               currentPlayerKey,
               currentPlayerScore + gridValue[index]
-            );
-            console.log(
-              "BlueTotalScore====>",
-              this.registry.get("playerBlueScore")
-            );
-            console.log(
-              "RedTotalScore====>",
-              this.registry.get("playerRedScore")
             );
             totalClicked++;
             if (totalClicked == clickLimit) {

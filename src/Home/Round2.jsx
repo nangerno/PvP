@@ -193,7 +193,6 @@ const Round2 = {
     this.registry.set("round2RewardPos", round2RewardPos);
     console.log("==>round2RewardPos", round2RewardPos);
     let tileIndex = 0;
-    console.log("-----<", this.registry.get("playerBlueClickedPos").includes(mysteryTilePos))
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -201,10 +200,26 @@ const Round2 = {
         let tile;
         // revealed tile
         if (revealedPositions.includes(tileIndex)) {
-          tile = this.add
-            .image(x, y, "unreveal")
-            .setDisplaySize(tileSize, tileSize);
+          const isRedTile = this.registry
+            .get("playerRedClickedPos")
+            .includes(tileIndex);
 
+          const isBlueTile = this.registry
+            .get("playerBlueClickedPos")
+            .includes(tileIndex);
+          if (isRedTile) {
+            tile = this.add
+              .image(x, y, "previousred")
+              .setDisplaySize(tileSize, tileSize);
+          } else if (isBlueTile) {
+            tile = this.add
+              .image(x, y, "previousblue")
+              .setDisplaySize(tileSize, tileSize);
+          } else {
+            tile = this.add
+              .image(x, y, "unreveal")
+              .setDisplaySize(tileSize, tileSize);
+          }
           this.add
             .text(x, y, gridValue[tileIndex], {
               fontSize: "24px",
@@ -214,18 +229,45 @@ const Round2 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-        } else if (
-          // clicked tile
-          (tileIndex === mysteryTilePos &&
-            !this.registry
-              .get("playerBlueClickedPos")
-              .includes(mysteryTilePos)) ||
-          (tileIndex === mysteryTilePos &&
-            !this.registry.get("playerRedClickedPos").includes(mysteryTilePos))
-        ) {
-          tile = this.add
-            .image(x, y, "roundmystery")
-            .setDisplaySize(tileSize, tileSize);
+        } else if (tileIndex === mysteryTilePos) {
+          const isRedTile = this.registry
+            .get("playerRedClickedPos")
+            .includes(tileIndex);
+
+          const isBlueTile = this.registry
+            .get("playerBlueClickedPos")
+            .includes(tileIndex);
+          if (isRedTile) {
+            tile = this.add
+              .image(x, y, "previousred")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(x, y, gridValue[tileIndex], {
+                fontSize: "24px",
+                fontFamily: "Arial",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              })
+              .setOrigin(0.5, 0.5);
+          } else if (isBlueTile) {
+            tile = this.add
+              .image(x, y, "previousblue")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(x, y, gridValue[tileIndex], {
+                fontSize: "24px",
+                fontFamily: "Arial",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              })
+              .setOrigin(0.5, 0.5);
+          } else {
+            tile = this.add
+              .image(x, y, "roundmystery")
+              .setDisplaySize(tileSize, tileSize);
+          }
         } else if (
           this.registry.get("playerBlueClickedPos").includes(tileIndex)
         ) {
@@ -270,6 +312,23 @@ const Round2 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
+            const currentPlayerKey =
+              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+            const currentPlayerScore = this.registry.get(currentPlayerKey);
+
+            this.registry.set(
+              currentPlayerKey,
+              currentPlayerScore + gridValue[index]
+            );
+            console.log(
+              "BlueTotalScore====>",
+              this.registry.get("playerBlueScore")
+            );
+            console.log(
+              "RedTotalScore====>",
+              this.registry.get("playerRedScore")
+            );
+
             console.log(`Tile clicked at index: ${index}`);
             totalClicked++;
 
