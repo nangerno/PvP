@@ -196,6 +196,7 @@ const Round3 = {
     console.log("==>trapPos", trapPos);
 
     let tileIndex = 0;
+    const tilesGroup = this.add.group();
 
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
@@ -347,6 +348,7 @@ const Round3 = {
         }
 
         tile.setInteractive();
+        tilesGroup.add(tile);
 
         ((index) => {
           tile.on("pointerdown", () => {
@@ -354,9 +356,11 @@ const Round3 = {
 
             totalClicked++;
             if (totalClicked == clickLimit)
+              tilesGroup.children.iterate((tile) => {
+                tile.disableInteractive();
+              });
               this.time.delayedCall(2000, () => {
                 this.registry.set("currentRound", 3);
-                tile.disableInteractive();
                 this.scene.start("RoundLoading");
               });
             // Get the clicked player's last position

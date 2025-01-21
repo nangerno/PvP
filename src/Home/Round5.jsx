@@ -199,6 +199,7 @@ const Round5 = {
       console.log("==>round5RewardPos", round5RewardPos);
 
       let tileIndex = 0;
+      const tilesGroup = this.add.group();
   
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
@@ -354,13 +355,16 @@ const Round5 = {
           }
   
           tile.setInteractive();
-  
+          tilesGroup.add(tile);
+
           ((index) => {
             tile.on("pointerdown", () => {
               console.log(`Tile clicked at index: ${index}`);
               totalClicked++;
               if (totalClicked == clickLimit) {
-                tile.disableInteractive();
+                tilesGroup.children.iterate((tile) => {
+                  tile.disableInteractive();
+                });
                 this.time.delayedCall(2000, () => {
                   this.registry.set("currentRound", 5);
   

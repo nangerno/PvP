@@ -192,7 +192,10 @@ const Round2 = {
     );
     this.registry.set("round2RewardPos", round2RewardPos);
     console.log("==>round2RewardPos", round2RewardPos);
+
     let tileIndex = 0;
+    const tilesGroup = this.add.group();
+    
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -309,6 +312,7 @@ const Round2 = {
         }
 
         tile.setInteractive();
+        tilesGroup.add(tile);
 
         ((index) => {
           tile.on("pointerdown", () => {
@@ -316,10 +320,11 @@ const Round2 = {
             totalClicked++;
 
             if (totalClicked == clickLimit) {
-              tile.disableInteractive();
+              tilesGroup.children.iterate((tile) => {
+                tile.disableInteractive();
+              });
               this.time.delayedCall(2000, () => {
                 this.registry.set("currentRound", 2);
-
                 this.scene.start("RoundLoading");
               });
             }
