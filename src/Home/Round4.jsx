@@ -339,7 +339,15 @@ const Round4 = {
         
         ((index) => {
           tile.on("pointerdown", () => {
-            console.log(`Tile clicked at index: ${index}`);
+            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
+        
+            if (allClickedPositions.includes(index)) {
+              console.log("already revealed!");
+              return; 
+            }
+
             totalClicked++;
             if (totalClicked == clickLimit) {
               tilesGroup.children.iterate((tile) => {

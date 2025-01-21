@@ -359,7 +359,15 @@ const Round5 = {
 
           ((index) => {
             tile.on("pointerdown", () => {
-              console.log(`Tile clicked at index: ${index}`);
+              const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
+              const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
+              const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
+          
+              if (allClickedPositions.includes(index)) {
+                console.log("already revealed!");
+                return; 
+              }
+  
               totalClicked++;
               if (totalClicked == clickLimit) {
                 tilesGroup.children.iterate((tile) => {
@@ -367,8 +375,14 @@ const Round5 = {
                 });
                 this.time.delayedCall(2000, () => {
                   this.registry.set("currentRound", 5);
-  
-                  this.scene.start("Defeat");
+                  // this.scene.start("Defeat");
+                  if (this.registry.get("playerRedScore") > this.registry.get("playerBlueScore")) {
+                    console.log("Red player has a higher score:", this.registry.get("playerRedScore"));
+                  } else if (this.registry.get("playerRedScore") < this.registry.get("playerBlueScore")) {
+                    console.log("Blue player has a higher score:", this.registry.get("playerBlueScore"));
+                  } else {
+                    console.log("Both players have the same score:", this.registry.get("playerRedScore"));
+                  }
                 });
               }
   
@@ -384,7 +398,6 @@ const Round5 = {
   
               // Helper function to check if the move is valid
               const isAdjacent = (lastPos, newPos) => {
-                const gridSize = 4; // Assuming a 4x4 grid
                 const lastRow = Math.floor(lastPos / gridSize);
                 const lastCol = lastPos % gridSize;
                 const newRow = Math.floor(newPos / gridSize);

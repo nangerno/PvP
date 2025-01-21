@@ -224,7 +224,7 @@ const Round2 = {
               .setDisplaySize(tileSize, tileSize);
           }
           this.add
-            .text(x, y, gridValue[tileIndex], {
+            .text(x, y, mysteryTilePos===tileIndex?this.registry.get("mysteryValue"):gridValue[tileIndex], {
               fontSize: "24px",
               fontFamily: "Arial",
               color: "#ffffff",
@@ -316,7 +316,15 @@ const Round2 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
-            console.log(`Tile clicked at index: ${index}`);
+            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
+        
+            if (allClickedPositions.includes(index)) {
+              console.log("already revealed!");
+              return; 
+            }
+
             totalClicked++;
 
             if (totalClicked == clickLimit) {
@@ -329,7 +337,6 @@ const Round2 = {
               });
             }
 
-            // Get the clicked player's last position
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0
@@ -341,7 +348,6 @@ const Round2 = {
 
             // Helper function to check if the move is valid
             const isAdjacent = (lastPos, newPos) => {
-              const gridSize = 4; // Assuming a 4x4 grid
               const lastRow = Math.floor(lastPos / gridSize);
               const lastCol = lastPos % gridSize;
               const newRow = Math.floor(newPos / gridSize);

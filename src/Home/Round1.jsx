@@ -218,6 +218,16 @@ const Round1 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
+            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
+        
+            if (allClickedPositions.includes(index)) {
+              console.log("already revealed!");
+              return; 
+            }
+
+
             totalClicked++;
             if (totalClicked == clickLimit) {
               tilesGroup.children.iterate((tile) => {
@@ -264,7 +274,7 @@ const Round1 = {
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")
                   .setDisplaySize(tileSize, tileSize);
                 this.add
-                  .text(x, y, gridValue[index], {
+                  .text(x, y, this.registry.get("mysteryValue"), {
                     fontSize: "24px",
                     fontFamily: "Arial",
                     color: "#ffffff",
@@ -318,6 +328,8 @@ const Round1 = {
                     fontWeight: "bold",
                   })
                   .setOrigin(0.5, 0.5);
+
+                // update player postions
                 currentPlayer === "blue"
                   ? this.registry.set("playerBlueClickedPos", [
                       ...(this.registry.get("playerBlueClickedPos") || []),

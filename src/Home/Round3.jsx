@@ -352,10 +352,18 @@ const Round3 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
-            console.log(`Tile clicked at index: ${index}`);
+            const playerBlueClickedPos = this.registry.get("playerBlueClickedPos") || [];
+            const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
+            const allClickedPositions = [...playerBlueClickedPos, ...playerRedClickedPos];
+        
+            if (allClickedPositions.includes(index)) {
+              console.log("already revealed!");
+              return; 
+            }
 
             totalClicked++;
-            if (totalClicked == clickLimit)
+
+            if (totalClicked == clickLimit) {
               tilesGroup.children.iterate((tile) => {
                 tile.disableInteractive();
               });
@@ -363,7 +371,8 @@ const Round3 = {
                 this.registry.set("currentRound", 3);
                 this.scene.start("RoundLoading");
               });
-            // Get the clicked player's last position
+            } 
+            
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0
@@ -375,7 +384,6 @@ const Round3 = {
 
             // Helper function to check if the move is valid
             const isAdjacent = (lastPos, newPos) => {
-              const gridSize = 4; // Assuming a 4x4 grid
               const lastRow = Math.floor(lastPos / gridSize);
               const lastCol = lastPos % gridSize;
               const newRow = Math.floor(newPos / gridSize);
@@ -389,7 +397,6 @@ const Round3 = {
 
             // If the player hasn't clicked any tile yet, or it's their first move, allow the click
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
-              // Update the tile and move the player
               const currentPlayerKey =
                 currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
               const currentPlayerScore = this.registry.get(currentPlayerKey);

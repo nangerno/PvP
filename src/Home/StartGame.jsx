@@ -154,17 +154,79 @@ const StartGame = {
     } while (revealedPositions.includes(mysteryTilePos));
     let tileIndex = 0;
 
-    const getRandomMysteryValue = () => {
+    const getRandomTrapValue = () => {
+      const randomNum = Math.floor(Math.random() * 100);
 
-    }
+      if (randomNum < 25) {
+        // 25% chance: 0, -1, or -2
+        const negativePoints = Math.floor(Math.random() * 3) - 2; // Random number between -2 and 0
+        return { type: "NP", value: negativePoints };
+      } else if (randomNum < 50) {
+        // 25% chance: Reduce & give opponent [RNG 1-2] points
+        const givePoints = -(Math.floor(Math.random() * 2) + 1); // Random number between 1 and 2
+        return { type: "RGP", value: givePoints };
+      } else if (randomNum < 75) {
+        // 25% chance: Lose 1 random ability
+        return { type: "X", value: "X" };
+      } else {
+        // 25% chance: Poisoned - Lose 1 point each turn
+        return { type: "P", value: "P" };
+      }
+    };
 
     const getRandomRewardValue = () => {
+      const randomNum = Math.floor(Math.random() * 100);
 
+      if (randomNum < 25) {
+        // 25% chance: High points [RNG 6-8]
+        const highPoints = Math.floor(Math.random() * 3) + 6; // Random number between 6 and 8
+        return { type: "HP", value: highPoints };
+      } else if (randomNum < 50) {
+        // 25% chance: Gain 1 Trap Protection (Persist between rounds)
+        return { type: "TP", value: "TP" };
+      } else if (randomNum < 75) {
+        // 25% chance: Steal [RNG 1-2] Points from opponent
+        const stealPoints = Math.floor(Math.random() * 2) + 1; // Random number between 1 and 2
+        return { type: "SP", value: `S${stealPoints}` };
+      } else {
+        // 25% chance: Double points next turn
+        return { type: "DP", value: "x2" };
+      }
+    };
+
+    const getRandomMysteryValue = () => {
+      const randomNum = Math.floor(Math.random() * 100);
+
+      if (randomNum < 10) {
+        // 10% chance: No Effect
+        return { type: "NE", value: 0 };
+      } else if (randomNum < 40) {
+        // 30% chance: Mystery [-2 to 2]
+        const mysteryValue = Math.floor(Math.random() * 5) - 2; // Random number from -2 to 2
+        return { type: "M", value: mysteryValue };
+      } else if (randomNum < 70) {
+        // 30% chance: Random Trap
+        return { type: "T", value: getRandomTrapValue() };
+      } else {
+        // 30% chance: Random Reward
+        return { type: "R", value: getRandomRewardValue() };
+      }
+    };
+    let round2RewardValue = getRandomRewardValue();
+    let round5RewardValue = getRandomRewardValue();
+    let mysteryValue = getRandomMysteryValue();
+    let trapValue = getRandomTrapValue();
+    const getFinalValue = (reward) => {
+      if (typeof reward.value === "object" && reward.value !== null) {
+        return reward.value.value;
+      }
+      return reward.value;
     }
 
-    const getRandomTrapValue = () => {
-
-    }
+    this.registry.set("round2RewardValue", getFinalValue(round2RewardValue));
+    this.registry.set("round5RewardValue", getFinalValue(round5RewardValue));
+    this.registry.set("mysteryValue", getFinalValue(mysteryValue));
+    this.registry.set("trapValue", getFinalValue(trapValue));
 
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
@@ -209,7 +271,7 @@ const StartGame = {
         tileIndex++;
       }
     }
-    
+
     const centerX = this.cameras.main.width / 2;
     const centerY = this.cameras.main.height / 2;
     const coin = this.add.sprite(centerX, centerY, "coinhead");
@@ -235,25 +297,24 @@ const StartGame = {
             duration: 500,
             ease: "Cubic.easeIn",
           });
-          
         },
       });
-    }
+    };
     throwCoin();
     this.game.config.firstPlayer = isHeads ? "blue" : "red";
     this.time.delayedCall(3000, () => {
       this.add
-      .text(200, 210, isHeads?"You flipped Heads!":"You flipped Tails!", {
-        fontSize: "24px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-    })
+        .text(200, 210, isHeads ? "You flipped Heads!" : "You flipped Tails!", {
+          fontSize: "24px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+    });
     this.time.delayedCall(4500, () => {
       coin.destroy();
-  
+
       this.anims.create({
         key: "startGameAnim",
         frames: this.anims.generateFrameNumbers("home-background", {
