@@ -43,7 +43,7 @@ const Matching = {
     MatchBg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
 
     this.anims.create({
-      key: "homeBackgroundAnim",
+      key: "matchingAnim",
       frames: this.anims.generateFrameNumbers("home-background", {
         start: 0,
         end: 59,
@@ -53,7 +53,7 @@ const Matching = {
     });
     const homeGif = this.add
       .sprite(200, 400, "home-background")
-      .play("homeBackgroundAnim");
+      .play("matchingAnim");
     homeGif.setScale(0.43);
 
     const matchingText = this.add

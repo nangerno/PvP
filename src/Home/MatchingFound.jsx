@@ -123,7 +123,7 @@ const MatchingFound = {
     RejectText.setOrigin(0.5, 0.5);
     RejectText.setInteractive();
     RejectText.on("pointerdown", () => {
-      console.log("RejectText clicked");
+      this.scene.start("SelectWager");
     });
     RejectText.on("pointerover", () => {
       console.log("RejectText overed");

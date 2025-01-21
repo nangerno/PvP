@@ -56,7 +56,7 @@ const Defeat = {
             counter--;
             counterText.setText(`Exit to Home in ${counter}`);
           } else {
-            this.scene.start("StartWager");
+            this.scene.start("SelectWager");
             //   this.add
             //     .text(200, 210, "Game start!", {
             //       fontSize: "24px",

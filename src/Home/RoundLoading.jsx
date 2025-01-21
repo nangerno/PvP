@@ -36,7 +36,7 @@ const RoundLoading = {
       })
       .setOrigin(0.5, 0.5);
     this.anims.create({
-      key: "homeBackgroundAnim",
+      key: "roundLoadingAnim",
       frames: this.anims.generateFrameNumbers("home-background", {
         start: 0,
         end: 59,
@@ -46,7 +46,7 @@ const RoundLoading = {
     });
     const homeGif = this.add
       .sprite(200, 400, "home-background")
-      .play("homeBackgroundAnim");
+      .play("roundLoadingAnim");
     homeGif.setScale(0.43);
 
     this.add

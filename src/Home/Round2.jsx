@@ -193,12 +193,13 @@ const Round2 = {
     this.registry.set("round2RewardPos", round2RewardPos);
     console.log("==>round2RewardPos", round2RewardPos);
     let tileIndex = 0;
-
+    console.log("-----<", this.registry.get("playerBlueClickedPos").includes(mysteryTilePos))
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
         const y = startY + row * (tileSize + spacing);
         let tile;
+        // revealed tile
         if (revealedPositions.includes(tileIndex)) {
           tile = this.add
             .image(x, y, "unreveal")
@@ -213,7 +214,15 @@ const Round2 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-        } else if (tileIndex === mysteryTilePos) {
+        } else if (
+          // clicked tile
+          (tileIndex === mysteryTilePos &&
+            !this.registry
+              .get("playerBlueClickedPos")
+              .includes(mysteryTilePos)) ||
+          (tileIndex === mysteryTilePos &&
+            !this.registry.get("playerRedClickedPos").includes(mysteryTilePos))
+        ) {
           tile = this.add
             .image(x, y, "roundmystery")
             .setDisplaySize(tileSize, tileSize);
@@ -247,8 +256,7 @@ const Round2 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-        } 
-        else if(tileIndex === this.registry.get("round2RewardPos")) {
+        } else if (tileIndex === this.registry.get("round2RewardPos")) {
           tile = this.add
             .image(x, y, "roundreward")
             .setDisplaySize(tileSize, tileSize);
@@ -259,7 +267,7 @@ const Round2 = {
         }
 
         tile.setInteractive();
-        
+
         ((index) => {
           tile.on("pointerdown", () => {
             console.log(`Tile clicked at index: ${index}`);
@@ -269,11 +277,11 @@ const Round2 = {
               tile.disableInteractive();
               this.time.delayedCall(2000, () => {
                 this.registry.set("currentRound", 2);
-                
+
                 this.scene.start("RoundLoading");
               });
             }
-              
+
             // Get the clicked player's last position
             let lastPosition =
               currentPlayer === "blue"

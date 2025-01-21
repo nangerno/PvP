@@ -36,15 +36,14 @@ const Round1 = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-
-    console.log("==>revealed Postion", this.registry.get('revealedPos'));
-    console.log("==>mystery Postion", this.registry.get('mysteryPos'));
-    console.log("==>grid Value", this.registry.get('gridValue'));
+    console.log("==>revealed Postion", this.registry.get("revealedPos"));
+    console.log("==>mystery Postion", this.registry.get("mysteryPos"));
+    console.log("==>grid Value", this.registry.get("gridValue"));
 
     let currentPlayer = this.game.config.firstPlayer;
 
-    this.registry.set('playerBlueClickedPos', []);
-    this.registry.set('playerRedClickedPos', []);
+    this.registry.set("playerBlueClickedPos", []);
+    this.registry.set("playerRedClickedPos", []);
 
     const Bg = this.add.image(
       200,
@@ -64,17 +63,12 @@ const Round1 = {
       })
       .setOrigin(0.5, 0.5);
     this.add
-      .text(
-        200,
-        54,
-        currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn",
-        {
-          fontSize: "18px",
-          fontFamily: "Arial",
-          color: "#ffffff",
-          align: "center",
-        }
-      )
+      .text(200, 54, currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn", {
+        fontSize: "18px",
+        fontFamily: "Arial",
+        color: "#ffffff",
+        align: "center",
+      })
       .setOrigin(0.5, 0.5);
     const turnText = this.add
       .text(200, 210, "It's your turn!", {
@@ -84,12 +78,18 @@ const Round1 = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    
+
     const ArrowLeft = this.add.image(50, 40, "arrowleft");
     const QuestionButton = this.add.image(350, 40, "question");
     const hourlass = this.add.image(200, 120, "hourlass");
-    hourlass.setScale(1.5);
-
+    hourlass.setScale(1.8);
+    this.tweens.add({
+      targets: hourlass,
+      angle: 180,
+      duration: 1000,
+      ease: "Linear",
+      repeat: -1,
+    });
     const caretArrow = this.add.image(
       currentPlayer === "blue" ? 170 : 230,
       140,
@@ -150,14 +150,14 @@ const Round1 = {
           counterText.setText(`${counter}`);
         } else if (!gameStarted) {
           gameStarted = true;
-        //   this.add
-        //     .text(200, 210, "Game start!", {
-        //       fontSize: "24px",
-        //       fontFamily: "Arial",
-        //       color: "#ffffff",
-        //       align: "center",
-        //     })
-        //     .setOrigin(0.5, 0.5);
+          //   this.add
+          //     .text(200, 210, "Game start!", {
+          //       fontSize: "24px",
+          //       fontFamily: "Arial",
+          //       color: "#ffffff",
+          //       align: "center",
+          //     })
+          //     .setOrigin(0.5, 0.5);
         }
       },
       loop: true,
@@ -170,7 +170,6 @@ const Round1 = {
     );
     BattleFooter.setDisplaySize(this.cameras.main.width, 120);
 
-
     // Round 1 Logic here
 
     const tileSize = 60;
@@ -180,12 +179,14 @@ const Round1 = {
     const spacing = 10;
     const clickLimit = 2;
 
-    const revealedPositions = this.registry.get('revealedPos');
-    const mysteryTilePos = this.registry.get('mysteryPos');
-    const gridValue = this.registry.get('gridValue');
+    const revealedPositions = this.registry.get("revealedPos");
+    const mysteryTilePos = this.registry.get("mysteryPos");
+    const gridValue = this.registry.get("gridValue");
 
     let tileIndex = 0;
     let totalClicked = 0;
+    const tilesGroup = this.add.group();
+
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -205,12 +206,10 @@ const Round1 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-
         } else if (tileIndex === mysteryTilePos) {
           tile = this.add
             .image(x, y, "roundmystery")
             .setDisplaySize(tileSize, tileSize);
-            
         } else {
           tile = this.add
             .image(x, y, "unreveal")
@@ -219,107 +218,149 @@ const Round1 = {
 
         tile.setInteractive();
         
+        tilesGroup.add(tile);
+
         ((index) => {
-            tile.on("pointerdown", () => {
-              console.log(`Tile clicked at index: ${index}`);
-              totalClicked++;
-              if(totalClicked == clickLimit) {
+          tile.on("pointerdown", () => {
+            const currentPlayerKey =
+              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+            const currentPlayerScore = this.registry.get(currentPlayerKey);
+
+            this.registry.set(
+              currentPlayerKey,
+              currentPlayerScore + gridValue[index]
+            );
+            console.log(
+              "BlueTotalScore====>",
+              this.registry.get("playerBlueScore")
+            );
+            console.log(
+              "RedTotalScore====>",
+              this.registry.get("playerRedScore")
+            );
+            totalClicked++;
+            if (totalClicked == clickLimit) {
+              tilesGroup.children.iterate((tile) => {
                 tile.disableInteractive();
-                this.time.delayedCall(2000, () => {
-                  this.registry.set("currentRound", 1);
-                  this.scene.start("RoundLoading");
-                });
+              });
+              this.time.delayedCall(2000, () => {
+                this.registry.set("currentRound", 1);
+                this.scene.start("RoundLoading");
+              });
+            }
+
+            let lastPosition =
+              currentPlayer === "blue"
+                ? this.registry.get("playerBlueClickedPos").length > 0
+                  ? this.registry.get("playerBlueClickedPos").slice(-1)[0]
+                  : undefined
+                : this.registry.get("playerRedClickedPos").length > 0
+                ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+                : undefined;
+
+            const isAdjacent = (lastPos, newPos) => {
+              const lastRow = Math.floor(lastPos / gridSize);
+              const lastCol = lastPos % gridSize;
+              const newRow = Math.floor(newPos / gridSize);
+              const newCol = newPos % gridSize;
+
+              const rowDiff = Math.abs(lastRow - newRow);
+              const colDiff = Math.abs(lastCol - newCol);
+              return rowDiff <= 1 && colDiff <= 1;
+            };
+
+            if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+              if (index === mysteryTilePos) {
+                console.log("Mystery tile clicked!");
+                tile = this.add
+                  .image(x, y, currentPlayer === "red" ? "red" : "blue")
+                  .setDisplaySize(tileSize, tileSize);
+                this.add
+                  .text(x, y, gridValue[index], {
+                    fontSize: "24px",
+                    fontFamily: "Arial",
+                    color: "#ffffff",
+                    align: "center",
+                    fontWeight: "bold",
+                  })
+                  .setOrigin(0.5, 0.5);
+                currentPlayer === "blue"
+                  ? this.registry.set("playerBlueClickedPos", [
+                      ...(this.registry.get("playerBlueClickedPos") || []),
+                      index,
+                    ])
+                  : this.registry.set("playerRedClickedPos", [
+                      ...(this.registry.get("playerRedClickedPos") || []),
+                      index,
+                    ]);
+              } else if (revealedPositions.includes(index)) {
+                console.log("Revealed tile clicked!");
+                tile = this.add
+                  .image(x, y, currentPlayer === "red" ? "red" : "blue")
+                  .setDisplaySize(tileSize, tileSize);
+                this.add
+                  .text(x, y, gridValue[index], {
+                    fontSize: "24px",
+                    fontFamily: "Arial",
+                    color: "#ffffff",
+                    align: "center",
+                    fontWeight: "bold",
+                  })
+                  .setOrigin(0.5, 0.5);
+                currentPlayer === "blue"
+                  ? this.registry.set("playerBlueClickedPos", [
+                      ...(this.registry.get("playerBlueClickedPos") || []),
+                      index,
+                    ])
+                  : this.registry.set("playerRedClickedPos", [
+                      ...(this.registry.get("playerRedClickedPos") || []),
+                      index,
+                    ]);
+              } else {
+                console.log("Unrevealed tile clicked!");
+                tile = this.add
+                  .image(x, y, currentPlayer === "red" ? "red" : "blue")
+                  .setDisplaySize(tileSize, tileSize);
+                this.add
+                  .text(x, y, gridValue[index], {
+                    fontSize: "24px",
+                    fontFamily: "Arial",
+                    color: "#ffffff",
+                    align: "center",
+                    fontWeight: "bold",
+                  })
+                  .setOrigin(0.5, 0.5);
+                currentPlayer === "blue"
+                  ? this.registry.set("playerBlueClickedPos", [
+                      ...(this.registry.get("playerBlueClickedPos") || []),
+                      index,
+                    ])
+                  : this.registry.set("playerRedClickedPos", [
+                      ...(this.registry.get("playerRedClickedPos") || []),
+                      index,
+                    ]);
               }
 
-              // Get the clicked player's last position
-              let lastPosition = currentPlayer === "blue" 
-              ? this.registry.get('playerBlueClickedPos').length > 0 
-                ? this.registry.get('playerBlueClickedPos').slice(-1)[0]
-                : undefined 
-              : this.registry.get('playerRedClickedPos').length > 0 
-                ? this.registry.get('playerRedClickedPos').slice(-1)[0]
-                : undefined;
-          
-              const isAdjacent = (lastPos, newPos) => {
-                const lastRow = Math.floor(lastPos / gridSize);
-                const lastCol = lastPos % gridSize;
-                const newRow = Math.floor(newPos / gridSize);
-                const newCol = newPos % gridSize;
-          
-                const rowDiff = Math.abs(lastRow - newRow);
-                const colDiff = Math.abs(lastCol - newCol);
-                return (rowDiff <= 1 && colDiff <= 1);
-              };
-          
-              if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
-                if (index === mysteryTilePos) {
-                  console.log("Mystery tile clicked!");
-                  tile = this.add
-                    .image(x, y, currentPlayer === "red" ? "red" : "blue")
-                    .setDisplaySize(tileSize, tileSize);
-                  this.add
-                    .text(x, y, gridValue[index], {
-                      fontSize: "24px",
-                      fontFamily: "Arial",
-                      color: "#ffffff",
-                      align: "center",
-                      fontWeight: "bold",
-                    })
-                    .setOrigin(0.5, 0.5);
-                  currentPlayer === "blue"
-                    ? this.registry.set('playerBlueClickedPos', [...this.registry.get('playerBlueClickedPos') || [], index])
-                    : this.registry.set('playerRedClickedPos', [...this.registry.get('playerRedClickedPos') || [], index]);
-                } else if (revealedPositions.includes(index)) {
-                  console.log("Revealed tile clicked!");
-                  tile = this.add
-                    .image(x, y, currentPlayer === "red" ? "red" : "blue")
-                    .setDisplaySize(tileSize, tileSize);
-                  this.add
-                    .text(x, y, gridValue[index], {
-                      fontSize: "24px",
-                      fontFamily: "Arial",
-                      color: "#ffffff",
-                      align: "center",
-                      fontWeight: "bold",
-                    })
-                    .setOrigin(0.5, 0.5);
-                  currentPlayer === "blue"
-                    ? this.registry.set('playerBlueClickedPos', [...this.registry.get('playerBlueClickedPos') || [], index])
-                    : this.registry.set('playerRedClickedPos', [...this.registry.get('playerRedClickedPos') || [], index]);
-                } else {
-                  console.log("Unrevealed tile clicked!");
-                  tile = this.add
-                    .image(x, y, currentPlayer === "red" ? "red" : "blue")
-                    .setDisplaySize(tileSize, tileSize);
-                  this.add
-                    .text(x, y, gridValue[index], {
-                      fontSize: "24px",
-                      fontFamily: "Arial",
-                      color: "#ffffff",
-                      align: "center",
-                      fontWeight: "bold",
-                    })
-                    .setOrigin(0.5, 0.5);
-                  currentPlayer === "blue"
-                    ? this.registry.set('playerBlueClickedPos', [...this.registry.get('playerBlueClickedPos') || [], index])
-                    : this.registry.set('playerRedClickedPos', [...this.registry.get('playerRedClickedPos') || [], index]);
-                }
-          
-                // Toggle the player and update the UI
-                currentPlayer = currentPlayer === "red" ? "blue" : "red";
-                console.log("----current player ---------->>>",currentPlayer);
-                
-                turnText.setText(currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn");
-                caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
-                caretArrow.setTexture(currentPlayer === "blue" ? "caretleft" : "caretright");
-                Bg.setTexture(currentPlayer === "blue" ? "battlebluebg" : "battleredbg");
-              } else {
-                console.log("Invalid move");
-                totalClicked--;
-              }
-            });
-          })(tileIndex);
-        
+              // Toggle the player and update the UI
+              currentPlayer = currentPlayer === "red" ? "blue" : "red";
+              
+              turnText.setText(
+                currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
+              );
+              caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
+              caretArrow.setTexture(
+                currentPlayer === "blue" ? "caretleft" : "caretright"
+              );
+              Bg.setTexture(
+                currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
+              );
+            } else {
+              console.log("Invalid move");
+              totalClicked--;
+            }
+          });
+        })(tileIndex);
+
         tileIndex++;
       }
     }

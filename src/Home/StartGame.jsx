@@ -137,6 +137,8 @@ const StartGame = {
 
     const revealedPositions = [];
     let mysteryTilePos;
+    // reset gridValue
+    this.registry.set("gridValue", []);
 
     while (revealedPositions.length < 2) {
       const randomPos = getRandomPosition(0, 15);
@@ -151,6 +153,18 @@ const StartGame = {
       this.registry.set("mysteryPos", mysteryTilePos);
     } while (revealedPositions.includes(mysteryTilePos));
     let tileIndex = 0;
+
+    const getRandomMysteryValue = () => {
+
+    }
+
+    const getRandomRewardValue = () => {
+
+    }
+
+    const getRandomTrapValue = () => {
+
+    }
 
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
@@ -196,17 +210,20 @@ const StartGame = {
       }
     }
     
-
     const centerX = this.cameras.main.width / 2;
     const centerY = this.cameras.main.height / 2;
     const coin = this.add.sprite(centerX, centerY, "coinhead");
     const isHeads = Math.random() > 0.5;
     const throwCoin = () => {
+      // coin.setScale(0.5);
+      coin.setY(centerY);
       this.tweens.add({
         targets: coin,
-        scale: 2,
+        scale: 1.5,
         angle: 360,
+        y: centerY - 200,
         duration: 1500,
+        delay: 1000,
         ease: "Cubic.easeOut",
         onComplete: () => {
           coin.setTexture(isHeads ? "coinhead" : "cointail");
@@ -224,7 +241,7 @@ const StartGame = {
     }
     throwCoin();
     this.game.config.firstPlayer = isHeads ? "blue" : "red";
-    this.time.delayedCall(2000, () => {
+    this.time.delayedCall(3000, () => {
       this.add
       .text(200, 210, isHeads?"You flipped Heads!":"You flipped Tails!", {
         fontSize: "24px",
@@ -234,11 +251,11 @@ const StartGame = {
       })
       .setOrigin(0.5, 0.5);
     })
-    this.time.delayedCall(4000, () => {
+    this.time.delayedCall(4500, () => {
       coin.destroy();
   
       this.anims.create({
-        key: "homeBackgroundAnim",
+        key: "startGameAnim",
         frames: this.anims.generateFrameNumbers("home-background", {
           start: 0,
           end: 59,
@@ -248,7 +265,7 @@ const StartGame = {
       });
       const homeGif = this.add
         .sprite(200, 400, "home-background")
-        .play("homeBackgroundAnim");
+        .play("startGameAnim");
       homeGif.setScale(0.43);
 
       const matchingText = this.add
@@ -294,6 +311,8 @@ const StartGame = {
       //   .setOrigin(0.5, 0.5);
 
       this.time.delayedCall(2000, () => {
+        this.registry.set("playerBlueScore", 0);
+        this.registry.set("playerRedScore", 0);
         this.scene.start("Round1");
       });
     });
