@@ -238,9 +238,7 @@ const Round5 = {
                 fontWeight: "bold",
               })
               .setOrigin(0.5, 0.5);
-          } else if (
-            this.registry.get("round5RewardPos").includes(tileIndex)
-          ) {
+          } else if (tileIndex === this.registry.get("round5RewardPos")) {
             tile = this.add
               .image(x, y, "roundreward")
               .setDisplaySize(tileSize, tileSize);
@@ -278,9 +276,9 @@ const Round5 = {
               if (totalClicked == clickLimit) {
                 tile.disableInteractive();
                 this.time.delayedCall(2000, () => {
-                  this.registry.set("currentRound", 4);
+                  this.registry.set("currentRound", 5);
   
-                  this.scene.start("RoundLoading");
+                  this.scene.start("Defeat");
                 });
               }
   

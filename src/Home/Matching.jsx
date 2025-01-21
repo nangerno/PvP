@@ -48,7 +48,7 @@ const Matching = {
         start: 0,
         end: 59,
       }),
-      frameRate: 30,
+      frameRate: 60,
       repeat: -1,
     });
     const homeGif = this.add
@@ -65,7 +65,7 @@ const Matching = {
       })
       .setOrigin(0.5, 0.5);
       
-    this.time.delayedCall(2000, () => {
+    this.time.delayedCall(5000, () => {
       this.scene.stop("Matching");
       this.scene.start("MatchingFound");
     });

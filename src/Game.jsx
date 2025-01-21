@@ -11,6 +11,9 @@ import Round3 from "./Home/Round3";
 import Round4 from "./Home/Round4";
 import Round5 from "./Home/Round5";
 import RoundLoading from "./Home/RoundLoading";
+import Victory from "./Home/Victory";
+import Defeat from "./Home/Defeat";
+import GridLocked from "./Home/GridLocked";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -34,6 +37,9 @@ const Game = () => {
         Round4,
         Round5,
         RoundLoading,
+        Victory,
+        Defeat,
+        GridLocked,
       ],
       scale: {
         mode: Phaser.Scale.FIT,
