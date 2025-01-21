@@ -4,10 +4,12 @@ import Home from "./Home";
 import SelectWager from "./Home/SelectWager";
 import Matching from "./Home/Matching";
 import MatchingFound from "./Home/MatchingFound";
-import StartGame from "./Home/StartGame"
+import StartGame from "./Home/StartGame";
 import Round1 from "./Home/Round1";
 import Round2 from "./Home/Round2";
 import Round3 from "./Home/Round3";
+import Round4 from "./Home/Round4";
+import Round5 from "./Home/Round5";
 import RoundLoading from "./Home/RoundLoading";
 
 const Game = () => {
@@ -20,14 +22,25 @@ const Game = () => {
       height: 800,
       parent: gameRef.current,
       backgroundColor: "#021744",
-      scene: [Home, SelectWager, Matching, MatchingFound, StartGame, Round1, Round2, Round3, RoundLoading],
+      scene: [
+        Home,
+        SelectWager,
+        Matching,
+        MatchingFound,
+        StartGame,
+        Round1,
+        Round2,
+        Round3,
+        Round4,
+        Round5,
+        RoundLoading,
+      ],
       scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
       },
       //global value
       firstPlayer: null,
-
     };
 
     const game = new Phaser.Game(config);
@@ -37,14 +50,16 @@ const Game = () => {
     };
   }, []);
   return (
-    <div style={{
-      width: "100vw",
-      height: "100vh",
-      overflow: "hidden",
-    }}>
+    <div
+      style={{
+        width: "100vw",
+        height: "100vh",
+        overflow: "hidden",
+      }}
+    >
       <div ref={gameRef} id="game-container"></div>
     </div>
-  )
+  );
 };
 
 export default Game;

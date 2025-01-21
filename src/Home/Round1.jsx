@@ -223,11 +223,13 @@ const Round1 = {
             tile.on("pointerdown", () => {
               console.log(`Tile clicked at index: ${index}`);
               totalClicked++;
-              if(totalClicked == clickLimit) this.time.delayedCall(2000, () => {
+              if(totalClicked == clickLimit) {
                 tile.disableInteractive();
-                this.registry.set("currentRound", 1);
-                this.scene.start("RoundLoading");
-              });
+                this.time.delayedCall(2000, () => {
+                  this.registry.set("currentRound", 1);
+                  this.scene.start("RoundLoading");
+                });
+              }
 
               // Get the clicked player's last position
               let lastPosition = currentPlayer === "blue" 
