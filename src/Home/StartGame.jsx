@@ -281,7 +281,7 @@ const StartGame = {
       coin.setY(centerY);
       this.tweens.add({
         targets: coin,
-        scale: 1.5,
+        scale: 0.1,
         angle: 360,
         y: centerY - 200,
         duration: 1500,

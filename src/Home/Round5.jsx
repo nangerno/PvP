@@ -374,37 +374,6 @@ const Round5 = {
             }
 
             totalClicked++;
-            if (totalClicked == clickLimit) {
-              tilesGroup.children.iterate((tile) => {
-                tile.disableInteractive();
-              });
-              this.time.delayedCall(2000, () => {
-                this.registry.set("currentRound", 5);
-                // this.scene.start("Defeat");
-                if (
-                  this.registry.get("playerRedScore") >
-                  this.registry.get("playerBlueScore")
-                ) {
-                  console.log(
-                    "Red player has a higher score:",
-                    this.registry.get("playerRedScore")
-                  );
-                } else if (
-                  this.registry.get("playerRedScore") <
-                  this.registry.get("playerBlueScore")
-                ) {
-                  console.log(
-                    "Blue player has a higher score:",
-                    this.registry.get("playerBlueScore")
-                  );
-                } else {
-                  console.log(
-                    "Both players have the same score:",
-                    this.registry.get("playerRedScore")
-                  );
-                }
-              });
-            }
 
             // Get the clicked player's last position
             let lastPosition =
@@ -563,6 +532,39 @@ const Round5 = {
               console.log("Invalid move");
               totalClicked--;
             }
+
+            if (totalClicked == clickLimit) {
+              tilesGroup.children.iterate((tile) => {
+                tile.disableInteractive();
+              });
+              this.time.delayedCall(2000, () => {
+                this.registry.set("currentRound", 5);
+                // this.scene.start("Defeat");
+                if (
+                  this.registry.get("playerRedScore") >
+                  this.registry.get("playerBlueScore")
+                ) {
+                  console.log(
+                    "Red player has a higher score:",
+                    this.registry.get("playerRedScore")
+                  );
+                } else if (
+                  this.registry.get("playerRedScore") <
+                  this.registry.get("playerBlueScore")
+                ) {
+                  console.log(
+                    "Blue player has a higher score:",
+                    this.registry.get("playerBlueScore")
+                  );
+                } else {
+                  console.log(
+                    "Both players have the same score:",
+                    this.registry.get("playerRedScore")
+                  );
+                }
+              });
+            }
+            
           });
         })(tileIndex);
 

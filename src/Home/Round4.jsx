@@ -354,17 +354,7 @@ const Round4 = {
             }
 
             totalClicked++;
-            if (totalClicked == clickLimit) {
-              tilesGroup.children.iterate((tile) => {
-                tile.disableInteractive();
-              });
-              this.time.delayedCall(2000, () => {
-                this.registry.set("currentRound", 4);
-                this.scene.start("RoundLoading");
-              });
-            }
-
-            // Get the clicked player's last position
+          
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0
@@ -455,7 +445,7 @@ const Round4 = {
                     .image(x, y, currentPlayer === "red" ? "blue" : "red")
                     .setDisplaySize(tileSize, tileSize);
                   this.add
-                    .text(x, y, gridValue[index], {
+                    .text(x, y, this.registry.get("trapValue"), {
                       fontSize: "24px",
                       fontFamily: "Arial",
                       color: "#ffffff",
@@ -513,6 +503,16 @@ const Round4 = {
             } else {
               console.log("Invalid move");
               totalClicked--;
+            }
+            
+            if (totalClicked == clickLimit) {
+              tilesGroup.children.iterate((tile) => {
+                tile.disableInteractive();
+              });
+              this.time.delayedCall(2000, () => {
+                this.registry.set("currentRound", 4);
+                this.scene.start("RoundLoading");
+              });
             }
           });
         })(tileIndex);

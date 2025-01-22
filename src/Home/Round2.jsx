@@ -37,6 +37,9 @@ const Round2 = {
       "roundmystery",
       "roundreward",
       "roundtrap",
+      //tile link image
+      "corner-bottom-right",
+      "corner-top-left",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -195,11 +198,12 @@ const Round2 = {
 
     let tileIndex = 0;
     const tilesGroup = this.add.group();
-
+      
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
         const y = startY + row * (tileSize + spacing);
+        
         let tile;
         // revealed tile
         if (revealedPositions.includes(tileIndex)) {
@@ -339,16 +343,6 @@ const Round2 = {
 
             totalClicked++;
 
-            if (totalClicked == clickLimit) {
-              tilesGroup.children.iterate((tile) => {
-                tile.disableInteractive();
-              });
-              this.time.delayedCall(2000, () => {
-                this.registry.set("currentRound", 2);
-                this.scene.start("RoundLoading");
-              });
-            }
-
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0
@@ -381,6 +375,7 @@ const Round2 = {
                 currentPlayerKey,
                 currentPlayerScore + gridValue[index]
               );
+
               // Update the tile and move the player
               if (index === mysteryTilePos) {
                 console.log("Mystery tile clicked!");
@@ -456,6 +451,7 @@ const Round2 = {
               // Toggle the player and update the UI
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
               console.log(currentPlayer);
+
               console.log(
                 "------blue--->",
                 this.registry.get("playerBlueClickedPos")
@@ -478,6 +474,18 @@ const Round2 = {
               console.log("Invalid move");
               totalClicked--;
             }
+
+            if (totalClicked == clickLimit) {
+              tilesGroup.children.iterate((tile) => {
+                tile.disableInteractive();
+              });
+              this.time.delayedCall(2000, () => {
+                this.registry.set("currentRound", 2);
+                this.scene.start("RoundLoading");
+              });
+            }
+
+            
           });
         })(tileIndex);
 

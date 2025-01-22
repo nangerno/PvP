@@ -368,16 +368,6 @@ const Round3 = {
 
             totalClicked++;
 
-            if (totalClicked == clickLimit) {
-              tilesGroup.children.iterate((tile) => {
-                tile.disableInteractive();
-              });
-              this.time.delayedCall(2000, () => {
-                this.registry.set("currentRound", 3);
-                this.scene.start("RoundLoading");
-              });
-            }
-
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0
@@ -506,6 +496,17 @@ const Round3 = {
               console.log("Invalid move");
               totalClicked--;
             }
+
+            if (totalClicked == clickLimit) {
+              tilesGroup.children.iterate((tile) => {
+                tile.disableInteractive();
+              });
+              this.time.delayedCall(2000, () => {
+                this.registry.set("currentRound", 3);
+                this.scene.start("RoundLoading");
+              });
+            }
+            
           });
         })(tileIndex);
 
