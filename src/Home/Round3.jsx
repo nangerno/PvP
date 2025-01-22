@@ -173,34 +173,28 @@ const Round3 = {
 
     const getRandomPosition = (min, max) =>
       Math.floor(Math.random() * (max - min + 1)) + min;
-    console.log("------blue--->", this.registry.get("playerBlueClickedPos"));
-    console.log("------red--->", this.registry.get("playerRedClickedPos"));
-    const revealedPositions = this.registry.get("revealedPos");
-    let mysteryTilePos = this.registry.get("mysteryPos");
-    let round2RewardPos = this.registry.get("round2RewardPos");
     const gridValue = this.registry.get("gridValue");
-
-    let trapPos;
-    let trapPos2;
+    let trapPos, trapPos2;
+    
     do {
       trapPos = getRandomPosition(0, 15);
     } while (
-      revealedPositions.includes(trapPos) ||
+      this.registry.get("revealedPos").includes(trapPos) ||
       this.registry.get("playerBlueClickedPos").includes(trapPos) ||
       this.registry.get("playerRedClickedPos").includes(trapPos) ||
-      mysteryTilePos === trapPos ||
-      round2RewardPos === trapPos
+      this.registry.get("mysteryPos") === trapPos ||
+      this.registry.get("round2RewardPos") === trapPos
     );
     
     do {
       trapPos2 = getRandomPosition(0, 15);
     } while (
       trapPos2 === trapPos ||
-      revealedPositions.includes(trapPos2) ||
+      this.registry.get("revealedPos").includes(trapPos2) ||
       this.registry.get("playerBlueClickedPos").includes(trapPos2) ||
       this.registry.get("playerRedClickedPos").includes(trapPos2) ||
-      mysteryTilePos === trapPos2 ||
-      round2RewardPos === trapPos2
+      this.registry.get("mysteryPos") === trapPos2 ||
+      this.registry.get("round2RewardPos") === trapPos2
     );
     this.registry.set("trapPos", trapPos);
     this.registry.set("trapPos2", trapPos2);
@@ -215,7 +209,7 @@ const Round3 = {
         const x = startX + col * (tileSize + spacing);
         const y = startY + row * (tileSize + spacing);
         let tile;
-        if (revealedPositions.includes(tileIndex)) {
+        if (this.registry.get("revealedPos").includes(tileIndex)) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -245,7 +239,7 @@ const Round3 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-        } else if (tileIndex === mysteryTilePos) {
+        } else if (tileIndex === this.registry.get("mysteryPos")) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -412,7 +406,7 @@ const Round3 = {
                 currentPlayerKey,
                 currentPlayerScore + gridValue[index]
               );
-              if (index === mysteryTilePos) {
+              if (index === this.registry.get("mysteryPos")) {
                 console.log("Mystery tile clicked!");
                 tile = this.add
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")
@@ -435,7 +429,7 @@ const Round3 = {
                       ...(this.registry.get("playerRedClickedPos") || []),
                       index,
                     ]);
-              } else if (revealedPositions.includes(index)) {
+              } else if (this.registry.get("revealedPos").includes(index)) {
                 console.log("Revealed tile clicked!");
                 tile = this.add
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")

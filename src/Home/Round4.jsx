@@ -168,7 +168,6 @@ const Round4 = {
     const clickLimit = 2;
     let totalClicked = 0;
 
-    const revealedPositions = this.registry.get("revealedPos");
     const gridValue = this.registry.get("gridValue");
 
     let tileIndex = 0;
@@ -179,7 +178,7 @@ const Round4 = {
         const x = startX + col * (tileSize + spacing);
         const y = startY + row * (tileSize + spacing);
         let tile;
-        if (revealedPositions.includes(tileIndex)) {
+        if (this.registry.get("revealedPos").includes(tileIndex)) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -420,7 +419,7 @@ const Round4 = {
                       ...(this.registry.get("playerRedClickedPos") || []),
                       index,
                     ]);
-              } else if (revealedPositions.includes(index)) {
+              } else if (this.registry.get("revealedPos").includes(index)) {
                 console.log("Revealed tile clicked!");
                 tile = this.add
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")
