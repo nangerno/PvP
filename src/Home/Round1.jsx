@@ -8,7 +8,6 @@ const Round1 = {
       "match-bg",
       "logo-background",
       "logo",
-      "home-menu",
       "progressbar",
       "confirmbutton",
       "player1",

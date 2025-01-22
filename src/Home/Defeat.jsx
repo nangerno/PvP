@@ -8,7 +8,6 @@ const Defeat = {
       "match-bg",
       "logo-background",
       "logo",
-      "home-menu",
       "progressbar",
       "confirmbutton",
       "player1",

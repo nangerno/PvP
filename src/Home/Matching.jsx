@@ -8,7 +8,6 @@ const Matching = {
       "match-bg",
       "logo-background",
       "logo",
-      "home-menu",
       "progressbar",
       "confirmbutton",
       "player1",
@@ -36,8 +35,32 @@ const Matching = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
+      
+    // Main menu
+    const menuBackground = this.add.image(200, 770, "menu");
+    menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);
+    const menuContainer = this.add.container(200, 770);
+    const iconWidth = 64;
+    const totalIcons = 5;
+    const spacing =
+      (this.cameras.main.width - totalIcons * iconWidth) / (totalIcons + 1);
 
-    this.add.image(200, 760, "home-menu");
+    for (let i = 0; i < totalIcons; i++) {
+      const x =
+        -this.cameras.main.width / 2 +
+        spacing +
+        i * (iconWidth + spacing) +
+        iconWidth / 2;
+      const y = -10;
+      const icon = this.add
+        .image(x, y, `menu${i + 1}`)
+        .setDisplaySize(iconWidth, iconWidth);
+      icon.setInteractive();
+      icon.on("pointerdown", () => {
+        console.log(`menu ${i + 1} clicked!`);
+      });
+      menuContainer.add(icon);
+    }
 
     const MatchBg = this.add.image(200, 400, "match-bg");
     MatchBg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
