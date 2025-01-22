@@ -178,7 +178,6 @@ const SelectWager = {
       menuContainer.add(icon);
     }
   },
-  update: function () {},
 };
 
 export default SelectWager;

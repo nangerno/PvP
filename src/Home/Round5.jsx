@@ -166,7 +166,7 @@ const Round5 = {
 
     const tileSize = 60;
     const gridSize = 4;
-    const startX = 90;
+    const startX = 92.5;
     const startY = 300;
     const spacing = 10;
     const clickLimit = 2;
@@ -557,6 +557,7 @@ const Round5 = {
                     "Red player has a higher score:",
                     this.registry.get("playerRedScore")
                   );
+                  this.scene.launch("Defeat");
                 } else if (
                   this.registry.get("playerRedScore") <
                   this.registry.get("playerBlueScore")
@@ -565,11 +566,13 @@ const Round5 = {
                     "Blue player has a higher score:",
                     this.registry.get("playerBlueScore")
                   );
+                  this.scene.launch("Victory");
                 } else {
                   console.log(
                     "Both players have the same score:",
                     this.registry.get("playerRedScore")
                   );
+                  this.scene.launch("Round6");
                 }
               });
             }

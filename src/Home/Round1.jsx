@@ -169,7 +169,7 @@ const Round1 = {
 
     const tileSize = 60;
     const gridSize = 4;
-    const startX = 90;
+    const startX = 92.5;
     const startY = 300;
     const spacing = 10;
     const clickLimit = 2;

@@ -165,7 +165,7 @@ const Round2 = {
 
     const tileSize = 60;
     const gridSize = 4;
-    const startX = 90;
+    const startX = 92.5;
     const startY = 300;
     const spacing = 10;
     const clickLimit = 2;
@@ -191,7 +191,7 @@ const Round2 = {
 
     let tileIndex = 0;
     const tilesGroup = this.add.group();
-      
+    
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -343,20 +343,16 @@ const Round2 = {
                 ? this.registry.get("playerRedClickedPos").slice(-1)[0]
                 : undefined;
 
-            // Helper function to check if the move is valid
             const isAdjacent = (lastPos, newPos) => {
               const lastRow = Math.floor(lastPos / gridSize);
               const lastCol = lastPos % gridSize;
               const newRow = Math.floor(newPos / gridSize);
               const newCol = newPos % gridSize;
-
-              // Check if the new position is adjacent to the last position (horizontal, vertical, or diagonal)
               const rowDiff = Math.abs(lastRow - newRow);
               const colDiff = Math.abs(lastCol - newCol);
               return rowDiff <= 1 && colDiff <= 1;
             };
 
-            // If the player hasn't clicked any tile yet, or it's their first move, allow the click
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
               const currentPlayerKey =
                 currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
@@ -441,7 +437,7 @@ const Round2 = {
 
               // Toggle the player and update the UI
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
-              
+
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );

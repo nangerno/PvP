@@ -14,6 +14,8 @@ const GridLocked = {
       "victory",
       "rematch",
       "nextmatch",
+      "gridlocked",
+      "gridlockedLabel",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
 
@@ -24,21 +26,13 @@ const GridLocked = {
     this.load.image("player1", "player1.png");
   },
   create: function () {
-    const defeatBg = this.add.image(200, 400, "gridlocked");
-
-    const matchingText = this.add
-      .text(200, 350, "GRIDLOCKED", {
-        fontSize: "32px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-
+    this.add.image(200, 400, "gridlocked");
+    this.add.image(200, 350, "gridlockedLabel");
+    
     let counter = 5;
 
     const counterText = this.add
-      .text(200, 380, `Exit to Home in ${counter}`, {
+      .text(200, 390, `Exit to Home in ${counter}`, {
         fontSize: "20px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -46,25 +40,15 @@ const GridLocked = {
       })
       .setOrigin(0.5, 0.5);
 
-    let gameStarted = false;
-
     this.time.addEvent({
       delay: 1000,
       callback: () => {
         if (counter > 0) {
           counter--;
           counterText.setText(`Exit to Home in ${counter}`);
-        } else if (!gameStarted) {
-          gameStarted = true;
-
-          //   this.add
-          //     .text(200, 210, "Game start!", {
-          //       fontSize: "24px",
-          //       fontFamily: "Arial",
-          //       color: "#ffffff",
-          //       align: "center",
-          //     })
-          //     .setOrigin(0.5, 0.5);
+        } else {
+          this.scene.stop("Round5");
+          this.scene.start("SelectWager");
         }
       },
       loop: true,

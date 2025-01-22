@@ -14,6 +14,7 @@ const Victory = {
       "victory",
       "rematch",
       "nextmatch",
+      "victoryLabel"
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
 
@@ -24,22 +25,13 @@ const Victory = {
     this.load.image("player1", "player1.png");
   },
   create: function () {
-    const victoryBg = this.add.image(200, 400, "victory");
-    // victoryBg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
-
-    const matchingText = this.add
-      .text(200, 350, "VICTORY", {
-        fontSize: "32px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
+    this.add.image(200, 400, "victory");
+    this.add.image(200, 350, "victoryLabel");
 
     let counter = 5;
 
     const counterText = this.add
-      .text(200, 380, `Exit to Home in ${counter}`, {
+      .text(200, 390, `Exit to Home in ${counter}`, {
         fontSize: "20px",
         fontFamily: "Arial",
         color: "#ffffff",

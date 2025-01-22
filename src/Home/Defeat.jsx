@@ -14,6 +14,7 @@ const Defeat = {
       "victory",
       "rematch",
       "nextmatch",
+      "defeatLabel"
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
 
@@ -25,20 +26,12 @@ const Defeat = {
   },
   create: function () {
     const defeatBg = this.add.image(200, 400, "victory");
-
-    const matchingText = this.add
-      .text(200, 350, "DEFEAT", {
-        fontSize: "32px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
+    this.add.image(200, 350, "defeatLabel");
 
     let counter = 5;
 
     const counterText = this.add
-      .text(200, 380, `Exit to Home in ${counter}`, {
+      .text(200, 390, `Exit to Home in ${counter}`, {
         fontSize: "20px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -55,6 +48,7 @@ const Defeat = {
           counter--;
           counterText.setText(`Exit to Home in ${counter}`);
         } else {
+          this.scene.stop("Round5");
           this.scene.start("SelectWager");
           //   this.add
           //     .text(200, 210, "Game start!", {

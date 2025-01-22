@@ -162,7 +162,7 @@ const Round4 = {
 
     const tileSize = 60;
     const gridSize = 4;
-    const startX = 90;
+    const startX = 92.5;
     const startY = 300;
     const spacing = 10;
     const clickLimit = 2;
@@ -173,6 +173,23 @@ const Round4 = {
     let tileIndex = 0;
     const tilesGroup = this.add.group();
 
+
+
+    const isPlayerLocked = (currentPosition, gridSize, playerPositions, opponentPositions) => {
+      const directions = [-1, 1, -gridSize, gridSize, -gridSize - 1, -gridSize + 1, gridSize - 1, gridSize + 1];
+      const occupiedPositions = [...playerPositions, ...opponentPositions];
+
+      const isValidMove = (position) => {
+        if (position < 0 || position >= gridSize * gridSize) return false;
+        if (Math.abs(position % gridSize - currentPosition % gridSize) > 1) return false; // Ensure the move is within the same row or adjacent rows
+        return !occupiedPositions.includes(position);
+      }
+
+      return !directions.some(direction => isValidMove(currentPosition + direction)); // If no valid move, player is locked
+    }
+
+
+    
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -511,7 +528,16 @@ const Round4 = {
               console.log("Invalid move");
               totalClicked--;
             }
-            
+            const isLocked = isPlayerLocked(index, gridSize, playerBlueClickedPos, playerRedClickedPos);
+            if (isLocked) {
+              console.log(`${currentPlayer=='red'?'blue':'red'} is locked and cannot move.`);
+              this.registry.set("gameOver", true);
+              tilesGroup.children.iterate((tile) => {
+                tile.disableInteractive();
+              });
+              return;
+            }
+
             if (totalClicked == clickLimit) {
               tilesGroup.children.iterate((tile) => {
                 tile.disableInteractive();

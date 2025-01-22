@@ -157,7 +157,7 @@ const StartGame = {
 
     const tileSize = 60;
     const gridSize = 4;
-    const startX = 90;
+    const startX = 92.5;
     const startY = 300;
     const spacing = 10;
 
@@ -316,7 +316,7 @@ const StartGame = {
       coin.setY(centerY);
       this.tweens.add({
         targets: coin,
-        scale: 0.1,
+        scale: 0,
         angle: 360,
         y: centerY - 180,
         duration: 1500,
