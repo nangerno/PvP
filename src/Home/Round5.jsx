@@ -526,7 +526,7 @@ const Round5 = {
               }
 
               // Toggle the player and update the UI
-              currentPlayer = currentPlayer === "red" ? "blue" : "red";
+              
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );
@@ -572,10 +572,13 @@ const Round5 = {
                     "Both players have the same score:",
                     this.registry.get("playerRedScore")
                   );
-                  this.scene.launch("Round6");
+
+                  this.scene.launch("RoundLoading");
                 }
               });
             }
+
+            currentPlayer = currentPlayer === "red" ? "blue" : "red";
             
           });
         })(tileIndex);

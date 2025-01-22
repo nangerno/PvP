@@ -558,7 +558,7 @@ const Round3 = {
               }
 
               // Toggle the player and update the UI
-              currentPlayer = currentPlayer === "red" ? "blue" : "red";
+              
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );
@@ -590,9 +590,11 @@ const Round3 = {
               });
               this.time.delayedCall(2000, () => {
                 this.registry.set("currentRound", 3);
-                this.scene.start("RoundLoading");
+                this.scene.launch("RoundLoading");
               });
             }
+
+            currentPlayer = currentPlayer === "red" ? "blue" : "red";
             
           });
         })(tileIndex);
