@@ -255,11 +255,13 @@ const StartGame = {
     let round5RewardValue = getRandomRewardValue();
     let mysteryValue = getFinalValue(getRandomMysteryValue());
     let trapValue = getFinalValue(getRandomTrapValue());
+    let trapValue2 = getFinalValue(getRandomTrapValue());
 
     this.registry.set("round2RewardValue", round2RewardValue);
     this.registry.set("round5RewardValue", round5RewardValue);
     this.registry.set("mysteryValue", mysteryValue);
     this.registry.set("trapValue", trapValue);
+    this.registry.set("trapValue2", trapValue2);
 
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
