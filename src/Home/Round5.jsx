@@ -193,9 +193,10 @@ const Round5 = {
 
     console.log("==>round5RewardPos", round5RewardPos);
     console.log("====>", this.registry.get("trapPos"));
+    console.log("====>", this.registry.get("trapPos2"));
     console.log("====>", this.registry.get("trapValue"));
     console.log("------blue--->", this.registry.get("playerBlueClickedPos"));
-    console.log("------red--->", this.registry.get("playerRedClickedPos"));
+    console.log("------red---->", this.registry.get("playerRedClickedPos"));
 
     let tileIndex = 0;
     const tilesGroup = this.add.group();
@@ -526,15 +527,6 @@ const Round5 = {
 
               // Toggle the player and update the UI
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
-              console.log(currentPlayer);
-              console.log(
-                "------blue--->",
-                this.registry.get("playerBlueClickedPos")
-              );
-              console.log(
-                "------red--->",
-                this.registry.get("playerRedClickedPos")
-              );
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );

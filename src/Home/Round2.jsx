@@ -176,7 +176,7 @@ const Round2 = {
 
     const gridValue = this.registry.get("gridValue");
     let round2RewardPos;
-    
+
     do {
       round2RewardPos = getRandomPosition(0, 15);
       this.registry.set("round2RewardPos", round2RewardPos);
@@ -441,16 +441,7 @@ const Round2 = {
 
               // Toggle the player and update the UI
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
-              console.log(currentPlayer);
-
-              console.log(
-                "------blue--->",
-                this.registry.get("playerBlueClickedPos")
-              );
-              console.log(
-                "------red--->",
-                this.registry.get("playerRedClickedPos")
-              );
+              
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );

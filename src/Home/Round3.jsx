@@ -175,7 +175,7 @@ const Round3 = {
       Math.floor(Math.random() * (max - min + 1)) + min;
     const gridValue = this.registry.get("gridValue");
     let trapPos, trapPos2;
-    
+
     do {
       trapPos = getRandomPosition(0, 15);
     } while (
@@ -198,6 +198,7 @@ const Round3 = {
     );
     this.registry.set("trapPos", trapPos);
     this.registry.set("trapPos2", trapPos2);
+
     console.log("==>trapPos", trapPos);
     console.log("==>trapPos2", trapPos2);
 
@@ -541,15 +542,6 @@ const Round3 = {
 
               // Toggle the player and update the UI
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
-              console.log(currentPlayer);
-              console.log(
-                "------blue--->",
-                this.registry.get("playerBlueClickedPos")
-              );
-              console.log(
-                "------red--->",
-                this.registry.get("playerRedClickedPos")
-              );
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );
