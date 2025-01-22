@@ -39,25 +39,15 @@ const Victory = {
       })
       .setOrigin(0.5, 0.5);
 
-    let gameStarted = false;
-
     this.time.addEvent({
       delay: 1000,
       callback: () => {
         if (counter > 0) {
           counter--;
           counterText.setText(`Exit to Home in ${counter}`);
-        } else if (!gameStarted) {
-          gameStarted = true;
-
-          //   this.add
-          //     .text(200, 210, "Game start!", {
-          //       fontSize: "24px",
-          //       fontFamily: "Arial",
-          //       color: "#ffffff",
-          //       align: "center",
-          //     })
-          //     .setOrigin(0.5, 0.5);
+        } else {
+          this.scene.stop("Round5");
+          this.scene.start("SelectWager");
         }
       },
       loop: true,

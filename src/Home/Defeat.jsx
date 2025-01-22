@@ -25,7 +25,7 @@ const Defeat = {
     this.load.image("player1", "player1.png");
   },
   create: function () {
-    const defeatBg = this.add.image(200, 400, "victory");
+    this.add.image(200, 400, "victory");
     this.add.image(200, 350, "defeatLabel");
 
     let counter = 5;
@@ -39,8 +39,6 @@ const Defeat = {
       })
       .setOrigin(0.5, 0.5);
 
-    let gameStarted = false;
-
     this.time.addEvent({
       delay: 1000,
       callback: () => {
@@ -50,14 +48,6 @@ const Defeat = {
         } else {
           this.scene.stop("Round5");
           this.scene.start("SelectWager");
-          //   this.add
-          //     .text(200, 210, "Game start!", {
-          //       fontSize: "24px",
-          //       fontFamily: "Arial",
-          //       color: "#ffffff",
-          //       align: "center",
-          //     })
-          //     .setOrigin(0.5, 0.5);
         }
       },
       loop: true,
