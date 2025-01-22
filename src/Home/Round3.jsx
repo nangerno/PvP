@@ -61,7 +61,7 @@ const Round3 = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    this.add
+    const stateText = this.add
       .text(200, 54, currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn", {
         fontSize: "18px",
         fontFamily: "Arial",
