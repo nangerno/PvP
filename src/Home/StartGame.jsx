@@ -312,7 +312,7 @@ const StartGame = {
         targets: coin,
         scale: 0.1,
         angle: 360,
-        y: centerY - 200,
+        y: centerY - 180,
         duration: 1500,
         delay: 1000,
         ease: "Cubic.easeOut",

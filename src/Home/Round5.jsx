@@ -347,7 +347,56 @@ const Round5 = {
               .image(x, y, "roundreward")
               .setDisplaySize(tileSize, tileSize);
           }
-        } else {
+        } 
+        
+        else if (tileIndex === this.registry.get("trapPos")) {
+          const isRedTile = this.registry
+            .get("playerRedClickedPos")
+            .includes(tileIndex);
+
+          const isBlueTile = this.registry
+            .get("playerBlueClickedPos")
+            .includes(tileIndex);
+          if (isRedTile) {
+            tile = this.add
+              .image(x, y, "previousred")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(x, y, this.registry.get("trapValue"), {
+                fontSize: "24px",
+                fontFamily: "Arial",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              })
+              .setOrigin(0.5, 0.5);
+          } else if (isBlueTile) {
+            tile = this.add
+              .image(x, y, "previousblue")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(x, y, this.registry.get("trapValue"), {
+                fontSize: "24px",
+                fontFamily: "Arial",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              })
+              .setOrigin(0.5, 0.5);
+          } else {
+            tile = this.add
+              .image(x, y, "unrevealed")
+              .setDisplaySize(tileSize, tileSize);
+          }
+        }
+
+
+
+
+
+
+
+        else {
           tile = this.add
             .image(x, y, "unreveal")
             .setDisplaySize(tileSize, tileSize);
