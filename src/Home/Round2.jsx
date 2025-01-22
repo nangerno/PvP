@@ -230,9 +230,7 @@ const Round2 = {
             .text(
               x,
               y,
-              mysteryTilePos === tileIndex
-                ? this.registry.get("mysteryValue")
-                : gridValue[tileIndex],
+              gridValue[tileIndex],
               {
                 fontSize: "24px",
                 fontFamily: "Arial",
@@ -255,7 +253,7 @@ const Round2 = {
               .image(x, y, "previousred")
               .setDisplaySize(tileSize, tileSize);
             this.add
-              .text(x, y, gridValue[tileIndex], {
+              .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
                 fontFamily: "Arial",
                 color: "#ffffff",
@@ -268,7 +266,7 @@ const Round2 = {
               .image(x, y, "previousblue")
               .setDisplaySize(tileSize, tileSize);
             this.add
-              .text(x, y, gridValue[tileIndex], {
+              .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
                 fontFamily: "Arial",
                 color: "#ffffff",

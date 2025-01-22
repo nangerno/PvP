@@ -241,10 +241,8 @@ const StartGame = {
         return { type: "R", value: getRandomRewardValue() };
       }
     };
-    let round2RewardValue = getRandomRewardValue();
-    let round5RewardValue = getRandomRewardValue();
-    let mysteryValue = getRandomMysteryValue();
-    let trapValue = getRandomTrapValue();
+
+
     const getFinalValue = (reward) => {
       if (typeof reward.value === "object" && reward.value !== null) {
         return reward.value.value;
@@ -252,10 +250,16 @@ const StartGame = {
       return reward.value;
     };
 
-    this.registry.set("round2RewardValue", getFinalValue(round2RewardValue));
-    this.registry.set("round5RewardValue", getFinalValue(round5RewardValue));
-    this.registry.set("mysteryValue", getFinalValue(mysteryValue));
-    this.registry.set("trapValue", getFinalValue(trapValue));
+
+    let round2RewardValue = getFinalValue(getRandomRewardValue());
+    let round5RewardValue = getRandomRewardValue();
+    let mysteryValue = getFinalValue(getRandomMysteryValue());
+    let trapValue = getFinalValue(getRandomTrapValue());
+
+    this.registry.set("round2RewardValue", round2RewardValue);
+    this.registry.set("round5RewardValue", round5RewardValue);
+    this.registry.set("mysteryValue", mysteryValue);
+    this.registry.set("trapValue", trapValue);
 
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {

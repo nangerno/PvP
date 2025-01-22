@@ -174,28 +174,28 @@ const Round5 = {
 
     const getRandomPosition = (min, max) =>
       Math.floor(Math.random() * (max - min + 1)) + min;
-    console.log("------blue--->", this.registry.get("playerBlueClickedPos"));
-    console.log("------red--->", this.registry.get("playerRedClickedPos"));
-    const revealedPositions = this.registry.get("revealedPos");
-    let mysteryTilePos = this.registry.get("mysteryPos");
-    let round2RewardPos = this.registry.get("round2RewardPos");
-    let trapPos = this.registry.get("trapPos");
-    const gridValue = this.registry.get("gridValue");
 
+    const gridValue = this.registry.get("gridValue");
     let round5RewardPos;
+
     do {
       round5RewardPos = getRandomPosition(0, 15);
       this.registry.set("round5RewardPos", round5RewardPos);
     } while (
-      revealedPositions.includes(round5RewardPos) ||
+      this.registry.get("revealedPos").includes(round5RewardPos) ||
       this.registry.get("playerBlueClickedPos").includes(round5RewardPos) ||
       this.registry.get("playerRedClickedPos").includes(round5RewardPos) ||
-      mysteryTilePos === round5RewardPos ||
-      round2RewardPos === round5RewardPos ||
-      trapPos === round5RewardPos
+      this.registry.get("mysteryPos") === round5RewardPos ||
+      this.registry.get("round2RewardPos") === round5RewardPos ||
+      this.registry.get("trapPos") === round5RewardPos
     );
     this.registry.set("round5RewardPos", round5RewardPos);
+
     console.log("==>round5RewardPos", round5RewardPos);
+    console.log("====>", this.registry.get("trapPos"));
+    console.log("====>", this.registry.get("trapValue"));
+    console.log("------blue--->", this.registry.get("playerBlueClickedPos"));
+    console.log("------red--->", this.registry.get("playerRedClickedPos"));
 
     let tileIndex = 0;
     const tilesGroup = this.add.group();
@@ -205,7 +205,7 @@ const Round5 = {
         const x = startX + col * (tileSize + spacing);
         const y = startY + row * (tileSize + spacing);
         let tile;
-        if (revealedPositions.includes(tileIndex)) {
+        if (this.registry.get("revealedPos").includes(tileIndex)) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -235,7 +235,7 @@ const Round5 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-        } else if (tileIndex === mysteryTilePos) {
+        } else if (tileIndex === this.registry.get("mysteryPos")) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -248,7 +248,7 @@ const Round5 = {
               .image(x, y, "previousred")
               .setDisplaySize(tileSize, tileSize);
             this.add
-              .text(x, y, gridValue[tileIndex], {
+              .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
                 fontFamily: "Arial",
                 color: "#ffffff",
@@ -261,7 +261,7 @@ const Round5 = {
               .image(x, y, "previousblue")
               .setDisplaySize(tileSize, tileSize);
             this.add
-              .text(x, y, gridValue[tileIndex], {
+              .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
                 fontFamily: "Arial",
                 color: "#ffffff",
@@ -281,7 +281,7 @@ const Round5 = {
             .image(x, y, "previousblue")
             .setDisplaySize(tileSize, tileSize);
           this.add
-            .text(x, y, gridValue[tileIndex], {
+            .text(x, y, tileIndex===this.registry.get("trapPos")?this.registry.get("trapValue"):gridValue[tileIndex], {
               fontSize: "24px",
               fontFamily: "Arial",
               color: "#ffffff",
@@ -300,7 +300,7 @@ const Round5 = {
             .image(x, y, "previousred")
             .setDisplaySize(tileSize, tileSize);
           this.add
-            .text(x, y, gridValue[tileIndex], {
+            .text(x, y, tileIndex===this.registry.get("trapPos")?this.registry.get("trapValue"):gridValue[tileIndex], {
               fontSize: "24px",
               fontFamily: "Arial",
               color: "#ffffff",
@@ -308,7 +308,9 @@ const Round5 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-        } else if (tileIndex === this.registry.get("round2RewardPos")) {
+        } 
+        
+        else if (tileIndex === this.registry.get("round2RewardPos")) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -348,54 +350,7 @@ const Round5 = {
               .setDisplaySize(tileSize, tileSize);
           }
         } 
-        
-        else if (tileIndex === this.registry.get("trapPos")) {
-          const isRedTile = this.registry
-            .get("playerRedClickedPos")
-            .includes(tileIndex);
-
-          const isBlueTile = this.registry
-            .get("playerBlueClickedPos")
-            .includes(tileIndex);
-          if (isRedTile) {
-            tile = this.add
-              .image(x, y, "previousred")
-              .setDisplaySize(tileSize, tileSize);
-            this.add
-              .text(x, y, this.registry.get("trapValue"), {
-                fontSize: "24px",
-                fontFamily: "Arial",
-                color: "#ffffff",
-                align: "center",
-                fontWeight: "bold",
-              })
-              .setOrigin(0.5, 0.5);
-          } else if (isBlueTile) {
-            tile = this.add
-              .image(x, y, "previousblue")
-              .setDisplaySize(tileSize, tileSize);
-            this.add
-              .text(x, y, this.registry.get("trapValue"), {
-                fontSize: "24px",
-                fontFamily: "Arial",
-                color: "#ffffff",
-                align: "center",
-                fontWeight: "bold",
-              })
-              .setOrigin(0.5, 0.5);
-          } else {
-            tile = this.add
-              .image(x, y, "unrevealed")
-              .setDisplaySize(tileSize, tileSize);
-          }
-        }
-
-
-
-
-
-
-
+      
         else {
           tile = this.add
             .image(x, y, "unreveal")
@@ -465,13 +420,13 @@ const Round5 = {
                 this.registry.get("playerRedScore")
               );
               // Update the tile and move the player
-              if (index === mysteryTilePos) {
+              if (index === this.registry.get("mysteryPos")) {
                 console.log("Mystery tile clicked!");
                 tile = this.add
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")
                   .setDisplaySize(tileSize, tileSize);
                 this.add
-                  .text(x, y, gridValue[index], {
+                  .text(x, y, this.registry.get("mysteryValue"), {
                     fontSize: "24px",
                     fontFamily: "Arial",
                     color: "#ffffff",
@@ -488,7 +443,7 @@ const Round5 = {
                       ...(this.registry.get("playerRedClickedPos") || []),
                       index,
                     ]);
-              } else if (revealedPositions.includes(index)) {
+              } else if (this.registry.get("revealedPos").includes(index)) {
                 console.log("Revealed tile clicked!");
                 tile = this.add
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")
@@ -512,7 +467,6 @@ const Round5 = {
                       index,
                     ]);
               } else if (index === this.registry.get("trapPos")) {
-                console.log("Clicked trap tile");
                 tile = this.add
                   .image(x, y, "roundtrap")
                   .setDisplaySize(tileSize, tileSize);
@@ -521,7 +475,7 @@ const Round5 = {
                     .image(x, y, currentPlayer === "red" ? "blue" : "red")
                     .setDisplaySize(tileSize, tileSize);
                   this.add
-                    .text(x, y, gridValue[index], {
+                    .text(x, y, this.registry.get("trapValue"), {
                       fontSize: "24px",
                       fontFamily: "Arial",
                       color: "#ffffff",

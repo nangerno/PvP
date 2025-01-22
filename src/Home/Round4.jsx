@@ -40,9 +40,6 @@ const Round4 = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    console.log("==>revealed Postion", this.registry.get("revealedPos"));
-    console.log("==>mystery Postion", this.registry.get("mysteryPos"));
-    console.log("==>grid Value", this.registry.get("gridValue"));
     let currentPlayer = this.game.config.firstPlayer;
 
     const Bg = this.add.image(
@@ -171,14 +168,7 @@ const Round4 = {
     const clickLimit = 2;
     let totalClicked = 0;
 
-    const getRandomPosition = (min, max) =>
-      Math.floor(Math.random() * (max - min + 1)) + min;
-    console.log("------blue--->", this.registry.get("playerBlueClickedPos"));
-    console.log("------red--->", this.registry.get("playerRedClickedPos"));
     const revealedPositions = this.registry.get("revealedPos");
-    let mysteryTilePos = this.registry.get("mysteryPos");
-    let round2RewardPos = this.registry.get("round2RewardPos");
-    let trapPos = this.registry.get("trapPos");
     const gridValue = this.registry.get("gridValue");
 
     let tileIndex = 0;
@@ -219,7 +209,7 @@ const Round4 = {
               fontWeight: "bold",
             })
             .setOrigin(0.5, 0.5);
-        } else if (tileIndex === mysteryTilePos) {
+        } else if (tileIndex === this.registry.get("mysteryPos")) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -232,7 +222,7 @@ const Round4 = {
               .image(x, y, "previousred")
               .setDisplaySize(tileSize, tileSize);
             this.add
-              .text(x, y, gridValue[tileIndex], {
+              .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
                 fontFamily: "Arial",
                 color: "#ffffff",
@@ -245,7 +235,7 @@ const Round4 = {
               .image(x, y, "previousblue")
               .setDisplaySize(tileSize, tileSize);
             this.add
-              .text(x, y, gridValue[tileIndex], {
+              .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
                 fontFamily: "Arial",
                 color: "#ffffff",
@@ -265,7 +255,7 @@ const Round4 = {
             .image(x, y, "previousblue")
             .setDisplaySize(tileSize, tileSize);
           this.add
-            .text(x, y, gridValue[tileIndex], {
+            .text(x, y, tileIndex===this.registry.get("trapPos")?this.registry.get("trapValue"):gridValue[tileIndex], {
               fontSize: "24px",
               fontFamily: "Arial",
               color: "#ffffff",
@@ -280,7 +270,7 @@ const Round4 = {
             .image(x, y, "previousred")
             .setDisplaySize(tileSize, tileSize);
           this.add
-            .text(x, y, gridValue[tileIndex], {
+            .text(x, y, tileIndex===this.registry.get("trapPos")?this.registry.get("trapValue"):gridValue[tileIndex], {
               fontSize: "24px",
               fontFamily: "Arial",
               color: "#ffffff",
@@ -322,12 +312,16 @@ const Round4 = {
                 fontWeight: "bold",
               })
               .setOrigin(0.5, 0.5);
-          } else {
+          } 
+          
+          else {
             tile = this.add
               .image(x, y, "roundreward")
               .setDisplaySize(tileSize, tileSize);
           }
-        } else {
+        } 
+      
+        else {
           tile = this.add
             .image(x, y, "unreveal")
             .setDisplaySize(tileSize, tileSize);
@@ -388,7 +382,7 @@ const Round4 = {
                 currentPlayerScore + gridValue[index]
               );
               // Update the tile and move the player
-              if (index === mysteryTilePos) {
+              if (index === this.registry.get("mysteryPos")) {
                 console.log("Mystery tile clicked!");
                 tile = this.add
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")
@@ -453,6 +447,15 @@ const Round4 = {
                     })
                     .setOrigin(0.5, 0.5);
                 });
+                currentPlayer === "blue"
+                  ? this.registry.set("playerBlueClickedPos", [
+                      ...(this.registry.get("playerBlueClickedPos") || []),
+                      index,
+                    ])
+                  : this.registry.set("playerRedClickedPos", [
+                      ...(this.registry.get("playerRedClickedPos") || []),
+                      index,
+                    ]);
               } else {
                 console.log("Unrevealed tile clicked!");
                 tile = this.add
@@ -480,15 +483,6 @@ const Round4 = {
 
               // Toggle the player and update the UI
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
-              console.log(currentPlayer);
-              console.log(
-                "------blue--->",
-                this.registry.get("playerBlueClickedPos")
-              );
-              console.log(
-                "------red--->",
-                this.registry.get("playerRedClickedPos")
-              );
               turnText.setText(
                 currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
               );
@@ -519,8 +513,7 @@ const Round4 = {
         tileIndex++;
       }
     }
-  },
-  update: function () {},
+  }
 };
 
 export default Round4;
