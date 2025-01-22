@@ -58,7 +58,7 @@ const Round4 = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    this.add
+    const stateText = this.add
       .text(200, 54, currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn", {
         fontSize: "18px",
         fontFamily: "Arial",
@@ -163,7 +163,7 @@ const Round4 = {
     const tileSize = 60;
     const gridSize = 4;
     const startX = 92.5;
-    const startY = 300;
+    const startY = 295;
     const spacing = 10;
     const clickLimit = 2;
     let totalClicked = 0;
@@ -543,6 +543,7 @@ const Round4 = {
                 tile.disableInteractive();
               });
               this.time.delayedCall(2000, () => {
+                stateText.setText("Ending...");
                 this.registry.set("currentRound", 4);
                 this.scene.launch("RoundLoading");
               });
@@ -551,7 +552,7 @@ const Round4 = {
 
             currentPlayer = currentPlayer === "red" ? "blue" : "red";
 
-            
+
           });
         })(tileIndex);
 

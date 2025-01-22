@@ -158,7 +158,7 @@ const StartGame = {
     const tileSize = 60;
     const gridSize = 4;
     const startX = 92.5;
-    const startY = 300;
+    const startY = 295;
     const spacing = 10;
 
     const getRandomPosition = (min, max) =>

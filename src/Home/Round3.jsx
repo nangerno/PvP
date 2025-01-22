@@ -166,7 +166,7 @@ const Round3 = {
     const tileSize = 60;
     const gridSize = 4;
     const startX = 92.5;
-    const startY = 300;
+    const startY = 295;
     const spacing = 10;
     const clickLimit = 2;
     let totalClicked = 0;
@@ -589,6 +589,7 @@ const Round3 = {
                 tile.disableInteractive();
               });
               this.time.delayedCall(2000, () => {
+                stateText.setText("Ending...");
                 this.registry.set("currentRound", 3);
                 this.scene.launch("RoundLoading");
               });

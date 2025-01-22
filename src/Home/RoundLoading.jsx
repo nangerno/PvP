@@ -22,18 +22,6 @@ const RoundLoading = {
     this.load.image("player1", "player1.png");
   },
   create: function () {
-    // const Bg = this.add.image(200, 400, "battlebg");
-    // Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
-    // const BattleBanner = this.add.image(200, 20, "battlebanner");
-    // BattleBanner.setDisplaySize(this.cameras.main.width, 120);
-    // this.add
-    //   .text(200, 30, `Round ${this.registry.get("currentRound")}`, {
-    //     fontSize: "24px",
-    //     fontFamily: "Arial",
-    //     color: "#ffffff",
-    //     align: "center",
-    //   })
-    //   .setOrigin(0.5, 0.5);
     this.anims.create({
       key: "roundLoadingAnim",
       frames: this.anims.generateFrameNumbers("home-background", {

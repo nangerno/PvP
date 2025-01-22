@@ -10,10 +10,13 @@ import Round2 from "./Home/Round2";
 import Round3 from "./Home/Round3";
 import Round4 from "./Home/Round4";
 import Round5 from "./Home/Round5";
+import Round6 from "./Home/Round6";
+import Round7 from "./Home/Round7";
 import RoundLoading from "./Home/RoundLoading";
 import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
 import GridLocked from "./Home/GridLocked";
+
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -36,6 +39,8 @@ const Game = () => {
         Round3,
         Round4,
         Round5,
+        Round6,
+        Round7,
         RoundLoading,
         Victory,
         Defeat,
