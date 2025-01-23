@@ -36,6 +36,7 @@ const Round1 = {
   },
   create: function () {
     let currentPlayer = this.game.config.firstPlayer;
+    const isRedBot = !this.game.config.redPlayer;
 
     this.registry.set("playerBlueClickedPos", []);
     this.registry.set("playerRedClickedPos", []);
@@ -182,6 +183,35 @@ const Round1 = {
     let totalClicked = 0;
     const tilesGroup = this.add.group();
 
+    const botPlay = () => {
+      if(totalClicked == clickLimit) return;
+      const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
+      const allClickedPositions = [
+        ...this.registry.get("playerBlueClickedPos"),
+        ...playerRedClickedPos,
+      ];
+
+      const gridValue = this.registry.get("gridValue");
+      let validPositions = gridValue.map((_, index) => index).filter(
+        (index) => !allClickedPositions.includes(index)
+      );
+
+      if (validPositions.length > 0) {
+        const botChoice =
+          validPositions[Math.floor(Math.random() * validPositions.length)];
+
+        const tile = tilesGroup.getChildren()[botChoice];
+        tile.emit("pointerdown");
+      }
+    };
+
+    
+    if (currentPlayer === "red" && isRedBot) {
+      this.time.delayedCall(1000, botPlay);
+    }
+
+
+
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -230,6 +260,10 @@ const Round1 = {
               console.log("already revealed!");
               return;
             }
+            
+
+            
+
 
             totalClicked++;
             
@@ -351,6 +385,13 @@ const Round1 = {
               totalClicked--;
             }
 
+
+            
+
+            if (currentPlayer === "blue" && isRedBot) {
+              this.time.delayedCall(1000, botPlay);
+            }
+
             if (totalClicked == clickLimit) {
               
               tilesGroup.children.iterate((tile) => {
@@ -362,9 +403,10 @@ const Round1 = {
                 this.scene.launch("RoundLoading");
               });
             }
-
-            currentPlayer = currentPlayer === "red" ? "blue" : "red";
             
+            currentPlayer = currentPlayer === "red" ? "blue" : "red";
+
+
           });
         })(tileIndex);
 

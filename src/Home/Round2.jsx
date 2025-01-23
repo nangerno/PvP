@@ -44,7 +44,8 @@ const Round2 = {
   },
   create: function () {
     let currentPlayer = this.game.config.firstPlayer;
-
+    const isRedBot = !this.game.config.redPlayer;
+    
     const Bg = this.add.image(
       200,
       400,
@@ -192,6 +193,64 @@ const Round2 = {
     let tileIndex = 0;
     const tilesGroup = this.add.group();
     
+
+    const botPlay = () => {
+      if (totalClicked === clickLimit) return;
+    
+      const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
+      const allClickedPositions = [
+        ...this.registry.get("playerBlueClickedPos"),
+        ...playerRedClickedPos,
+        ...this.registry.get("revealedPos"),
+      ];
+    
+      const gridValue = this.registry.get("gridValue");
+    
+      // Function to check adjacency
+      const isAdjacent = (lastPos, newPos) => {
+        const lastRow = Math.floor(lastPos / gridSize);
+        const lastCol = lastPos % gridSize;
+        const newRow = Math.floor(newPos / gridSize);
+        const newCol = newPos % gridSize;
+        const rowDiff = Math.abs(lastRow - newRow);
+        const colDiff = Math.abs(lastCol - newCol);
+        return rowDiff <= 1 && colDiff <= 1;
+      };
+    
+      // Get bot's last position or undefined if no moves yet
+      const botLastPosition =
+        playerRedClickedPos.length > 0 ? playerRedClickedPos.slice(-1)[0] : undefined;
+    
+      // Filter valid positions for the bot
+      let validPositions = gridValue
+        .map((_, index) => index)
+        .filter((index) => !allClickedPositions.includes(index))
+        .filter((index) => {
+          // If no previous position, all positions are valid
+          if (botLastPosition === undefined) return true;
+          // Otherwise, ensure the position is adjacent
+          return isAdjacent(botLastPosition, index);
+        });
+    
+      // If there are valid positions, make a move
+      if (validPositions.length > 0) {
+        const botChoice =
+          validPositions[Math.floor(Math.random() * validPositions.length)];
+    
+        const tile = tilesGroup.getChildren()[botChoice];
+        tile.emit("pointerdown"); // Simulate a click on the chosen tile
+      } else {
+        console.log("No valid moves for bot!");
+      }
+    };
+    
+    
+    if (currentPlayer === "red" && isRedBot) {
+      this.time.delayedCall(1000, botPlay);
+    }
+
+
+
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -452,6 +511,12 @@ const Round2 = {
               console.log("Invalid move");
               totalClicked--;
             }
+
+
+            if (currentPlayer === "blue" && isRedBot) {
+              this.time.delayedCall(1000, botPlay);
+            }
+
 
             if (totalClicked == clickLimit) {
               tilesGroup.children.iterate((tile) => {

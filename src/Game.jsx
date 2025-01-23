@@ -52,6 +52,7 @@ const Game = () => {
       },
       //global value
       firstPlayer: null,
+      redPlayer: true
     };
 
     const game = new Phaser.Game(config);
