@@ -41,7 +41,6 @@ const Round4 = {
   },
   create: function () {
     let currentPlayer = this.game.config.firstPlayer;
-    const isRedBot = !this.game.config.redPlayer;
 
     const Bg = this.add.image(
       200,
@@ -174,88 +173,36 @@ const Round4 = {
     let tileIndex = 0;
     const tilesGroup = this.add.group();
 
+    const isLockedFunc = (playerPos, allRevealedPos) => {
+      const gridSize = 4;
+      let row, col;
+      let isLocked = true;
+      playerPos.forEach((value) => {
+        row = Math.floor(value / gridSize);
+        col = value % gridSize;
 
+        for (let j = -1; j <= 1; j++) {
+          for (let i = -1; i <= 1; i++) {
+            if (i == 0 && j == 0) continue;
+            if (row + i > 3) continue;
+            if (col + j > 3) continue;
+            if (row + i < 0) continue;
+            if (col + j < 0) continue;
+            let val = (row + i) * 4 + (col + j);
 
-    const isPlayerLocked = (currentPosition, gridSize, playerPositions, opponentPositions) => {
-      const directions = [-1, 1, -gridSize, gridSize, -gridSize - 1, -gridSize + 1, gridSize - 1, gridSize + 1];
-      const occupiedPositions = [...playerPositions, ...opponentPositions];
+            const isExist = allRevealedPos.includes(val);
 
-      const isValidMove = (position) => {
-        if (position < 0 || position >= gridSize * gridSize) return false;
-        if (Math.abs(position % gridSize - currentPosition % gridSize) > 1) return false; // Ensure the move is within the same row or adjacent rows
-        return !occupiedPositions.includes(position);
-      }
+            if (!isExist) {
+              isLocked = false;
+              break;
+            }
+          }
+        }
+      });
 
-      return !directions.some(direction => isValidMove(currentPosition + direction)); // If no valid move, player is locked
-    }
-
-
-
-
-
-
-
-
-    const botPlay = () => {
-      if (totalClicked === clickLimit) return;
-    
-      const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
-      const allClickedPositions = [
-        ...this.registry.get("playerBlueClickedPos"),
-        ...playerRedClickedPos,
-        ...this.registry.get("revealedPos"),
-      ];
-    
-      const gridValue = this.registry.get("gridValue");
-    
-      // Function to check adjacency
-      const isAdjacent = (lastPos, newPos) => {
-        const lastRow = Math.floor(lastPos / gridSize);
-        const lastCol = lastPos % gridSize;
-        const newRow = Math.floor(newPos / gridSize);
-        const newCol = newPos % gridSize;
-        const rowDiff = Math.abs(lastRow - newRow);
-        const colDiff = Math.abs(lastCol - newCol);
-        return rowDiff <= 1 && colDiff <= 1;
-      };
-    
-      // Get bot's last position or undefined if no moves yet
-      const botLastPosition =
-        playerRedClickedPos.length > 0 ? playerRedClickedPos.slice(-1)[0] : undefined;
-    
-      // Filter valid positions for the bot
-      let validPositions = gridValue
-        .map((_, index) => index)
-        .filter((index) => !allClickedPositions.includes(index))
-        .filter((index) => {
-          // If no previous position, all positions are valid
-          if (botLastPosition === undefined) return true;
-          // Otherwise, ensure the position is adjacent
-          return isAdjacent(botLastPosition, index);
-        });
-    
-      // If there are valid positions, make a move
-      if (validPositions.length > 0) {
-        const botChoice =
-          validPositions[Math.floor(Math.random() * validPositions.length)];
-    
-        const tile = tilesGroup.getChildren()[botChoice];
-        tile.emit("pointerdown"); // Simulate a click on the chosen tile
-      } else {
-        console.log("No valid moves for bot!");
-      }
+      return isLocked;
     };
-    
-    
-    if (currentPlayer === "red" && isRedBot) {
-      this.time.delayedCall(1000, botPlay);
-    }
 
-
-
-
-
-    
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -330,7 +277,9 @@ const Round4 = {
               .image(x, y, "roundmystery")
               .setDisplaySize(tileSize, tileSize);
           }
-        } else if (this.registry.get("playerBlueClickedPos").includes(tileIndex)) {
+        } else if (
+          this.registry.get("playerBlueClickedPos").includes(tileIndex)
+        ) {
           tile = this.add
             .image(x, y, "previousblue")
             .setDisplaySize(tileSize, tileSize);
@@ -352,7 +301,9 @@ const Round4 = {
               }
             )
             .setOrigin(0.5, 0.5);
-        } else if (this.registry.get("playerRedClickedPos").includes(tileIndex)) {
+        } else if (
+          this.registry.get("playerRedClickedPos").includes(tileIndex)
+        ) {
           tile = this.add
             .image(x, y, "previousred")
             .setDisplaySize(tileSize, tileSize);
@@ -374,8 +325,7 @@ const Round4 = {
               }
             )
             .setOrigin(0.5, 0.5);
-        }
-         else if (tileIndex === this.registry.get("round2RewardPos")) {
+        } else if (tileIndex === this.registry.get("round2RewardPos")) {
           const isRedTile = this.registry
             .get("playerRedClickedPos")
             .includes(tileIndex);
@@ -409,16 +359,12 @@ const Round4 = {
                 fontWeight: "bold",
               })
               .setOrigin(0.5, 0.5);
-          } 
-          
-          else {
+          } else {
             tile = this.add
               .image(x, y, "roundreward")
               .setDisplaySize(tileSize, tileSize);
           }
-        } 
-      
-        else {
+        } else {
           tile = this.add
             .image(x, y, "unreveal")
             .setDisplaySize(tileSize, tileSize);
@@ -443,8 +389,6 @@ const Round4 = {
               return;
             }
 
-            totalClicked++;
-          
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0
@@ -454,22 +398,19 @@ const Round4 = {
                 ? this.registry.get("playerRedClickedPos").slice(-1)[0]
                 : undefined;
 
-            // Helper function to check if the move is valid
             const isAdjacent = (lastPos, newPos) => {
-              const gridSize = 4; // Assuming a 4x4 grid
               const lastRow = Math.floor(lastPos / gridSize);
               const lastCol = lastPos % gridSize;
               const newRow = Math.floor(newPos / gridSize);
               const newCol = newPos % gridSize;
 
-              // Check if the new position is adjacent to the last position (horizontal, vertical, or diagonal)
               const rowDiff = Math.abs(lastRow - newRow);
               const colDiff = Math.abs(lastCol - newCol);
               return rowDiff <= 1 && colDiff <= 1;
             };
 
-            // If the player hasn't clicked any tile yet, or it's their first move, allow the click
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+              totalClicked++;
               const currentPlayerKey =
                 currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
               const currentPlayerScore = this.registry.get(currentPlayerKey);
@@ -578,66 +519,81 @@ const Round4 = {
                     ]);
               }
 
-              // Toggle the player and update the UI
-              
               turnText.setText(
-                currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
+                currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
               );
-              caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
+              caretArrow.setPosition(currentPlayer === "blue" ? 230 : 170, 140);
               caretArrow.setTexture(
-                currentPlayer === "blue" ? "caretleft" : "caretright"
+                currentPlayer === "blue" ? "caretright" : "caretleft"
               );
               Bg.setTexture(
-                currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
+                currentPlayer === "blue" ? "battleredbg" : "battlebluebg"
               );
+              currentPlayer = currentPlayer === "red" ? "blue" : "red";
+
+              const allRevealedPos = [
+                ...this.registry.get("playerRedClickedPos"),
+                ...this.registry.get("playerBlueClickedPos"),
+              ];
+              const isRedLocked = isLockedFunc(
+                this.registry.get("playerRedClickedPos").slice(-1),
+                allRevealedPos
+              );
+              const isBlueLocked = isLockedFunc(
+                this.registry.get("playerBlueClickedPos").slice(-1),
+                allRevealedPos
+              );
+
+              if (isRedLocked || isBlueLocked) {
+                this.time.delayedCall(2000, () => {
+                  stateText.setText("Ending...");
+                  this.registry.set("currentRound", 4);
+                  this.scene.launch("GridLocked");
+                });
+              }
             } else {
               console.log("Invalid move");
-              totalClicked--;
             }
-            const isLocked = isPlayerLocked(index, gridSize, playerBlueClickedPos, playerRedClickedPos);
-            if (isLocked) {
-              console.log(`${currentPlayer=='red'?'blue':'red'} is locked and cannot move.`);
-              this.registry.set("gameOver", true);
-              tilesGroup.children.iterate((tile) => {
-                tile.disableInteractive();
-              });
-              return;
-            }
-
-
-
-
-
-            if (currentPlayer === "blue" && isRedBot) {
-              this.time.delayedCall(1000, botPlay);
-            }
-
-
-
-
 
             if (totalClicked == clickLimit) {
               tilesGroup.children.iterate((tile) => {
                 tile.disableInteractive();
               });
-              this.time.delayedCall(2000, () => {
-                stateText.setText("Ending...");
-                this.registry.set("currentRound", 4);
-                this.scene.launch("RoundLoading");
-              });
+
+              const allRevealedPos = [
+                ...this.registry.get("playerRedClickedPos"),
+                ...this.registry.get("playerBlueClickedPos"),
+              ];
+              const isRedLocked = isLockedFunc(
+                this.registry.get("playerRedClickedPos").slice(-1),
+                allRevealedPos
+              );
+              const isBlueLocked = isLockedFunc(
+                this.registry.get("playerBlueClickedPos").slice(-1),
+                allRevealedPos
+              );
+
+              if (isRedLocked || isBlueLocked) {
+                this.time.delayedCall(2000, () => {
+                  stateText.setText("Ending...");
+                  this.registry.set("currentRound", 4);
+                  this.scene.launch("GridLocked");
+                });
+              } else {
+                this.time.delayedCall(2000, () => {
+                  stateText.setText("Ending...");
+                  this.registry.set("currentRound", 4);
+                  this.scene.launch("RoundLoading");
+                });
+              }
             }
-
-
-            currentPlayer = currentPlayer === "red" ? "blue" : "red";
-
-
           });
         })(tileIndex);
 
         tileIndex++;
       }
     }
-  }
+  },
 };
 
 export default Round4;

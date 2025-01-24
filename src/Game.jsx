@@ -17,7 +17,6 @@ import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
 import GridLocked from "./Home/GridLocked";
 
-
 const Game = () => {
   const gameRef = useRef(null);
 
@@ -51,8 +50,7 @@ const Game = () => {
         autoCenter: Phaser.Scale.CENTER_BOTH,
       },
       //global value
-      firstPlayer: null,
-      redPlayer: true
+      firstPlayer: null
     };
 
     const game = new Phaser.Game(config);

@@ -36,7 +36,7 @@ const Round1 = {
   },
   create: function () {
     let currentPlayer = this.game.config.firstPlayer;
-    const isRedBot = !this.game.config.redPlayer;
+    this.registry.set("isBot", true);
 
     this.registry.set("playerBlueClickedPos", []);
     this.registry.set("playerRedClickedPos", []);
@@ -82,9 +82,10 @@ const Round1 = {
     this.tweens.add({
       targets: hourlass,
       angle: 180,
-      duration: 1000,
+      duration: 500,
       ease: "Linear",
       repeat: -1,
+      repeatDelay: 500,
     });
     const caretArrow = this.add.image(
       currentPlayer === "blue" ? 170 : 230,
@@ -183,34 +184,35 @@ const Round1 = {
     let totalClicked = 0;
     const tilesGroup = this.add.group();
 
-    const botPlay = () => {
-      if(totalClicked == clickLimit) return;
-      const playerRedClickedPos = this.registry.get("playerRedClickedPos") || [];
-      const allClickedPositions = [
-        ...this.registry.get("playerBlueClickedPos"),
-        ...playerRedClickedPos,
-      ];
+    const isLockedFunc = (playerPos, allRevealedPos) => {
+      const gridSize = 4;
+      let row, col;
+      let isLocked = true;
+      playerPos.forEach((value) => {
+        row = Math.floor(value / gridSize);
+        col = value % gridSize;
 
-      const gridValue = this.registry.get("gridValue");
-      let validPositions = gridValue.map((_, index) => index).filter(
-        (index) => !allClickedPositions.includes(index)
-      );
+        for (let j = -1; j <= 1; j++) {
+          for (let i = -1; i <= 1; i++) {
+            if (i == 0 && j == 0) continue;
+            if (row + i > 3) continue;
+            if (col + j > 3) continue;
+            if (row + i < 0) continue;
+            if (col + j < 0) continue;
+            let val = (row + i) * 4 + (col + j);
 
-      if (validPositions.length > 0) {
-        const botChoice =
-          validPositions[Math.floor(Math.random() * validPositions.length)];
+            const isExist = allRevealedPos.includes(val);
 
-        const tile = tilesGroup.getChildren()[botChoice];
-        tile.emit("pointerdown");
-      }
+            if (!isExist) {
+              isLocked = false;
+              break;
+            }
+          }
+        }
+      });
+
+      return isLocked;
     };
-
-    
-    if (currentPlayer === "red" && isRedBot) {
-      this.time.delayedCall(1000, botPlay);
-    }
-
-
 
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
@@ -260,13 +262,7 @@ const Round1 = {
               console.log("already revealed!");
               return;
             }
-            
 
-            
-
-
-            totalClicked++;
-            
             let lastPosition =
               currentPlayer === "blue"
                 ? this.registry.get("playerBlueClickedPos").length > 0
@@ -288,6 +284,9 @@ const Round1 = {
             };
 
             if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+              totalClicked++;
+
+              console.log("total clicked", totalClicked);
               const currentPlayerKey =
                 currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
               const currentPlayerScore = this.registry.get(currentPlayerKey);
@@ -357,7 +356,6 @@ const Round1 = {
                   })
                   .setOrigin(0.5, 0.5);
 
-                // update player postions
                 currentPlayer === "blue"
                   ? this.registry.set("playerBlueClickedPos", [
                       ...(this.registry.get("playerBlueClickedPos") || []),
@@ -369,44 +367,54 @@ const Round1 = {
                     ]);
               }
 
-              // Toggle the player and update the UI
               turnText.setText(
-                currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
+                currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
               );
-              caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
+              caretArrow.setPosition(currentPlayer === "blue" ? 230 : 170, 140);
               caretArrow.setTexture(
-                currentPlayer === "blue" ? "caretleft" : "caretright"
+                currentPlayer === "blue" ? "caretright" : "caretleft"
               );
               Bg.setTexture(
-                currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
+                currentPlayer === "blue" ? "battleredbg" : "battlebluebg"
               );
+
+              currentPlayer = currentPlayer === "red" ? "blue" : "red";
             } else {
               console.log("Invalid move");
-              totalClicked--;
-            }
-
-
-            
-
-            if (currentPlayer === "blue" && isRedBot) {
-              this.time.delayedCall(1000, botPlay);
             }
 
             if (totalClicked == clickLimit) {
-              
               tilesGroup.children.iterate((tile) => {
                 tile.disableInteractive();
               });
-              this.time.delayedCall(2000, () => {
-                stateText.setText("Ending...");
-                this.registry.set("currentRound", 1);
-                this.scene.launch("RoundLoading");
-              });
+
+              const allRevealedPos = [
+                ...this.registry.get("playerRedClickedPos"),
+                ...this.registry.get("playerBlueClickedPos"),
+              ];
+              const isRedLocked = isLockedFunc(
+                this.registry.get("playerRedClickedPos").slice(-1),
+                allRevealedPos
+              );
+              const isBlueLocked = isLockedFunc(
+                this.registry.get("playerBlueClickedPos").slice(-1),
+                allRevealedPos
+              );
+
+              if (isRedLocked || isBlueLocked) {
+                this.time.delayedCall(2000, () => {
+                  stateText.setText("Ending...");
+                  this.registry.set("currentRound", 1);
+                  this.scene.launch("GridLocked");
+                });
+              } else {
+                this.time.delayedCall(2000, () => {
+                  stateText.setText("Ending...");
+                  this.registry.set("currentRound", 1);
+                  this.scene.launch("RoundLoading");
+                });
+              }
             }
-            
-            currentPlayer = currentPlayer === "red" ? "blue" : "red";
-
-
           });
         })(tileIndex);
 
