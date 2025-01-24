@@ -82,7 +82,15 @@ const Round5 = {
     const ArrowLeft = this.add.image(50, 40, "arrowleft");
     const QuestionButton = this.add.image(350, 40, "question");
     const hourlass = this.add.image(200, 120, "hourlass");
-    hourlass.setScale(1.5);
+    hourlass.setScale(1.8);
+    this.tweens.add({
+      targets: hourlass,
+      angle: 180,
+      duration: 500,
+      ease: "Linear",
+      repeat: -1,
+      repeatDelay: 500,
+    });
 
     const caretArrow = this.add.image(
       currentPlayer === "blue" ? 170 : 230,
