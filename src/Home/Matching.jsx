@@ -28,7 +28,7 @@ const Matching = {
     const logo = this.add.image(200, 40, "logo");
     logo.setScale(0.3);
     this.add
-      .text(200, 90, "Keep The Stacks Wild", {
+      .text(200, 90, "Keep The Stakes Wild", {
         fontSize: "16px",
         fontFamily: "Arial",
         color: "#ffd04a",

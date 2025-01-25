@@ -144,7 +144,7 @@ const SelectWager = {
     this.add.image(200, 70, "logo-background");
     const logo = this.add.image(200, 40, "logo");
     logo.setScale(0.3);
-    const LogoText = this.add.text(200, 90, "Keep The Stacks Wild", {
+    const LogoText = this.add.text(200, 90, "Keep The Stakes Wild", {
       fontSize: "16px",
       fontFamily: "Arial",
       color: "#ffd04a",
