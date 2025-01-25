@@ -51,6 +51,7 @@ const RoundLoading = {
       "is starting. Get Ready!",
       "A Reward tile has been added!",
     ];
+    
     this.add
       .text(200, 430, roundTitle[this.registry.get("currentRound")], {
         fontSize: "20px",

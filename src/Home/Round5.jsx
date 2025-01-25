@@ -210,6 +210,7 @@ const Round5 = {
     const tilesGroup = this.add.group();
 
     const isLockedFunc = (playerPos, allRevealedPos) => {
+      
       const gridSize = 4;
       let row, col;
       let isLocked = true;
@@ -644,7 +645,7 @@ const Round5 = {
                 allRevealedPos
               );
 
-              if (isRedLocked || isBlueLocked) {
+              if (isRedLocked || isBlueLocked ) {
                 this.time.delayedCall(2000, () => {
                   stateText.setText("Ending...");
                   this.registry.set("currentRound", 5);
@@ -687,7 +688,6 @@ const Round5 = {
                 this.time.delayedCall(2000, () => {
                   stateText.setText("Ending...");
                   this.registry.set("currentRound", 5);
-                  // this.scene.start("Defeat");
                   if (
                     this.registry.get("playerRedScore") >
                     this.registry.get("playerBlueScore")

@@ -181,18 +181,19 @@ const StartGame = {
       mysteryTilePos = getRandomPosition(0, 15);
       this.registry.set("mysteryPos", mysteryTilePos);
     } while (revealedPositions.includes(mysteryTilePos));
+    
     let tileIndex = 0;
 
     const getRandomTrapValue = () => {
       const randomNum = Math.floor(Math.random() * 100);
 
       if (randomNum < 25) {
-        // 25% chance: 0, -1, or -2
-        const negativePoints = Math.floor(Math.random() * 3) - 2; // Random number between -2 and 0
+        const negativePoints = Math.floor(Math.random() * 3) - 2; 
+        // Random number between -2 and 0
         return { type: "NP", value: negativePoints };
       } else if (randomNum < 50) {
-        // 25% chance: Reduce & give opponent [RNG 1-2] points
-        const givePoints = -(Math.floor(Math.random() * 2) + 1); // Random number between 1 and 2
+        const givePoints = -(Math.floor(Math.random() * 2) + 1); 
+        // Random number between 1 and 2
         return { type: "RGP", value: givePoints };
       } else if (randomNum < 75) {
         // 25% chance: Lose 1 random ability
@@ -207,15 +208,15 @@ const StartGame = {
       const randomNum = Math.floor(Math.random() * 100);
 
       if (randomNum < 25) {
-        // 25% chance: High points [RNG 6-8]
-        const highPoints = Math.floor(Math.random() * 3) + 6; // Random number between 6 and 8
+        const highPoints = Math.floor(Math.random() * 3) + 6; 
+        // Random number between 6 and 8
         return { type: "HP", value: highPoints };
       } else if (randomNum < 50) {
         // 25% chance: Gain 1 Trap Protection (Persist between rounds)
         return { type: "TP", value: "TP" };
       } else if (randomNum < 75) {
-        // 25% chance: Steal [RNG 1-2] Points from opponent
-        const stealPoints = Math.floor(Math.random() * 2) + 1; // Random number between 1 and 2
+        const stealPoints = Math.floor(Math.random() * 2) + 1; 
+        // Random number between 1 and 2
         return { type: "SP", value: `S${stealPoints}` };
       } else {
         // 25% chance: Double points next turn
@@ -230,8 +231,8 @@ const StartGame = {
         // 10% chance: No Effect
         return { type: "NE", value: 0 };
       } else if (randomNum < 40) {
-        // 30% chance: Mystery [-2 to 2]
-        const mysteryValue = Math.floor(Math.random() * 5) - 2; // Random number from -2 to 2
+        const mysteryValue = Math.floor(Math.random() * 5) - 2; 
+        // Random number from -2 to 2
         return { type: "M", value: mysteryValue };
       } else if (randomNum < 70) {
         // 30% chance: Random Trap
