@@ -179,33 +179,7 @@ const Round3 = {
     const getRandomPosition = (min, max) =>
       Math.floor(Math.random() * (max - min + 1)) + min;
     const gridValue = this.registry.get("gridValue");
-    let trapPos, trapPos2;
-
-    do {
-      trapPos = getRandomPosition(0, 15);
-    } while (
-      this.registry.get("revealedPos").includes(trapPos) ||
-      this.registry.get("playerBlueClickedPos").includes(trapPos) ||
-      this.registry.get("playerRedClickedPos").includes(trapPos) ||
-      this.registry.get("mysteryPos") === trapPos ||
-      this.registry.get("round2RewardPos") === trapPos
-    );
-
-    do {
-      trapPos2 = getRandomPosition(0, 15);
-    } while (
-      trapPos2 === trapPos ||
-      this.registry.get("revealedPos").includes(trapPos2) ||
-      this.registry.get("playerBlueClickedPos").includes(trapPos2) ||
-      this.registry.get("playerRedClickedPos").includes(trapPos2) ||
-      this.registry.get("mysteryPos") === trapPos2 ||
-      this.registry.get("round2RewardPos") === trapPos2
-    );
-    this.registry.set("trapPos", trapPos);
-    this.registry.set("trapPos2", trapPos2);
-
-    console.log("==>trapPos", trapPos);
-    console.log("==>trapPos2", trapPos2);
+    
 
     let tileIndex = 0;
     const tilesGroup = this.add.group();
@@ -378,17 +352,26 @@ const Round3 = {
           this.registry.get("playerBlueClickedPos").includes(tileIndex)
         ) {
           tile = this.add
-            .image(x, y, "previousblue")
-            .setDisplaySize(tileSize, tileSize);
-          this.add
-            .text(x, y, gridValue[tileIndex], {
+          .image(x, y, "previousblue")
+          .setDisplaySize(tileSize, tileSize);
+        this.add
+          .text(
+            x,
+            y,
+            tileIndex === this.registry.get("trapPos")
+              ? this.registry.get("trapValue")
+              : tileIndex === this.registry.get("trapPos2")
+              ? this.registry.get("trapValue2")
+              : gridValue[tileIndex],
+            {
               fontSize: "24px",
               fontFamily: "Arial",
               color: "#ffffff",
               align: "center",
               fontWeight: "bold",
-            })
-            .setOrigin(0.5, 0.5);
+            }
+          )
+          .setOrigin(0.5, 0.5);
         } else if (
           this.registry.get("playerRedClickedPos").includes(tileIndex)
         ) {
@@ -396,13 +379,22 @@ const Round3 = {
             .image(x, y, "previousred")
             .setDisplaySize(tileSize, tileSize);
           this.add
-            .text(x, y, gridValue[tileIndex], {
-              fontSize: "24px",
-              fontFamily: "Arial",
-              color: "#ffffff",
-              align: "center",
-              fontWeight: "bold",
-            })
+            .text(
+              x,
+              y,
+              tileIndex === this.registry.get("trapPos")
+                ? this.registry.get("trapValue")
+                : tileIndex === this.registry.get("trapPos2")
+                ? this.registry.get("trapValue2")
+                : gridValue[tileIndex],
+              {
+                fontSize: "24px",
+                fontFamily: "Arial",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              }
+            )
             .setOrigin(0.5, 0.5);
         } else if (tileIndex === this.registry.get("round2RewardPos")) {
           const isRedTile = this.registry

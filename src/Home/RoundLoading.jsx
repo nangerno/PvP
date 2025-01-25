@@ -37,7 +37,7 @@ const RoundLoading = {
     homeGif.setScale(0.43);
 
     this.add
-      .text(200, 400, `Round ${this.registry.get("currentRound") + 1}`, {
+      .text(200, 380, `Round ${this.registry.get("currentRound") + 1}`, {
         fontSize: "28px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -45,11 +45,13 @@ const RoundLoading = {
       })
       .setOrigin(0.5, 0.5);
     const roundTitle = [
-      "2 tiles are revealed!",
-      "A Reward tile has been added!",
-      "2 hidden trap tiles have been added!",
-      "is starting. Get Ready!",
-      "A Reward tile has been added!",
+      "2 tiles have been revealed.\n1 mystery tile has been added to the Grid.\nThere are 2 hidden traps. Beware!",
+      "A reward tile has been added to the Grid.\nGood luck!",
+      "is starting.\nGet Ready",
+      "Half Time\nThe other player will now go first.",
+      "A reward tile has been added to the Grid.\nGood luck!",
+      "is starting.\nGet Ready",
+      "Sudden Death\nA winner must be crowned",
     ];
     
     this.add
@@ -58,6 +60,7 @@ const RoundLoading = {
         fontFamily: "Arial",
         color: "#ffffff",
         align: "center",
+        // wordWrap: { width: 400, useAdvancedWrap: true },
       })
       .setOrigin(0.5, 0.5);
 

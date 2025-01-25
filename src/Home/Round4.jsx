@@ -40,8 +40,7 @@ const Round4 = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    let currentPlayer = this.game.config.firstPlayer;
-
+    let currentPlayer = this.game.config.firstPlayer === 'red'?'blue':'red';
     const Bg = this.add.image(
       200,
       400,

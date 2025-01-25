@@ -40,11 +40,7 @@ const Round7 = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    console.log("==>revealed Postion", this.registry.get("revealedPos"));
-    console.log("==>mystery Postion", this.registry.get("mysteryPos"));
-    console.log("==>grid Value", this.registry.get("gridValue"));
-
-    let currentPlayer = this.game.config.firstPlayer;
+    let currentPlayer = this.game.config.firstPlayer === 'red'?'blue':'red';
 
     const Bg = this.add.image(
       200,
@@ -180,31 +176,7 @@ const Round7 = {
     const clickLimit = 2;
     let totalClicked = 0;
 
-    const getRandomPosition = (min, max) =>
-      Math.floor(Math.random() * (max - min + 1)) + min;
-
     const gridValue = this.registry.get("gridValue");
-    let round5RewardPos;
-
-    do {
-      round5RewardPos = getRandomPosition(0, 15);
-      this.registry.set("round5RewardPos", round5RewardPos);
-    } while (
-      this.registry.get("revealedPos").includes(round5RewardPos) ||
-      this.registry.get("playerBlueClickedPos").includes(round5RewardPos) ||
-      this.registry.get("playerRedClickedPos").includes(round5RewardPos) ||
-      this.registry.get("mysteryPos") === round5RewardPos ||
-      this.registry.get("round2RewardPos") === round5RewardPos ||
-      this.registry.get("trapPos") === round5RewardPos
-    );
-    this.registry.set("round5RewardPos", round5RewardPos);
-
-    console.log("==>round5RewardPos", round5RewardPos);
-    console.log("====>", this.registry.get("trapPos"));
-    console.log("====>", this.registry.get("trapPos2"));
-    console.log("====>", this.registry.get("trapValue"));
-    console.log("------blue--->", this.registry.get("playerBlueClickedPos"));
-    console.log("------red---->", this.registry.get("playerRedClickedPos"));
 
     let tileIndex = 0;
     const tilesGroup = this.add.group();
