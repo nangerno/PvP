@@ -210,7 +210,6 @@ const Round5 = {
     const tilesGroup = this.add.group();
 
     const isLockedFunc = (playerPos, allRevealedPos) => {
-      
       const gridSize = 4;
       let row, col;
       let isLocked = true;
@@ -240,13 +239,12 @@ const Round5 = {
       return isLocked;
     };
 
-
-
-
     let lastPosition = this.registry.get("playerRedClickedPos").length > 0
       ? this.registry.get("playerRedClickedPos").slice(-1)[0]
       : undefined;
     let botClicked = false;
+    let isPlayerInteractionAllowed = true;
+    let isBotInteractionAllowed = false;
 
     const isAdjacent = (lastPos, newPos) => {
       const lastRow = Math.floor(lastPos / gridSize);
@@ -278,20 +276,23 @@ const Round5 = {
     };
 
     const botPlay = () => {
-        const availableTiles = getAvailableTiles();
-        const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-        console.log(">>>botchoice>>", botChoice);
-        if(botChoice===null) return;
-        tilesGroup.children.entries[botChoice].emit("pointerdown");
-        botClicked = true;
+      const availableTiles = getAvailableTiles();
+      const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+      console.log(">>>botchoice>>", botChoice);
+      if (botChoice === null) return;
+      isBotInteractionAllowed = true;
+      tilesGroup.children.entries[botChoice].emit("pointerdown");
+      isBotInteractionAllowed = false;  
+      botClicked = true;
     };
 
     if (currentPlayer === "red" && !botClicked) {
-      this.time.delayedCall(1000, botPlay);
+      isPlayerInteractionAllowed = false;
+      this.time.delayedCall(1000, () => {
+        botPlay();
+        isPlayerInteractionAllowed = true;
+      });
     }
-
-    
-
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -468,6 +469,11 @@ const Round5 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
+            if (!isPlayerInteractionAllowed && !isBotInteractionAllowed) {
+              console.log("No Touch");
+              return;
+            }
+            
             const playerBlueClickedPos =
               this.registry.get("playerBlueClickedPos") || [];
             const playerRedClickedPos =
@@ -623,12 +629,10 @@ const Round5 = {
                 currentPlayer === "blue" ? "battleredbg" : "battlebluebg"
               );
 
-
               if (currentPlayer === "blue" && !botClicked) {
+                isPlayerInteractionAllowed = false;
                 this.time.delayedCall(1000, botPlay);
               }
-
-
 
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
 
@@ -645,17 +649,13 @@ const Round5 = {
                 allRevealedPos
               );
 
-              if (isRedLocked || isBlueLocked ) {
+              if (isRedLocked || isBlueLocked) {
                 this.time.delayedCall(2000, () => {
                   stateText.setText("Ending...");
                   this.registry.set("currentRound", 5);
                   this.scene.launch("GridLocked");
                 });
               }
-
-
-
-
             } else {
               console.log("Invalid move");
             }
@@ -678,13 +678,13 @@ const Round5 = {
                 allRevealedPos
               );
 
-              if (isRedLocked || isBlueLocked) {
-                this.time.delayedCall(2000, () => {
-                  stateText.setText("Ending...");
-                  this.registry.set("currentRound", 5);
-                  this.scene.launch("GridLocked");
-                });
-              } else {
+              // if (isRedLocked || isBlueLocked) {
+              //   this.time.delayedCall(2000, () => {
+              //     stateText.setText("Ending...");
+              //     this.registry.set("currentRound", 5);
+              //     this.scene.launch("GridLocked");
+              //   });
+              // } else {
                 this.time.delayedCall(2000, () => {
                   stateText.setText("Ending...");
                   this.registry.set("currentRound", 5);
@@ -715,7 +715,7 @@ const Round5 = {
                     this.scene.launch("RoundLoading");
                   }
                 });
-              }
+            //   }
             }
           });
         })(tileIndex);

@@ -246,7 +246,9 @@ const Round3 = {
       ? this.registry.get("playerRedClickedPos").slice(-1)[0]
       : undefined;
     let botClicked = false;
-    
+    let isPlayerInteractionAllowed = true;
+    let isBotInteractionAllowed = false;
+
     const isAdjacent = (lastPos, newPos) => {
       const lastRow = Math.floor(lastPos / gridSize);
       const lastCol = lastPos % gridSize;
@@ -277,17 +279,22 @@ const Round3 = {
     };
 
     const botPlay = () => {
-        const availableTiles = getAvailableTiles();
-        const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-        console.log(">>>botchoice>>", botChoice);
-        if(botChoice===null) return;
-        
-        tilesGroup.children.entries[botChoice].emit("pointerdown");
-        botClicked = true;
+      const availableTiles = getAvailableTiles();
+      const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+      console.log(">>>botchoice>>", botChoice);
+      if (botChoice === null) return;
+      isBotInteractionAllowed = true;
+      tilesGroup.children.entries[botChoice].emit("pointerdown");
+      isBotInteractionAllowed = false;  
+      botClicked = true;
     };
 
-    if (currentPlayer === "red"&& !botClicked) {
-      this.time.delayedCall(1000, botPlay);
+    if (currentPlayer === "red" && !botClicked) {
+      isPlayerInteractionAllowed = false;
+      this.time.delayedCall(1000, () => {
+        botPlay();
+        isPlayerInteractionAllowed = true;
+      });
     }
 
 
@@ -447,6 +454,11 @@ const Round3 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
+            if (!isPlayerInteractionAllowed && !isBotInteractionAllowed) {
+              console.log("No Touch");
+              return;
+            }
+            
             const playerBlueClickedPos =
               this.registry.get("playerBlueClickedPos") || [];
             const playerRedClickedPos =
@@ -632,6 +644,7 @@ const Round3 = {
 
 
               if (currentPlayer === "blue" && !botClicked) {
+                isPlayerInteractionAllowed = false;
                 this.time.delayedCall(1000, botPlay);
               }
 

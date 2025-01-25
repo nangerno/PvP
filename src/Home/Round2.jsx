@@ -234,8 +234,9 @@ const Round2 = {
     let lastPosition = this.registry.get("playerRedClickedPos").length > 0
       ? this.registry.get("playerRedClickedPos").slice(-1)[0]
       : undefined;
-
     let botClicked = false;
+    let isPlayerInteractionAllowed = true;
+    let isBotInteractionAllowed = false;
 
     const isAdjacent = (lastPos, newPos) => {
       const lastRow = Math.floor(lastPos / gridSize);
@@ -267,17 +268,22 @@ const Round2 = {
     };
 
     const botPlay = () => {
-        const availableTiles = getAvailableTiles();
-        const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-        console.log(">>>botchoice>>", botChoice);
-        if(botChoice===null) return;
-        tilesGroup.children.entries[botChoice].emit("pointerdown");
-        botClicked = true;
+      const availableTiles = getAvailableTiles();
+      const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+      console.log(">>>botchoice>>", botChoice);
+      if (botChoice === null) return;
+      isBotInteractionAllowed = true;
+      tilesGroup.children.entries[botChoice].emit("pointerdown");
+      isBotInteractionAllowed = false;  
+      botClicked = true;
     };
 
     if (currentPlayer === "red" && !botClicked) {
-      console.log("first player is bot")
-      this.time.delayedCall(1000, botPlay);
+      isPlayerInteractionAllowed = false;
+      this.time.delayedCall(1000, () => {
+        botPlay();
+        isPlayerInteractionAllowed = true;
+      });
     }
 
 
@@ -402,6 +408,11 @@ const Round2 = {
 
         ((index) => {
           tile.on("pointerdown", () => {
+            if (!isPlayerInteractionAllowed && !isBotInteractionAllowed) {
+              console.log("No Touch");
+              return;
+            }
+
             const playerBlueClickedPos =
               this.registry.get("playerBlueClickedPos") || [];
             const playerRedClickedPos =
@@ -533,7 +544,7 @@ const Round2 = {
 
               console.log("first player is human", currentPlayer);
               if (currentPlayer === "blue" && !botClicked) {
-                
+                isPlayerInteractionAllowed = false;
                 this.time.delayedCall(1000, botPlay);
               }
 
