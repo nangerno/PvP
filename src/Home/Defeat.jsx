@@ -46,7 +46,7 @@ const Defeat = {
           counter--;
           counterText.setText(`Exit to Home in ${counter}`);
         } else {
-          this.scene.stop("Round5");
+          this.scene.stop(`Round${this.registry.get('currentRound')}`)
           this.scene.start("SelectWager");
         }
       },
@@ -56,11 +56,13 @@ const Defeat = {
     const rematchButton = this.add.image(100, 435, "rematch");
     rematchButton.setInteractive();
     rematchButton.on("pointerdown", () => {
+      this.scene.stop(`Round${this.registry.get('currentRound')}`)
       this.scene.start("Matching");
     });
     const nextMatchButton = this.add.image(300, 435, "nextmatch");
     nextMatchButton.setInteractive();
     nextMatchButton.on("pointerdown", () => {
+      this.scene.stop(`Round${this.registry.get('currentRound')}`)
       this.scene.start("Matching");
     });
     this.time.delayedCall(2000, () => {

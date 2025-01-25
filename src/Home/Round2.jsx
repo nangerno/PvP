@@ -230,6 +230,56 @@ const Round2 = {
       return isLocked;
     };
 
+
+    let lastPosition = this.registry.get("playerRedClickedPos").length > 0
+      ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+      : undefined;
+
+    let botClicked = false;
+
+    const isAdjacent = (lastPos, newPos) => {
+      const lastRow = Math.floor(lastPos / gridSize);
+      const lastCol = lastPos % gridSize;
+      const newRow = Math.floor(newPos / gridSize);
+      const newCol = newPos % gridSize;
+
+      const rowDiff = Math.abs(lastRow - newRow);
+      const colDiff = Math.abs(lastCol - newCol);
+      return rowDiff <= 1 && colDiff <= 1;
+    };
+
+    const getAvailableTiles = () => {
+      console.log("----------->", lastPosition)
+      const allClickedPositions = [
+        ...(this.registry.get("playerBlueClickedPos") || []),
+        ...(this.registry.get("playerRedClickedPos") || []),
+      ];
+      const availableTiles = [];
+
+      for (let i = 0; i < gridSize * gridSize; i++) {
+        if (lastPosition === undefined || (!allClickedPositions.includes(i) && isAdjacent(lastPosition, i))) {
+          availableTiles.push(i);
+        
+        }
+      }
+      console.log("----------->>>>>>>", availableTiles)
+      return availableTiles;
+    };
+
+    const botPlay = () => {
+        const availableTiles = getAvailableTiles();
+        const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+        console.log(">>>botchoice>>", botChoice)
+        tilesGroup.children.entries[botChoice].emit("pointerdown");
+        botClicked = true;
+    };
+
+    if (currentPlayer === "red" && !botClicked) {
+      console.log("first player is bot")
+      this.time.delayedCall(1000, botPlay);
+    }
+
+
     for (let row = 0; row < gridSize; row++) {
       for (let col = 0; col < gridSize; col++) {
         const x = startX + col * (tileSize + spacing);
@@ -479,6 +529,13 @@ const Round2 = {
               Bg.setTexture(
                 currentPlayer === "blue" ? "battleredbg" : "battlebluebg"
               );
+
+              console.log("first player is human", currentPlayer);
+              if (currentPlayer === "blue" && !botClicked) {
+                
+                this.time.delayedCall(1000, botPlay);
+              }
+
 
               currentPlayer = currentPlayer === "red" ? "blue" : "red";
 
