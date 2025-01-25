@@ -261,6 +261,7 @@ const StartGame = {
     this.registry.set("round2RewardValue", round2RewardValue);
     this.registry.set("round5RewardValue", round5RewardValue);
     this.registry.set("mysteryValue", mysteryValue);
+    // round1 2 traps
     this.registry.set("trapValue", trapValue);
     this.registry.set("trapValue2", trapValue2);
 
