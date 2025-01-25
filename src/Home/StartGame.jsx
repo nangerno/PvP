@@ -29,6 +29,7 @@ const StartGame = {
       "abilityButton1",
       "abilityButton2",
       "abilityButton3",
+      "roundtrap",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     this.load.spritesheet("home-background", "home-background.png", {
@@ -164,7 +165,14 @@ const StartGame = {
     const getRandomPosition = (min, max) =>
       Math.floor(Math.random() * (max - min + 1)) + min;
 
+
+    this.registry.set("playerBlueClickedPos", []);
+    this.registry.set("playerRedClickedPos", []);
+
+
+    // 2 revealed two tiles for round 1
     const revealedPositions = [];
+    // 1 mystery tile for round 1
     let mysteryTilePos;
     // reset gridValue
     this.registry.set("gridValue", []);
@@ -251,17 +259,80 @@ const StartGame = {
       return reward.value;
     };
 
+    // two trap tiles for round 1
+    let trapPos, trapPos2;
+
+    do {
+      trapPos = getRandomPosition(0, 15);
+    } while (
+      this.registry.get("revealedPos").includes(trapPos) ||
+      this.registry.get("playerBlueClickedPos").includes(trapPos) ||
+      this.registry.get("playerRedClickedPos").includes(trapPos) ||
+      this.registry.get("mysteryPos") === trapPos ||
+      this.registry.get("round2RewardPos") === trapPos
+    );
+
+    do {
+      trapPos2 = getRandomPosition(0, 15);
+    } while (
+      trapPos2 === trapPos ||
+      this.registry.get("revealedPos").includes(trapPos2) ||
+      this.registry.get("playerBlueClickedPos").includes(trapPos2) ||
+      this.registry.get("playerRedClickedPos").includes(trapPos2) ||
+      this.registry.get("mysteryPos") === trapPos2 ||
+      this.registry.get("round2RewardPos") === trapPos2
+    );
+    this.registry.set("trapPos", trapPos);
+    this.registry.set("trapPos2", trapPos2);
+
+    console.log("==>trapPos", trapPos);
+    console.log("==>trapPos2", trapPos2);
+
+    // 1 reward tile for round 2
+    let round2RewardPos;
+
+    do {
+      round2RewardPos = getRandomPosition(0, 15);
+      this.registry.set("round2RewardPos", round2RewardPos);
+    } while (
+      this.registry.get("revealedPos").includes(round2RewardPos) ||
+      this.registry.get("playerBlueClickedPos").includes(round2RewardPos) ||
+      this.registry.get("playerRedClickedPos").includes(round2RewardPos) ||
+      this.registry.get("mysteryPos") === round2RewardPos
+    );
+    this.registry.set("round2RewardPos", round2RewardPos);
+    console.log("==>round2RewardPos", round2RewardPos);
+
+    // 1 reward tile for round 5
+    let round5RewardPos;
+
+    do {
+      round5RewardPos = getRandomPosition(0, 15);
+      this.registry.set("round5RewardPos", round5RewardPos);
+    } while (
+      this.registry.get("revealedPos").includes(round5RewardPos) ||
+      this.registry.get("playerBlueClickedPos").includes(round5RewardPos) ||
+      this.registry.get("playerRedClickedPos").includes(round5RewardPos) ||
+      this.registry.get("mysteryPos") === round5RewardPos ||
+      this.registry.get("round2RewardPos") === round5RewardPos ||
+      this.registry.get("trapPos") === round5RewardPos
+    );
+    this.registry.set("round5RewardPos", round5RewardPos);
+    console.log("==>round5RewardPos", round5RewardPos);
+
 
     let round2RewardValue = getFinalValue(getRandomRewardValue());
     let round5RewardValue = getRandomRewardValue();
     let mysteryValue = getFinalValue(getRandomMysteryValue());
+    // 2 traps for round 1
     let trapValue = getFinalValue(getRandomTrapValue());
     let trapValue2 = getFinalValue(getRandomTrapValue());
-
+    // 1 reward tile for round 2
     this.registry.set("round2RewardValue", round2RewardValue);
+    // 1 reward tile for round 5
     this.registry.set("round5RewardValue", round5RewardValue);
     this.registry.set("mysteryValue", mysteryValue);
-    // round1 2 traps
+    // 2 traps for round 1
     this.registry.set("trapValue", trapValue);
     this.registry.set("trapValue2", trapValue2);
 
@@ -367,7 +438,7 @@ const StartGame = {
       homeGif.setScale(0.43);
 
       const matchingText = this.add
-        .text(200, 400, "Round 1", {
+        .text(200, 380, "Round 1", {
           fontSize: "28px",
           fontFamily: "Arial",
           color: "#ffffff",
@@ -375,7 +446,7 @@ const StartGame = {
         })
         .setOrigin(0.5, 0.5);
       this.add
-        .text(200, 430, "2 tiles are revealed.", {
+        .text(200, 430, "2 tiles have been revealed.\n1 mystery tile has been added to the Grid.\nThere are 2 hidden traps. Beware!", {
           fontSize: "20px",
           fontFamily: "Arial",
           color: "#ffffff",

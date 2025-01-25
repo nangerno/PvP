@@ -36,11 +36,7 @@ const Round1 = {
   },
   create: function () {
     let currentPlayer = this.game.config.firstPlayer;
-    this.registry.set("isBot", true);
-
-    this.registry.set("playerBlueClickedPos", []);
-    this.registry.set("playerRedClickedPos", []);
-
+    
     const Bg = this.add.image(
       200,
       400,
@@ -400,7 +396,67 @@ const Round1 = {
                       ...(this.registry.get("playerRedClickedPos") || []),
                       index,
                     ]);
-              } else {
+              } 
+              else if (index === this.registry.get("trapPos")) {
+                console.log("Clicked trap tile");
+                tile = this.add
+                  .image(x, y, "roundtrap")
+                  .setDisplaySize(tileSize, tileSize);
+                this.time.delayedCall(500, () => {
+                  tile = this.add
+                    .image(x, y, currentPlayer === "red" ? "blue" : "red")
+                    .setDisplaySize(tileSize, tileSize);
+                  this.add
+                    .text(x, y, this.registry.get("trapValue"), {
+                      fontSize: "24px",
+                      fontFamily: "Arial",
+                      color: "#ffffff",
+                      align: "center",
+                      fontWeight: "bold",
+                    })
+                    .setOrigin(0.5, 0.5);
+                });
+                currentPlayer === "blue"
+                  ? this.registry.set("playerBlueClickedPos", [
+                      ...(this.registry.get("playerBlueClickedPos") || []),
+                      index,
+                    ])
+                  : this.registry.set("playerRedClickedPos", [
+                      ...(this.registry.get("playerRedClickedPos") || []),
+                      index,
+                    ]);
+              } else if (index === this.registry.get("trapPos2")) {
+                console.log("Clicked trap tile2");
+                tile = this.add
+                  .image(x, y, "roundtrap")
+                  .setDisplaySize(tileSize, tileSize);
+                this.time.delayedCall(500, () => {
+                  tile = this.add
+                    .image(x, y, currentPlayer === "red" ? "blue" : "red")
+                    .setDisplaySize(tileSize, tileSize);
+                  this.add
+                    .text(x, y, this.registry.get("trapValue2"), {
+                      fontSize: "24px",
+                      fontFamily: "Arial",
+                      color: "#ffffff",
+                      align: "center",
+                      fontWeight: "bold",
+                    })
+                    .setOrigin(0.5, 0.5);
+                });
+
+                currentPlayer === "blue"
+                  ? this.registry.set("playerBlueClickedPos", [
+                      ...(this.registry.get("playerBlueClickedPos") || []),
+                      index,
+                    ])
+                  : this.registry.set("playerRedClickedPos", [
+                      ...(this.registry.get("playerRedClickedPos") || []),
+                      index,
+                    ]);
+              }
+              
+              else {
                 console.log("Unrevealed tile clicked!");
                 tile = this.add
                   .image(x, y, currentPlayer === "red" ? "red" : "blue")
