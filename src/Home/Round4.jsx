@@ -147,6 +147,7 @@ const Round4 = {
           counterText.setText(`${counter}`);
         } else if (!gameStarted) {
           gameStarted = true;
+          nonPlay();
           //   this.add
           //     .text(200, 210, "Game start!", {
           //       fontSize: "24px",
@@ -230,7 +231,6 @@ const Round4 = {
     };
 
     const getAvailableTiles = () => {
-      console.log("----------->", lastPosition)
       const allClickedPositions = [
         ...(this.registry.get("playerBlueClickedPos") || []),
         ...(this.registry.get("playerRedClickedPos") || []),
@@ -243,7 +243,6 @@ const Round4 = {
         
         }
       }
-      console.log("----------->>>>>>>", availableTiles)
       return availableTiles;
     };
 
@@ -264,6 +263,12 @@ const Round4 = {
         botPlay();
         isPlayerInteractionAllowed = true;
       });
+    }
+    
+    const nonPlay = () => {
+      const availableTiles = getAvailableTiles();
+      const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+      tilesGroup.children.entries[botChoice].emit("pointerdown");
     }
     
 

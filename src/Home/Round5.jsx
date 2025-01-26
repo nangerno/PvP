@@ -148,6 +148,7 @@ const Round5 = {
           counterText.setText(`${counter}`);
         } else if (!gameStarted) {
           gameStarted = true;
+          nonPlay();
           //   this.add
           //     .text(200, 210, "Game start!", {
           //       fontSize: "24px",
@@ -233,7 +234,6 @@ const Round5 = {
     };
 
     const getAvailableTiles = () => {
-      console.log("----------->", lastPosition)
       const allClickedPositions = [
         ...(this.registry.get("playerBlueClickedPos") || []),
         ...(this.registry.get("playerRedClickedPos") || []),
@@ -246,7 +246,6 @@ const Round5 = {
         
         }
       }
-      console.log("----------->>>>>>>", availableTiles)
       return availableTiles;
     };
 
@@ -261,6 +260,12 @@ const Round5 = {
       botClicked = true;
     };
 
+    const nonPlay = () => {
+      const availableTiles = getAvailableTiles();
+      const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+      tilesGroup.children.entries[botChoice].emit("pointerdown");
+    }
+    
     if (currentPlayer === "red" && !botClicked) {
       isPlayerInteractionAllowed = false;
       this.time.delayedCall(1000, () => {
