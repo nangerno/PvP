@@ -1,0 +1,67 @@
+const DepositQR = {
+    key: "DepositQR",
+    preload: function () {
+      const assets = [
+        "bg",
+        "card",
+        "menu",
+        "menu1",
+        "menu2",
+        "menu3",
+        "menu4",
+        "menu5",
+        "highlighted1",
+        "selectwagertext",
+        "match-bg",
+        "logo-background",
+        "logo",
+        "progressbar",
+        "confirmbutton",
+        "player1",
+        "depositLogo",
+        "copyIcon",
+        "depositCardHeader",
+        "depositCardBg",
+        "depositCardLogo",
+        "depositButton",
+        "depositTabs",
+        "depositQR",
+        "ArrowClockwise",
+        "arrowleft",
+        "blueButtonBg",
+        "whiteButtonBg",
+      ];
+      assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
+    },
+    create: function () {
+      this.add.image(200, 400, "depositQR");
+      const BeforeButton = this.add.image(50, 230, "arrowleft");
+      BeforeButton.setInteractive();
+      BeforeButton.on("pointerdown", ()=> {
+        this.scene.stop("DepositQR");
+        this.scene.launch("DepositedCard");
+      })
+      
+      const downloadQRButton = this.add.image(120, 540, "blueButtonBg");
+      this.add.text(120, 540, "Download QR", {
+        fontSize: "18px",
+        fontFamily: "Arial",
+        color: "#ffffff",
+        align: "center",
+      }).setOrigin(0.5, 0.5);
+      downloadQRButton.setInteractive();
+
+      const copyAddressButton = this.add.image(280, 540, "whiteButtonBg");
+      this.add.text(280, 540, "Copy address", {
+        fontSize: "18px",
+        fontFamily: "Arial",
+        color: "#12BBCB",
+        align: "center",
+      }).setOrigin(0.5, 0.5);
+      copyAddressButton.setInteractive();
+
+    },
+  };
+  
+  export default DepositQR;
+  

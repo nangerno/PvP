@@ -16,6 +16,12 @@ import RoundLoading from "./Home/RoundLoading";
 import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
 import GridLocked from "./Home/GridLocked";
+import Dash from "./Data/Dash";
+import LeaderBoard from "./Data/LeaderBoard";
+import Deposit from "./Home/Deposit/Deposit";
+import DepositQR from "./Home/Deposit/DepositQR";
+import DepositCard from "./Home/Deposit/DepositCard";
+import DepositedCard from "./Home/Deposit/DepositedCard";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -44,6 +50,12 @@ const Game = () => {
         Victory,
         Defeat,
         GridLocked,
+        Dash,
+        LeaderBoard,
+        Deposit,
+        DepositQR,
+        DepositCard,
+        DepositedCard,
       ],
       scale: {
         mode: Phaser.Scale.FIT,

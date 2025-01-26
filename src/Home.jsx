@@ -17,7 +17,8 @@ const Home = {
     this.load.image("player1", "player1.png");
   },
   create: function () {
-    this.scene.start("SelectWager");
+    this.scene.start("Deposit");
+    // this.scene.start("SelectWager");
   },
   update: function () {},
 };

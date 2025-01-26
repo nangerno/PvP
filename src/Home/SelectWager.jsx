@@ -10,6 +10,7 @@ const SelectWager = {
       "menu3",
       "menu4",
       "menu5",
+      "highlighted1",
       "selectwagertext",
       "match-bg",
       "logo-background",
@@ -169,11 +170,12 @@ const SelectWager = {
         iconWidth / 2;
       const y = -10;
       const icon = this.add
-        .image(x, y, `menu${i + 1}`)
+        .image(x, y, (i==0)?`highlighted${i + 1}`:`menu${i + 1}`)
         .setDisplaySize(iconWidth, iconWidth);
       icon.setInteractive();
       icon.on("pointerdown", () => {
         console.log(`menu ${i + 1} clicked!`);
+        if(i==1) this.scene.start("Dash");
       });
       menuContainer.add(icon);
     }
