@@ -61,6 +61,11 @@ const StakeCard = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5)
+      stakeButton.setInteractive();
+      stakeButton.on("pointerdown", () => {
+        this.scene.stop("StakeCard");
+        this.scene.launch("Staking");
+      })
     },
   };
   

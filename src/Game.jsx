@@ -24,7 +24,7 @@ import DepositCard from "./Home/Deposit/DepositCard";
 import DepositedCard from "./Home/Deposit/DepositedCard";
 import StakeScene from "./Stake/StakeScene";
 import StakeCard from "./Stake/StakeCard";
-
+import Staking from "./Stake/Staking";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -46,6 +46,7 @@ const Game = () => {
         DepositedCard,
         StakeScene,
         StakeCard,
+        Staking,
         SelectWager,
         Matching,
         MatchingFound,
