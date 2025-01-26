@@ -71,10 +71,17 @@ const Deposit = {
       icon.setInteractive();
       icon.on("pointerdown", () => {
         console.log(`menu ${i + 1} clicked!`);
-        if (i == 1) {
+        if (i == 0) {
+          this.scene.start("Deposit");
+        }
+        else if (i == 1) {
           this.scene.stop("DepositCard");
           this.scene.start("Dash");
         
+        }
+        else if (i == 2) {
+          this.scene.stop("DepositCard");
+          this.scene.start("StakeScene");
         }
       });
       menuContainer.add(icon);

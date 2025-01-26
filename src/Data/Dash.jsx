@@ -47,7 +47,7 @@ const Dash = {
       const Bg = this.add.image(200, 400, "databg");
       Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
       this.add
-      .text(100, 40, "Gridlock Data", {
+      .text(110, 40, "Gridlock Data", {
         fontSize: "30px",
         fontFamily: "Arial",
         color: "#ffffff",

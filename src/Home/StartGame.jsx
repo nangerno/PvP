@@ -33,7 +33,7 @@ const StartGame = {
       "roundmystery",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
-    this.load.spritesheet("home-background", "home-background.png", {
+    this.load.spritesheet("start-game", "home-background.png", {
       frameWidth: 5760 / 6,
       frameHeight: 5400 / 10,
     });
@@ -426,7 +426,7 @@ const StartGame = {
 
       this.anims.create({
         key: "startGameAnim",
-        frames: this.anims.generateFrameNumbers("home-background", {
+        frames: this.anims.generateFrameNumbers("start-game", {
           start: 0,
           end: 59,
         }),
@@ -434,7 +434,7 @@ const StartGame = {
         repeat: -1,
       });
       const homeGif = this.add
-        .sprite(200, 400, "home-background")
+        .sprite(200, 400, "start-game")
         .play("startGameAnim");
       homeGif.setScale(0.43);
 

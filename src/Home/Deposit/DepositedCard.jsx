@@ -39,7 +39,6 @@ const DepositedCard = {
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
-       
       this.add.image(130, 170, "depositLogo");
       this.add.text(160, 150, "GRIDLOCK", {
         fontSize: "24px",
@@ -83,6 +82,14 @@ const DepositedCard = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
+      placeWagerButton.on("pointerdown", () => {
+        this.scene.stop("DepositedCard");
+        this.scene.start("SelectWager");
+      })
+      wagerButton.setInteractive();
+      wagerButton.on("pointerdown", () => {
+
+      })
       const waitingRoomButton = this.add.image(200, 460, "depositedButton");
       this.add.image(120, 460, "HandCoins");
       this.add.text(220, 460, "Waiting Room | 3", {

@@ -22,6 +22,9 @@ import Deposit from "./Home/Deposit/Deposit";
 import DepositQR from "./Home/Deposit/DepositQR";
 import DepositCard from "./Home/Deposit/DepositCard";
 import DepositedCard from "./Home/Deposit/DepositedCard";
+import StakeScene from "./Stake/StakeScene";
+import StakeCard from "./Stake/StakeCard";
+
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -35,6 +38,14 @@ const Game = () => {
       backgroundColor: "#021744",
       scene: [
         Home,
+        Dash,
+        LeaderBoard,
+        Deposit,
+        DepositQR,
+        DepositCard,
+        DepositedCard,
+        StakeScene,
+        StakeCard,
         SelectWager,
         Matching,
         MatchingFound,
@@ -50,12 +61,6 @@ const Game = () => {
         Victory,
         Defeat,
         GridLocked,
-        Dash,
-        LeaderBoard,
-        Deposit,
-        DepositQR,
-        DepositCard,
-        DepositedCard,
       ],
       scale: {
         mode: Phaser.Scale.FIT,
