@@ -30,6 +30,7 @@ const StartGame = {
       "abilityButton2",
       "abilityButton3",
       "roundtrap",
+      "roundmystery",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     this.load.spritesheet("home-background", "home-background.png", {
@@ -361,7 +362,7 @@ const StartGame = {
           ]);
         } else if (tileIndex === mysteryTilePos) {
           tile = this.add
-            .image(x, y, "mystery")
+            .image(x, y, "roundmystery")
             .setDisplaySize(tileSize, tileSize);
           this.registry.set("gridValue", [
             ...(this.registry.get("gridValue") || []),
