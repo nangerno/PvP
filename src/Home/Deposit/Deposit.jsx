@@ -27,6 +27,7 @@ const Deposit = {
       "depositTabs",
       "depositQR",
       "ArrowClockwise",
+      "highlighted4"
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -73,15 +74,20 @@ const Deposit = {
         console.log(`menu ${i + 1} clicked!`);
         if (i == 0) {
           this.scene.start("Deposit");
-        }
-        else if (i == 1) {
+        } else if (i == 1) {
           this.scene.stop("DepositCard");
           this.scene.start("DataScene");
-        
-        }
-        else if (i == 2) {
+        } else if (i == 2) {
           this.scene.stop("DepositCard");
           this.scene.start("StakeScene");
+        } else if (i == 3) {
+          this.scene.stop("Deposit");
+          this.scene.stop("DepositCard");
+          this.scene.start("FriendScene");
+        } else if (i == 4) {
+          this.scene.stop("Deposit");
+          this.scene.stop("DepositCard");
+          this.scene.start("ProfileScene");
         }
       });
       menuContainer.add(icon);

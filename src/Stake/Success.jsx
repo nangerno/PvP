@@ -70,9 +70,7 @@ const Success = {
           .setOrigin(0.5, 0.5);
           returnButton.setInteractive();
           returnButton.on("pointerdown", () => {
-          this.scene.stop("StakeCard");
-          this.scene.stop("Staking");
-          this.scene.launch("OverviewScene");
+            
         })
         const stakeMoreButton = this.add.image(280, 540, "blueButtonBg");
         this.add
@@ -84,9 +82,7 @@ const Success = {
           .setOrigin(0.5, 0.5);
           stakeMoreButton.setInteractive();
           stakeMoreButton.on("pointerdown", () => {
-          this.scene.stop("StakeCard");
-          this.scene.stop("Staking");
-          this.scene.launch("OverviewScene");
+            
         })
     },
   };

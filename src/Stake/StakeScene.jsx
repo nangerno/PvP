@@ -43,7 +43,7 @@ const StakeScene = {
     const Bg = this.add.image(200, 400, "databg");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
     this.add
-      .text(110, 40, "Gridlock Data", {
+      .text(110, 40, "Gridlock Stake", {
         fontSize: "30px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -87,7 +87,15 @@ const StakeScene = {
           this.scene.start("DataScene");
         } else if (i == 2) {
           return;
-        }
+        } else if (i == 3) {
+          this.scene.stop("StakeCard");
+          this.scene.stop("Staking");
+          this.scene.start("FriendScene");
+        } else if (i == 4) {
+          this.scene.stop("StakeCard");
+          this.scene.stop("Staking");
+          this.scene.start("ProfileScene");
+        } 
       });
       menuContainer.add(icon);
     }
