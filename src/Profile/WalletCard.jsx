@@ -61,6 +61,7 @@ const WalletCard = {
         "WalletInfoBg",
         "whiteButtonBg",
         "blueButtonBg",
+        "TxCard",
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },

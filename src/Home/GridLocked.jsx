@@ -18,7 +18,7 @@ const GridLocked = {
       "gridlockedLabel",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
-
+    
     this.load.spritesheet("home-background", "home-background.png", {
       frameWidth: 5760 / 6,
       frameHeight: 5400 / 10,
