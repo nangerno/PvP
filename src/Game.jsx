@@ -32,6 +32,8 @@ import Failed from "./Stake/Failed";
 import FriendScene from "./Friend/FriendScene";
 
 import ProfileScene from "./Profile/ProfileScene";
+import Navbar from "./Profile/Navbar";
+import WalletCard from "./Profile/WalletCard";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -59,6 +61,8 @@ const Game = () => {
         Failed,
         FriendScene,
         ProfileScene,
+        WalletCard,
+        Navbar,
         SelectWager,
         Matching,
         MatchingFound,
