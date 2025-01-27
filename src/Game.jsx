@@ -29,6 +29,9 @@ import Staking from "./Stake/Staking";
 import OverviewScene from "./Stake/OverviewScene";
 import Success from "./Stake/Success";
 import Failed from "./Stake/Failed";
+import FriendScene from "./Friend/FriendScene";
+
+import ProfileScene from "./Profile/ProfileScene";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -54,6 +57,8 @@ const Game = () => {
         Staking,
         Success,
         Failed,
+        FriendScene,
+        ProfileScene,
         SelectWager,
         Matching,
         MatchingFound,

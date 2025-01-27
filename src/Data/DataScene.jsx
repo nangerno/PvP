@@ -105,6 +105,17 @@ const DataScene = {
             this.scene.stop("DataScene");
             this.scene.start("StakeScene");
         }
+        else if (i == 3) {
+            this.scene.stop("Dash");
+            this.scene.stop("leaderBoard");
+            this.scene.stop("DataScene");
+            this.scene.start("FriendScene");
+        } else if (i == 4) {
+            this.scene.stop("Dash");
+            this.scene.stop("leaderBoard");
+            this.scene.stop("DataScene");
+            this.scene.start("ProfileScene");
+        }
       });
       menuContainer.add(icon);
     }
