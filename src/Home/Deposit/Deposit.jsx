@@ -76,7 +76,7 @@ const Deposit = {
         }
         else if (i == 1) {
           this.scene.stop("DepositCard");
-          this.scene.start("Dash");
+          this.scene.start("DataScene");
         
         }
         else if (i == 2) {

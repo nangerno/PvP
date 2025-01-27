@@ -118,7 +118,7 @@ const Staking = {
         fontSize: "18px",
         fontFamily: "Arial",
         align: "center",
-        color: "rgba(255, 255, 255, 0.5)"
+        color: "rgba(255, 255, 255, 0.5)",
       })
       .setOrigin(0.5, 0.5);
     let selectedIndex = null;
@@ -150,65 +150,65 @@ const Staking = {
 
     this.add.image(200, 380, "tokenPriceBg");
     this.add
-        .text(190, 370, isTLY?"99,999 TLY":"99,999 TLY LP", {
-          fontSize: "23px",
-          fontFamily: "Arial",
-          align: "center",
-          color: "rgba(255, 255, 255)",
-        })
-        .setOrigin(0.5, 0.5)
-        this.add
-        .text(160, 395, isTLY?"~27.5 USD":"~27.5 USD", {
-          fontSize: "18px",
-          fontFamily: "Arial",
-          align: "center",
-          color: "rgba(255, 255, 255, 0.5)",
-        })
-        .setOrigin(0.5, 0.5)
+      .text(190, 370, isTLY ? "99,999 TLY" : "99,999 TLY LP", {
+        fontSize: "23px",
+        fontFamily: "Arial",
+        align: "center",
+        color: "rgba(255, 255, 255)",
+      })
+      .setOrigin(0.5, 0.5);
+    this.add
+      .text(160, 395, isTLY ? "~27.5 USD" : "~27.5 USD", {
+        fontSize: "18px",
+        fontFamily: "Arial",
+        align: "center",
+        color: "rgba(255, 255, 255, 0.5)",
+      })
+      .setOrigin(0.5, 0.5);
 
-        this.add
+    this.add
       .text(100, 420, "Add duration", {
         fontSize: "18px",
         fontFamily: "Arial",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-      this.add.image(200, 460, "Tabs");
+    this.add.image(200, 460, "Tabs");
 
-      let selectedIndex1 = null;
-      const durationItem = ["1w", "1m", "3m", "6m", "6m", "1y", ""];
-      const xStart1 = 80;
-      const yStart1 = 460;
-      const xOffset1 = 40;
+    let selectedIndex1 = null;
+    const durationItem = ["1w", "1m", "3m", "6m", "6m", "1y", ""];
+    const xStart1 = 80;
+    const yStart1 = 460;
+    const xOffset1 = 40;
 
-      const fadersImage = this.add.image(0, 0, "Faders");
-      
-      const textObjects1 = durationItem.map((value, index) => {
-        const textObject = this.add
-          .text(xStart1 + index * xOffset1, yStart1, value, {
-            fontSize: "23px",
-            fontFamily: "Arial",
-            align: "center",
-            color: "rgba(255, 255, 255, 0.5)",
-          })
-          .setOrigin(0.5, 0.5)
-          .setInteractive();
-        if(index == 6) fadersImage.setPosition(textObject.x, textObject.y).setVisible(true);
-        textObject.on("pointerdown", () => {
-          if (selectedIndex1 !== null) {
-            if(index == 6) return;
-            textObjects1[selectedIndex1].setColor("rgba(255, 255, 255, 0.5)");
-          }
-      
-          selectedIndex1 = index;
+    const fadersImage = this.add.image(0, 0, "Faders");
+
+    const textObjects1 = durationItem.map((value, index) => {
+      const textObject = this.add
+        .text(xStart1 + index * xOffset1, yStart1, value, {
+          fontSize: "23px",
+          fontFamily: "Arial",
+          align: "center",
+          color: "rgba(255, 255, 255, 0.5)",
+        })
+        .setOrigin(0.5, 0.5)
+        .setInteractive();
+      if (index == 6)
+        fadersImage.setPosition(textObject.x, textObject.y).setVisible(true);
+      textObject.on("pointerdown", () => {
+        if (selectedIndex1 !== null) {
+          if (index == 6) return;
+          textObjects1[selectedIndex1].setColor("rgba(255, 255, 255, 0.5)");
+        }
+
+        selectedIndex1 = index;
         textObject.setColor("#ffffff");
-        });
-      
-        return textObject;
       });
 
-      this.add.image(200, 540, "disactiveContinueButton");
-      
+      return textObject;
+    });
+
+    this.add.image(200, 540, "disactiveContinueButton");
   },
 };
 

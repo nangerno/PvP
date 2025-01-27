@@ -16,6 +16,7 @@ import RoundLoading from "./Home/RoundLoading";
 import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
 import GridLocked from "./Home/GridLocked";
+import DataScene from './Data/DataScene';
 import Dash from "./Data/Dash";
 import LeaderBoard from "./Data/LeaderBoard";
 import Deposit from "./Home/Deposit/Deposit";
@@ -38,6 +39,7 @@ const Game = () => {
       backgroundColor: "#021744",
       scene: [
         Home,
+        DataScene,
         Dash,
         LeaderBoard,
         Deposit,

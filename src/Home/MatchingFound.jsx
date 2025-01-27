@@ -115,7 +115,7 @@ const MatchingFound = {
     RejectText.setOrigin(0.5, 0.5);
     RejectText.setInteractive();
     RejectText.on("pointerdown", () => {
-      this.scene.start("SelectWager");
+      this.scene.start("Home");
     });
     RejectText.on("pointerover", () => {
       console.log("RejectText overed");

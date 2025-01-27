@@ -73,7 +73,7 @@ const RoundLoading = {
     //   })
     //   .setOrigin(0.5, 0.5);
 
-    this.time.delayedCall(2000, () => {
+    this.time.delayedCall(4000, () => {
       this.scene.stop(`Round${this.registry.get("currentRound")}`);
       this.scene.start(`Round${this.registry.get("currentRound") + 1}`);
     });
