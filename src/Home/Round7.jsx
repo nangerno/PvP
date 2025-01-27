@@ -51,7 +51,7 @@ const Round7 = {
     const BattleBanner = this.add.image(200, 20, "battlebanner");
     BattleBanner.setDisplaySize(this.cameras.main.width, 120);
     this.add
-      .text(200, 30, "Round 5", {
+      .text(200, 30, "Round 7", {
         fontSize: "24px",
         fontFamily: "Arial",
         color: "#ffffff",

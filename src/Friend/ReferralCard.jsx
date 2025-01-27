@@ -1,0 +1,109 @@
+const ReferralCard = {
+    key: "ReferralCard",
+    preload: function () {
+      const assets = [
+        "bg",
+        "card",
+        "selectwagertext",
+        "match-bg",
+        "logo-background",
+        "logo",
+        "progressbar",
+        "confirmbutton",
+        "player1",
+        "player2",
+        "home-background",
+        "battlebg",
+        "battlebanner",
+        "question",
+        "arrowleft",
+        "hourlass",
+        "unreveal",
+        "mystery",
+        "coinhead",
+        "cointail",
+        "red",
+        "blue",
+        "coinhead",
+        "cointail",
+        "abilityButton1",
+        "abilityButton2",
+        "abilityButton3",
+        "roundtrap",
+        "roundmystery",
+        "databg",
+        "leaderBoardIcon",
+        "moreIcon",
+        "totalPlayedGameCard",
+        "totalUserCard",
+        "totalUserCard (2)",
+        "gameController",
+        "userIcon",
+        "dashCard",
+        "highlighted2",
+        "dashboardIcon",
+        "highlighted4",
+        "ReferralCard",
+        "AddressBookTabs",
+        "inviteButton",
+        "roadMap",
+        "InsertIcon",
+        "friendIcon",
+      ];
+      assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
+    },
+    create: function () {
+      this.add.image(200, 400, "ReferralCard");
+      this.add
+        .text(130, 40, "Gridlock Referral", {
+          fontSize: "30px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+  
+      this.add.image(60, 190, "AddressBookTabs");
+      this.add
+        .text(135, 190, "Total friends:", {
+          fontSize: "20px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(350, 190, "0", {
+          fontSize: "20px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+      this.add
+        .text(145, 230, "Earn exciting rewards for each", {
+          fontSize: "15px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(118, 250, "milestones you reach!", {
+          fontSize: "15px",
+          fontFamily: "Arial",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add.image(300, 240, "inviteButton");
+        this.add.image(200, 450, "roadMap");
+        this.add.image(120, 350, "InsertIcon");
+        this.add.image(280, 420, "friendIcon");
+        this.add.image(120, 490, "friendIcon");
+        this.add.image(280, 560, "friendIcon");
+    },
+  };
+  
+  export default ReferralCard;
+  

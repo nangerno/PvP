@@ -17,15 +17,19 @@ const Defeat = {
       "defeatLabel"
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
-
-    this.load.spritesheet("home-background", "home-background.png", {
-      frameWidth: 5760 / 6,
-      frameHeight: 5400 / 10,
-    });
+    this.load.video("loading", "loading.mp4");
     this.load.image("player1", "player1.png");
   },
   create: function () {
-    this.add.image(200, 400, "victory");
+    const graphics = this.add.graphics();
+    graphics.fillStyle(0x000000, 0.5);
+    graphics.fillRect(0, 0, 400, 800);
+    const video = this.add.video(200, 400, 'loading').setOrigin(0.5, 0.5);
+    video.setDisplaySize(110, 120);
+    video.play(true);
+    video.on("complete", () => {
+      console.log("completed playing video")
+    }, this)
     this.add.image(200, 350, "defeatLabel");
 
     let counter = 5;
@@ -53,13 +57,13 @@ const Defeat = {
       loop: true,
     });
 
-    const rematchButton = this.add.image(100, 435, "rematch");
+    const rematchButton = this.add.image(100, 470, "rematch");
     rematchButton.setInteractive();
     rematchButton.on("pointerdown", () => {
       this.scene.stop(`Round${this.registry.get('currentRound')}`)
       this.scene.start("Matching");
     });
-    const nextMatchButton = this.add.image(300, 435, "nextmatch");
+    const nextMatchButton = this.add.image(300, 470, "nextmatch");
     nextMatchButton.setInteractive();
     nextMatchButton.on("pointerdown", () => {
       this.scene.stop(`Round${this.registry.get('currentRound')}`)

@@ -30,10 +30,11 @@ import OverviewScene from "./Stake/OverviewScene";
 import Success from "./Stake/Success";
 import Failed from "./Stake/Failed";
 import FriendScene from "./Friend/FriendScene";
-
+import ReferralCard from "./Friend/ReferralCard";
 import ProfileScene from "./Profile/ProfileScene";
 import Navbar from "./Profile/Navbar";
 import WalletCard from "./Profile/WalletCard";
+import TxCard from "./Profile/TxCard";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -46,22 +47,32 @@ const Game = () => {
       parent: gameRef.current,
       backgroundColor: "#021744",
       scene: [
+        
         Home,
+        
         DataScene,
+        
         Dash,
         LeaderBoard,
+        
         Deposit,
         DepositQR,
         DepositCard,
         DepositedCard,
+        
         StakeScene,
         StakeCard,
         Staking,
         Success,
         Failed,
         FriendScene,
+        
+        ReferralCard,
+        
         ProfileScene,
+        
         WalletCard,
+        TxCard,
         Navbar,
         SelectWager,
         Matching,

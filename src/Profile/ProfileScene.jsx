@@ -49,6 +49,7 @@ const ProfileScene = {
       "editIcon",
       "copyIcon",
       "WalletCard",
+      "ReferralCard",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -83,6 +84,7 @@ const ProfileScene = {
       .setOrigin(0.5, 0.5);
     this.add.image(275, 100, "copyIcon");
     this.scene.launch("WalletCard");
+    
     // Main menu
     const menuBackground = this.add.image(200, 770, "menu");
     menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);

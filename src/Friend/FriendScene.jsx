@@ -43,6 +43,7 @@ const FriendScene = {
       "highlighted2",
       "dashboardIcon",
       "highlighted4",
+      "ReferralCard",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -74,6 +75,7 @@ const FriendScene = {
       }
     });
 
+    this.scene.launch("ReferralCard");
     // Main menu
     const menuBackground = this.add.image(200, 770, "menu");
     menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);
@@ -99,13 +101,16 @@ const FriendScene = {
         if (i == 0) this.scene.start("Home");
         else if (i == 1) {
           this.scene.stop("FriendScene");
+          this.scene.stop("ReferralCard");
           this.scene.start("DataScene");
         } else if (i == 2) {
           this.scene.stop("FriendScene");
+          this.scene.stop("ReferralCard");
           this.scene.start("StakeScene");
         } else if (i == 3) return;
         else if (i == 4) {
           this.scene.stop("FriendScene");
+          this.scene.stop("ReferralCard");
           this.scene.start("ProfileScene");
         }
       });
