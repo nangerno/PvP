@@ -47,6 +47,8 @@ const Staking = {
       "Faders",
       "activeContinueButton",
       "disactiveContinueButton",
+      "stakeButtonBg",
+      "disableButtonBg",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -208,7 +210,20 @@ const Staking = {
       return textObject;
     });
 
-    this.add.image(200, 540, "disactiveContinueButton");
+    const continueButton = this.add.image(200, 540, isTLY?"disableButtonBg":"stakeButtonBg");
+    this.add
+      .text(200, 540, "Continue", {
+        fontSize: "18px",
+        fontFamily: "Arial",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+    continueButton.setInteractive();
+    continueButton.on("pointerdown", () => {
+      this.scene.stop("StakeCard");
+      this.scene.stop("Staking");
+      this.scene.launch("OverviewScene");
+    })
   },
 };
 
