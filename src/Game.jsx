@@ -26,6 +26,9 @@ import DepositedCard from "./Home/Deposit/DepositedCard";
 import StakeScene from "./Stake/StakeScene";
 import StakeCard from "./Stake/StakeCard";
 import Staking from "./Stake/Staking";
+import OverviewScene from "./Stake/OverviewScene";
+import Success from "./Stake/Success";
+import Failed from "./Stake/Failed";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -49,6 +52,8 @@ const Game = () => {
         StakeScene,
         StakeCard,
         Staking,
+        Success,
+        Failed,
         SelectWager,
         Matching,
         MatchingFound,
@@ -64,6 +69,7 @@ const Game = () => {
         Victory,
         Defeat,
         GridLocked,
+        OverviewScene,
       ],
       scale: {
         mode: Phaser.Scale.FIT,
