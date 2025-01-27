@@ -14,7 +14,7 @@ const Matching = {
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
 
-    this.load.spritesheet("home-background", "home-background.png", {
+    this.load.spritesheet("matching-anim", "home-background.png", {
       frameWidth: 5760 / 6,
       frameHeight: 5400 / 10,
     });
@@ -67,7 +67,7 @@ const Matching = {
 
     this.anims.create({
       key: "matchingAnim",
-      frames: this.anims.generateFrameNumbers("home-background", {
+      frames: this.anims.generateFrameNumbers("matching-anim", {
         start: 0,
         end: 59,
       }),
@@ -75,7 +75,7 @@ const Matching = {
       repeat: -1,
     });
     const homeGif = this.add
-      .sprite(200, 400, "home-background")
+      .sprite(200, 400, "matching-anim")
       .play("matchingAnim");
     homeGif.setScale(0.43);
 

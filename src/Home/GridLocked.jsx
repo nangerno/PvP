@@ -48,7 +48,7 @@ const GridLocked = {
           counterText.setText(`Exit to Home in ${counter}`);
         } else {
           this.scene.stop(`Round${this.registry.get('currentRound')}`)
-          this.scene.start("SelectWager");
+          this.scene.start("Home");
         }
       },
       loop: true,

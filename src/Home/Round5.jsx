@@ -252,7 +252,6 @@ const Round5 = {
     const botPlay = () => {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-      console.log(">>>botchoice>>", botChoice);
       if (botChoice === null) return;
       isBotInteractionAllowed = true;
       tilesGroup.children.entries[botChoice].emit("pointerdown");

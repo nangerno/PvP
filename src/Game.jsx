@@ -16,6 +16,16 @@ import RoundLoading from "./Home/RoundLoading";
 import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
 import GridLocked from "./Home/GridLocked";
+import DataScene from './Data/DataScene';
+import Dash from "./Data/Dash";
+import LeaderBoard from "./Data/LeaderBoard";
+import Deposit from "./Home/Deposit/Deposit";
+import DepositQR from "./Home/Deposit/DepositQR";
+import DepositCard from "./Home/Deposit/DepositCard";
+import DepositedCard from "./Home/Deposit/DepositedCard";
+import StakeScene from "./Stake/StakeScene";
+import StakeCard from "./Stake/StakeCard";
+import Staking from "./Stake/Staking";
 
 const Game = () => {
   const gameRef = useRef(null);
@@ -29,6 +39,16 @@ const Game = () => {
       backgroundColor: "#021744",
       scene: [
         Home,
+        DataScene,
+        Dash,
+        LeaderBoard,
+        Deposit,
+        DepositQR,
+        DepositCard,
+        DepositedCard,
+        StakeScene,
+        StakeCard,
+        Staking,
         SelectWager,
         Matching,
         MatchingFound,
