@@ -2,30 +2,14 @@ const Victory = {
   key: "Victory",
   preload: function () {
     const assets = [
-      "bg",
-      "card",
-      "selectwagertext",
-      "match-bg",
-      "logo-background",
-      "logo",
-      "progressbar",
-      "confirmbutton",
-      "player1",
-      "victory",
       "rematch",
       "nextmatch",
       "victoryLabel"
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     this.load.video("loading", "loading.mp4");
-    this.load.spritesheet("home-background", "home-background.png", {
-      frameWidth: 5760 / 6,
-      frameHeight: 5400 / 10,
-    });
-    this.load.image("player1", "player1.png");
   },
   create: function () {
-    // this.add.image(200, 400, "victory");
     const video = this.add.video(200, 400, 'loading').setOrigin(0.5, 0.5);
     video.setDisplaySize(110, 120);
     video.play(true);

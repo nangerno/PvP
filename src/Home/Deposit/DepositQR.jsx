@@ -11,7 +11,6 @@ const DepositQR = {
         "menu4",
         "menu5",
         "highlighted1",
-        "selectwagertext",
         "match-bg",
         "logo-background",
         "logo",
@@ -50,7 +49,10 @@ const DepositQR = {
         align: "center",
       }).setOrigin(0.5, 0.5);
       downloadQRButton.setInteractive();
-
+      downloadQRButton.on("pointerdown", () => {
+        this.scene.stop("DepositQR");
+        this.scene.launch("DepositedCard");
+      });
       const copyAddressButton = this.add.image(280, 540, "whiteButtonBg");
       this.add.text(280, 540, "Copy address", {
         fontSize: "18px",
@@ -59,7 +61,10 @@ const DepositQR = {
         align: "center",
       }).setOrigin(0.5, 0.5);
       copyAddressButton.setInteractive();
-
+      copyAddressButton.on("pointerdown", () => {
+        this.scene.stop("DepositQR");
+        this.scene.launch("DepositedCard");
+      });
     },
   };
   

@@ -11,7 +11,6 @@ const DepositedCard = {
         "menu4",
         "menu5",
         "highlighted1",
-        "selectwagertext",
         "match-bg",
         "logo-background",
         "logo",
@@ -74,6 +73,11 @@ const DepositedCard = {
       this.add.image(340, 260, "player1");
 
       const placeWagerButton = this.add.image(200, 340, "placeWagerButton");
+      placeWagerButton.setInteractive();
+      placeWagerButton.on("pointerdown", () => {
+        this.scene.stop("DepositedCard");
+        this.scene.start("SelectWager");
+      })
       const wagerButton = this.add.image(200, 400, "depositedButton");
       this.add.image(120, 400, "depositCardLogo").setScale(0.5)
       this.add.text(220, 400, "Wager: 10,000 TLY", {
@@ -82,13 +86,11 @@ const DepositedCard = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      placeWagerButton.on("pointerdown", () => {
-        this.scene.stop("DepositedCard");
-        this.scene.start("SelectWager");
-      })
+
       wagerButton.setInteractive();
       wagerButton.on("pointerdown", () => {
-
+        this.scene.stop("DepositedCard");
+        this.scene.launch("AcceptWager");
       })
       const waitingRoomButton = this.add.image(200, 460, "depositedButton");
       this.add.image(120, 460, "HandCoins");
@@ -98,6 +100,11 @@ const DepositedCard = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
+      waitingRoomButton.setInteractive();
+      waitingRoomButton.on("pointerdown", () => {
+        this.scene.stop("DepositedCard");
+        this.scene.launch("WaitingRoomCard");
+      });
       const guideButton = this.add.image(110, 520, "whiteButtonBg");
       this.add.image(80, 520, "Book");
       this.add.text(120, 520, "Guide", {

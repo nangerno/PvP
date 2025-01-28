@@ -5,7 +5,6 @@ const Round4 = {
     const assets = [
       "bg",
       "card",
-      "selectwagertext",
       "match-bg",
       "logo-background",
       "logo",
@@ -41,6 +40,8 @@ const Round4 = {
   },
   create: function () {
     let currentPlayer = this.game.config.firstPlayer === 'red'?'blue':'red';
+    let point1 = this.registry.get("playerRedScore");
+    let point2 = this.registry.get("playerBlueScore");
     const Bg = this.add.image(
       200,
       400,
@@ -102,7 +103,7 @@ const Round4 = {
       })
       .setOrigin(0.5, 0.5);
     const player1Score = this.add
-      .text(100, 170, "0 points", {
+      .text(100, 170, `point ${point1}`, {
         fontSize: "20px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -119,7 +120,7 @@ const Round4 = {
       })
       .setOrigin(0.5, 0.5);
     const player2Score = this.add
-      .text(300, 170, "0 points", {
+      .text(300, 170, `point ${point2}`, {
         fontSize: "20px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -494,6 +495,18 @@ const Round4 = {
                 currentPlayerKey,
                 currentPlayerScore + gridValue[index]
               );
+
+
+
+              if(currentPlayer === "red") {
+                player2Score.setText(this.registry.get("playerRedScore"));
+              } else {
+                player1Score.setText(this.registry.get("playerBlueScore"));
+              }
+              
+
+
+
               // Update the tile and move the player
               if (index === this.registry.get("mysteryPos")) {
                 console.log("Mystery tile clicked!");

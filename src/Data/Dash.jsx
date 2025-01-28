@@ -4,7 +4,6 @@ const Dash = {
     const assets = [
       "bg",
       "card",
-      "selectwagertext",
       "match-bg",
       "logo-background",
       "logo",

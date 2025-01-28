@@ -4,7 +4,6 @@ const ReferralCard = {
       const assets = [
         "bg",
         "card",
-        "selectwagertext",
         "match-bg",
         "logo-background",
         "logo",
@@ -102,6 +101,7 @@ const ReferralCard = {
         this.add.image(280, 420, "friendIcon");
         this.add.image(120, 490, "friendIcon");
         this.add.image(280, 560, "friendIcon");
+
     },
   };
   

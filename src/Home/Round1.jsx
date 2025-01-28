@@ -4,7 +4,6 @@ const Round1 = {
     const assets = [
       "bg",
       "card",
-      "selectwagertext",
       "match-bg",
       "logo-background",
       "logo",
@@ -36,7 +35,8 @@ const Round1 = {
   },
   create: function () {
     let currentPlayer = this.game.config.firstPlayer;
-    
+    let point1 = this.registry.get("playerRedScore");
+    let point2 = this.registry.get("playerBlueScore");
     const Bg = this.add.image(
       200,
       400,
@@ -98,7 +98,7 @@ const Round1 = {
       })
       .setOrigin(0.5, 0.5);
     const player1Score = this.add
-      .text(100, 170, "0 points", {
+      .text(100, 170, `point ${point1}`, {
         fontSize: "20px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -115,7 +115,7 @@ const Round1 = {
       })
       .setOrigin(0.5, 0.5);
     const player2Score = this.add
-      .text(300, 170, "0 points", {
+      .text(300, 170, `point ${point2}`, {
         fontSize: "20px",
         fontFamily: "Arial",
         color: "#ffffff",
@@ -354,6 +354,15 @@ const Round1 = {
                 currentPlayerKey,
                 currentPlayerScore + gridValue[index]
               );
+
+              if(currentPlayer === "red") {
+                player2Score.setText(this.registry.get("playerRedScore"));
+              } else {
+                player1Score.setText(this.registry.get("playerBlueScore"));
+              }
+              
+              
+
               if (index === mysteryTilePos) {
                 console.log("Mystery tile clicked!");
                 tile = this.add
