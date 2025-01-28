@@ -28,7 +28,6 @@ const SelectWager = {
     });
   },
   create: function () {
-
     const CardContainer = this.add.container(0, 0);
     const Card = this.add.image(200, 400, "card");
     const prevButton = this.add.image(50, 290, "arrowleft");
@@ -36,13 +35,15 @@ const SelectWager = {
     prevButton.on("pointerdown", () => {
       this.scene.stop("SelectWager");
       this.scene.launch("DepositedCard");
-    })
-    this.add.text(200, 290, "Select your wager", {
-      fontSize: "24px",
-      fontFamily: "Arial",
-      color: "#ffffff",
-      align: "center",
-    }).setOrigin(0.5, 0.5);
+    });
+    this.add
+      .text(200, 290, "Select your wager", {
+        fontSize: "24px",
+        fontFamily: "Arial",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
 
     // Button 1 (10,000 TLY)
     const graphics1 = this.add.graphics();
@@ -61,9 +62,7 @@ const SelectWager = {
       })
       .setOrigin(0.5, 0.5);
     button1.on("pointerdown", () => {
-      console.log("Button 1 clicked!");
       CardContainer.setVisible(false);
-      // this.scene.start("Matching");
       this.scene.launch("PlaceWager");
     });
     button1.on("pointerover", () => {
@@ -93,9 +92,7 @@ const SelectWager = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    button2.on("pointerdown", () => {
-      console.log("Button 2 clicked!");
-    });
+    button2.on("pointerdown", () => {});
 
     // Button 3 (50,000 TLY)
     const graphics3 = this.add.graphics();
@@ -113,9 +110,7 @@ const SelectWager = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    button3.on("pointerdown", () => {
-      console.log("Button 3 clicked!");
-    });
+    button3.on("pointerdown", () => {});
 
     // Button 4 (100,000 TLY)
     const graphics4 = this.add.graphics();
@@ -133,9 +128,7 @@ const SelectWager = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    button4.on("pointerdown", () => {
-      console.log("Button 4 clicked!");
-    });
+    button4.on("pointerdown", () => {});
 
     CardContainer.add([
       Card,
@@ -153,35 +146,7 @@ const SelectWager = {
       button4,
       text4,
     ]);
-
-    // Main menu
-    // const menuBackground = this.add.image(200, 770, "menu");
-    // menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);
-    // const menuContainer = this.add.container(200, 770);
-    // const iconWidth = 64;
-    // const totalIcons = 5;
-    // const spacing =
-    //   (this.cameras.main.width - totalIcons * iconWidth) / (totalIcons + 1);
-
-    // for (let i = 0; i < totalIcons; i++) {
-    //   const x =
-    //     -this.cameras.main.width / 2 +
-    //     spacing +
-    //     i * (iconWidth + spacing) +
-    //     iconWidth / 2;
-    //   const y = -10;
-    //   const icon = this.add
-    //     .image(x, y, (i==0)?`highlighted${i + 1}`:`menu${i + 1}`)
-    //     .setDisplaySize(iconWidth, iconWidth);
-    //   icon.setInteractive();
-    //   icon.on("pointerdown", () => {
-    //     console.log(`menu ${i + 1} clicked!`);
-    //     if(i==1) this.scene.start("Dash");
-    //   });
-    //   menuContainer.add(icon);
-    // }
   },
-  update: function () {},
 };
 
 export default SelectWager;
