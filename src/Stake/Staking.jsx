@@ -178,12 +178,12 @@ const Staking = {
     this.add.image(200, 460, "Tabs");
 
     let selectedIndex1 = null;
-    const durationItem = ["1w", "1m", "3m", "6m", "6m", "1y", ""];
-    const xStart1 = 80;
+    const durationItem = ["1w", "1m", "3m", "6m", "1y", ""];
+    const xStart1 = 90;
     const yStart1 = 460;
-    const xOffset1 = 40;
+    const xOffset1 = 45;
 
-    const fadersImage = this.add.image(0, 0, "Faders");
+    const fadersImage = this.add.image(310, 460, "Faders");
 
     const textObjects1 = durationItem.map((value, index) => {
       const textObject = this.add
@@ -195,8 +195,7 @@ const Staking = {
         })
         .setOrigin(0.5, 0.5)
         .setInteractive();
-      if (index == 6)
-        fadersImage.setPosition(textObject.x, textObject.y).setVisible(true);
+        
       textObject.on("pointerdown", () => {
         if (selectedIndex1 !== null) {
           if (index == 6) return;

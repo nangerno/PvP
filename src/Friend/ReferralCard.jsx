@@ -102,6 +102,7 @@ const ReferralCard = {
         this.add.image(280, 420, "friendIcon");
         this.add.image(120, 490, "friendIcon");
         this.add.image(280, 560, "friendIcon");
+
     },
   };
   
