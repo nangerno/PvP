@@ -4,7 +4,6 @@ const FriendScene = {
     const assets = [
       "bg",
       "card",
-      "selectwagertext",
       "match-bg",
       "logo-background",
       "logo",

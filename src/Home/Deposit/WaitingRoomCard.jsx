@@ -11,7 +11,6 @@ const WaitingRoomCard = {
         "menu4",
         "menu5",
         "highlighted1",
-        "selectwagertext",
         "match-bg",
         "logo-background",
         "logo",

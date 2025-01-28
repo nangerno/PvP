@@ -5,7 +5,6 @@ const Round7 = {
     const assets = [
       "bg",
       "card",
-      "selectwagertext",
       "match-bg",
       "logo-background",
       "logo",

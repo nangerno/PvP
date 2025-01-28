@@ -13,7 +13,6 @@ const Staking = {
       "highlighted1",
       "highlighted2",
       "highlighted3",
-      "selectwagertext",
       "match-bg",
       "logo-background",
       "logo",
