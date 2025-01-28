@@ -18,6 +18,7 @@ const SelectWager = {
       "progressbar",
       "confirmbutton",
       "player1",
+      "arrowleft",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
 
@@ -27,23 +28,21 @@ const SelectWager = {
     });
   },
   create: function () {
-    // const Bg = this.add.image(200, 400, "bg");
-    // Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
-    // this.add.image(200, 70, "logo-background");
-    // const logo = this.add.image(200, 40, "logo");
-    // logo.setScale(0.3);
-    // const LogoText = this.add.text(200, 90, "Keep The Stakes Wild", {
-    //   fontSize: "16px",
-    //   fontFamily: "Arial",
-    //   color: "#ffd04a",
-    //   align: "center",
-    // });
-    // LogoText.setOrigin(0.5, 0.5);
 
     const CardContainer = this.add.container(0, 0);
     const Card = this.add.image(200, 400, "card");
-    const SelectWagerText = this.add.image(200, 300, "selectwagertext");
-
+    const prevButton = this.add.image(50, 290, "arrowleft");
+    prevButton.setInteractive();
+    prevButton.on("pointerdown", () => {
+      this.scene.stop("SelectWager");
+      this.scene.launch("DepositedCard");
+    })
+    this.add.text(200, 290, "Select your wager", {
+      fontSize: "24px",
+      fontFamily: "Arial",
+      color: "#ffffff",
+      align: "center",
+    }).setOrigin(0.5, 0.5);
 
     // Button 1 (10,000 TLY)
     const graphics1 = this.add.graphics();
