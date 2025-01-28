@@ -83,24 +83,29 @@ const PlaceWager = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      this.add.image(120, 520, "whiteButtonBg");
+      const rejectButton = this.add.image(120, 520, "whiteButtonBg");
       this.add.text(120, 520, "Reject", {
         fontSize: "18px",
         fontFamily: "Arial",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      const acceptButton = this.add.image(280, 520, "blueButtonBg");
+      rejectButton.setInteractive();
+      rejectButton.on("pointerdown", () => {
+        this.scene.stop("PlaceWager");
+        this.scene.start("DepositedCard");
+      })
+      const confirmButton = this.add.image(280, 520, "blueButtonBg");
       this.add.text(280, 520, "Confirm", {
         fontSize: "18px",
         fontFamily: "Arial",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      acceptButton.setInteractive();
-      acceptButton.on("pointerdown", () => {
+      confirmButton.setInteractive();
+      confirmButton.on("pointerdown", () => {
         this.scene.stop("PlaceWager");
-        this.scene.start("WaitingRoomCard");
+        this.scene.start("Matching");
       })
     },
   };

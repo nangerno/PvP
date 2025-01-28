@@ -1,3 +1,6 @@
+
+import io from 'socket.io-client';
+
 const Deposit = {
   key: "Deposit",
   preload: function () {
@@ -32,7 +35,6 @@ const Deposit = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    
     const Bg = this.add.image(200, 400, "bg");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
 
@@ -80,12 +82,14 @@ const Deposit = {
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
+          this.scene.stop("DepositedCard");
           this.scene.start("DataScene");
         } else if (i == 2) {
           this.scene.stop("PlaceWager");
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
+          this.scene.stop("DepositedCard");
           this.scene.start("StakeScene");
         } else if (i == 3) {
           this.scene.stop("Deposit");
@@ -93,6 +97,7 @@ const Deposit = {
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
+          this.scene.stop("DepositedCard");
           this.scene.start("FriendScene");
         } else if (i == 4) {
           this.scene.stop("Deposit");
@@ -100,6 +105,7 @@ const Deposit = {
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
+          this.scene.stop("DepositedCard");
           this.scene.start("ProfileScene");
         }
       });

@@ -83,20 +83,30 @@ const AcceptWager = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      this.add.image(120, 520, "whiteButtonBg");
+      const declineButton = this.add.image(120, 520, "whiteButtonBg");
       this.add.text(120, 520, "Decline", {
         fontSize: "18px",
         fontFamily: "Arial",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      this.add.image(280, 520, "blueButtonBg");
+      declineButton.setInteractive();
+      declineButton.on("pointerdown", () => {
+        this.scene.stop("AcceptWager");
+        this.scene.launch("DepositedCard");
+      })
+      const acceptButton = this.add.image(280, 520, "blueButtonBg");
       this.add.text(280, 520, "Accept", {
         fontSize: "18px",
         fontFamily: "Arial",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
+      acceptButton.setInteractive();
+      acceptButton.on("pointerdown", () => {
+        this.scene.stop("AcceptWager");
+        this.scene.launch("DepositedCard");
+      })
     },
   };
   

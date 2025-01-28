@@ -87,7 +87,7 @@ const MatchingFound = {
         );
         progressBar.strokePath();
         if (progress >= 100) {
-          this.scene.start("SelectWager");
+          this.scene.start("DepositedCard");
           this.time.removeAllEvents();
         }
       },

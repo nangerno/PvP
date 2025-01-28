@@ -90,7 +90,8 @@ const DepositedCard = {
 
       wagerButton.setInteractive();
       wagerButton.on("pointerdown", () => {
-
+        this.scene.stop("DepositedCard");
+        this.scene.launch("AcceptWager");
       })
       const waitingRoomButton = this.add.image(200, 460, "depositedButton");
       this.add.image(120, 460, "HandCoins");
@@ -100,6 +101,11 @@ const DepositedCard = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
+      waitingRoomButton.setInteractive();
+      waitingRoomButton.on("pointerdown", () => {
+        this.scene.stop("DepositedCard");
+        this.scene.launch("WaitingRoomCard");
+      });
       const guideButton = this.add.image(110, 520, "whiteButtonBg");
       this.add.image(80, 520, "Book");
       this.add.text(120, 520, "Guide", {

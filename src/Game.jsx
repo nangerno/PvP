@@ -1,5 +1,10 @@
 import React, { useEffect, useRef } from "react";
+
+import io from 'socket.io-client';
+
 import Phaser from "phaser";
+
+
 import Home from "./Home";
 import SelectWager from "./Home/SelectWager";
 import Matching from "./Home/Matching";
@@ -41,8 +46,23 @@ import TxCard from "./Profile/TxCard";
 
 const Game = () => {
   const gameRef = useRef(null);
-
+  // const socket = useRef(null);
+    const socket = io('http://localhost:3000');
+    socket.emit('create', 'room1');
+    socket.emit("join", { username: "Player1" });
+    socket.on('event', (data) => {
+      console.log(data);
+    })
+    socket.on("startgame", (data) => {
+      console.log("Game started with players:", data);
+    });
   useEffect(() => {
+    // socket.current = io('http://localhost:3000');
+    // socket.current.emit("join", { username: "Player1" });
+
+    // socket.current.on("startgame", (data) => {
+    //   console.log("Game started with players:", data.players);
+    // });
     const config = {
       type: Phaser.AUTO,
       // type: Phaser.CANVAS,
@@ -124,6 +144,7 @@ const Game = () => {
 
     return () => {
       game.destroy(true);
+      socket.disconnect();
     };
   }, []);
   return (

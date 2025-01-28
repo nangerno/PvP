@@ -88,14 +88,14 @@ const DepositCard = {
         align: "center",
       });
   
-      const TLYButton = this.add.text(140, 410, "TLY", {
+      const TLYButton = this.add.text(160, 410, "TLY", {
         fontSize: "18px",
         fontFamily: "Arial",
         align: "center",
       });
       TLYButton.setInteractive();
   
-      const TLYLPButton = this.add.text(190, 410, "TLY LP", {
+      const TLYLPButton = this.add.text(200, 410, "TLY LP", {
         fontSize: "18px",
         fontFamily: "Arial",
         align: "center",
