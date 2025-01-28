@@ -76,17 +76,29 @@ const Deposit = {
         if (i == 0) {
           this.scene.start("Deposit");
         } else if (i == 1) {
+          this.scene.stop("PlaceWager");
+          this.scene.stop("AcceptWager");
+          this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.start("DataScene");
         } else if (i == 2) {
+          this.scene.stop("PlaceWager");
+          this.scene.stop("AcceptWager");
+          this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.start("StakeScene");
         } else if (i == 3) {
           this.scene.stop("Deposit");
+          this.scene.stop("PlaceWager");
+          this.scene.stop("AcceptWager");
+          this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.start("FriendScene");
         } else if (i == 4) {
           this.scene.stop("Deposit");
+          this.scene.stop("PlaceWager");
+          this.scene.stop("AcceptWager");
+          this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.start("ProfileScene");
         }
