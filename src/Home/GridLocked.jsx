@@ -2,28 +2,12 @@ const GridLocked = {
   key: "GridLocked",
   preload: function () {
     const assets = [
-      "bg",
-      "card",
-      "selectwagertext",
-      "match-bg",
-      "logo-background",
-      "logo",
-      "progressbar",
-      "confirmbutton",
-      "player1",
-      "victory",
       "rematch",
       "nextmatch",
       "gridlocked",
       "gridlockedLabel",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
-    
-    this.load.spritesheet("home-background", "home-background.png", {
-      frameWidth: 5760 / 6,
-      frameHeight: 5400 / 10,
-    });
-    this.load.image("player1", "player1.png");
   },
   create: function () {
     this.add.image(200, 400, "gridlocked");

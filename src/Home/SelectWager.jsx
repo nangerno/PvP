@@ -2,30 +2,10 @@ const SelectWager = {
   key: "SelectWager",
   preload: function () {
     const assets = [
-      "bg",
       "card",
-      "menu",
-      "menu1",
-      "menu2",
-      "menu3",
-      "menu4",
-      "menu5",
-      "highlighted1",
-      "selectwagertext",
-      "match-bg",
-      "logo-background",
-      "logo",
-      "progressbar",
-      "confirmbutton",
-      "player1",
       "arrowleft",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
-
-    this.load.spritesheet("home-background", "home-background.png", {
-      frameWidth: 5760 / 6,
-      frameHeight: 5400 / 10,
-    });
   },
   create: function () {
     const CardContainer = this.add.container(0, 0);
@@ -132,7 +112,6 @@ const SelectWager = {
 
     CardContainer.add([
       Card,
-      SelectWagerText,
       graphics1,
       button1,
       text1,

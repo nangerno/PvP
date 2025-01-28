@@ -2,23 +2,12 @@ const Defeat = {
   key: "Defeat",
   preload: function () {
     const assets = [
-      "bg",
-      "card",
-      "selectwagertext",
-      "match-bg",
-      "logo-background",
-      "logo",
-      "progressbar",
-      "confirmbutton",
-      "player1",
-      "victory",
       "rematch",
       "nextmatch",
       "defeatLabel"
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     this.load.video("loading", "loading.mp4");
-    this.load.image("player1", "player1.png");
   },
   create: function () {
     const graphics = this.add.graphics();

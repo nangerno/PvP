@@ -2,14 +2,6 @@ const StartGame = {
   key: "StartGame",
   preload: function () {
     const assets = [
-      "bg",
-      "card",
-      "selectwagertext",
-      "match-bg",
-      "logo-background",
-      "logo",
-      "progressbar",
-      "confirmbutton",
       "player1",
       "player2",
       "home-background",
