@@ -74,6 +74,11 @@ const DepositedCard = {
       this.add.image(340, 260, "player1");
 
       const placeWagerButton = this.add.image(200, 340, "placeWagerButton");
+      placeWagerButton.setInteractive();
+      placeWagerButton.on("pointerdown", () => {
+        this.scene.stop("DepositedCard");
+        this.scene.start("SelectWager");
+      })
       const wagerButton = this.add.image(200, 400, "depositedButton");
       this.add.image(120, 400, "depositCardLogo").setScale(0.5)
       this.add.text(220, 400, "Wager: 10,000 TLY", {
@@ -82,10 +87,7 @@ const DepositedCard = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      placeWagerButton.on("pointerdown", () => {
-        this.scene.stop("DepositedCard");
-        this.scene.start("SelectWager");
-      })
+
       wagerButton.setInteractive();
       wagerButton.on("pointerdown", () => {
 

@@ -107,18 +107,25 @@ const ProfileScene = {
       icon.setInteractive();
       icon.on("pointerdown", () => {
         console.log(`menu ${i + 1} clicked!`);
-        if (i == 0) this.scene.start("Home");
-        else if (i == 1) {
+        if (i == 0) {
           this.scene.stop("ProfileScene");
           this.scene.stop("WalletCard");
+          this.scene.stop("Navbar");
+          this.scene.start("Home");
+        } else if (i == 1) {
+          this.scene.stop("ProfileScene");
+          this.scene.stop("WalletCard");
+          this.scene.stop("Navbar");
           this.scene.start("DataScene");
         } else if (i == 2) {
           this.scene.stop("ProfileScene");
           this.scene.stop("WalletCard");
+          this.scene.stop("Navbar");
           this.scene.start("StakeScene");
         } else if (i == 3) {
           this.scene.stop("ProfileScene");
           this.scene.stop("WalletCard");
+          this.scene.stop("Navbar");
           this.scene.start("FriendScene");
         } else if (i == 4) return;
       });

@@ -23,6 +23,9 @@ import Deposit from "./Home/Deposit/Deposit";
 import DepositQR from "./Home/Deposit/DepositQR";
 import DepositCard from "./Home/Deposit/DepositCard";
 import DepositedCard from "./Home/Deposit/DepositedCard";
+import PlaceWager from "./Home/Deposit/PlaceWager";
+import AcceptWager from "./Home/Deposit/AcceptWager";
+import WaitingRoomCard from "./Home/Deposit/WaitingRoomCard";
 import StakeScene from "./Stake/StakeScene";
 import StakeCard from "./Stake/StakeCard";
 import Staking from "./Stake/Staking";
@@ -42,10 +45,29 @@ const Game = () => {
   useEffect(() => {
     const config = {
       type: Phaser.AUTO,
+      // type: Phaser.CANVAS,
       width: 400,
       height: 800,
       parent: gameRef.current,
       backgroundColor: "#021744",
+      scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.CENTER_BOTH,
+        // min: {
+        //     width: 400,
+        //     height: 800
+        // },
+        // max: {
+        //     width: 800,
+        //     height: 1600
+        // }
+    },
+    // pixelArt: true,
+      // loader: {
+      //   baseURL: 'https://i.ibb.co/t8p496v/',
+      //   crossOrigin: 'anonymous'
+      // },
+      resolution: window.devicePixelRatio || 1,
       scene: [
         
         Home,
@@ -59,7 +81,10 @@ const Game = () => {
         DepositQR,
         DepositCard,
         DepositedCard,
-        
+        PlaceWager,
+        AcceptWager,
+        WaitingRoomCard,
+
         StakeScene,
         StakeCard,
         Staking,
@@ -91,10 +116,6 @@ const Game = () => {
         GridLocked,
         OverviewScene,
       ],
-      scale: {
-        mode: Phaser.Scale.FIT,
-        autoCenter: Phaser.Scale.CENTER_BOTH,
-      },
       //global value
       firstPlayer: null
     };

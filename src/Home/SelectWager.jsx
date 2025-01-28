@@ -64,7 +64,8 @@ const SelectWager = {
     button1.on("pointerdown", () => {
       console.log("Button 1 clicked!");
       CardContainer.setVisible(false);
-      this.scene.start("Matching");
+      // this.scene.start("Matching");
+      this.scene.launch("PlaceWager");
     });
     button1.on("pointerover", () => {
       graphics1.clear();

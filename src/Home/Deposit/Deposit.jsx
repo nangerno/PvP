@@ -32,6 +32,7 @@ const Deposit = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
+    
     const Bg = this.add.image(200, 400, "bg");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
 
