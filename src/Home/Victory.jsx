@@ -23,7 +23,7 @@ const Victory = {
     const counterText = this.add
       .text(200, 390, `Exit to Home in ${counter}`, {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })

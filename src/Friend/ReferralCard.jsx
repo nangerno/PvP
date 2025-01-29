@@ -48,25 +48,17 @@ const ReferralCard = {
         "roadMap",
         "InsertIcon",
         "friendIcon",
+        "ExpandedCard",
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
       this.add.image(200, 400, "ReferralCard");
-      this.add
-        .text(130, 40, "Gridlock Referral", {
-          fontSize: "30px",
-          fontFamily: "Arial",
-          color: "#ffffff",
-          align: "center",
-        })
-        .setOrigin(0.5, 0.5);
-  
       this.add.image(60, 190, "AddressBookTabs");
       this.add
         .text(135, 190, "Total friends:", {
           fontSize: "20px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
@@ -74,28 +66,33 @@ const ReferralCard = {
         this.add
         .text(350, 190, "0", {
           fontSize: "20px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
         .setOrigin(0.5, 0.5);
       this.add
         .text(145, 230, "Earn exciting rewards for each", {
-          fontSize: "15px",
-          fontFamily: "Arial",
+          fontSize: "14px",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
         .setOrigin(0.5, 0.5);
         this.add
         .text(118, 250, "milestones you reach!", {
-          fontSize: "15px",
-          fontFamily: "Arial",
+          fontSize: "14px",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-        this.add.image(300, 240, "inviteButton");
+        const inviteButton = this.add.image(300, 240, "inviteButton");
+        inviteButton.setInteractive();
+        inviteButton.on("pointerdown", () => {
+          this.scene.stop("ReferralCard");
+          this.scene.launch("ExpandedCard");
+        })
         this.add.image(200, 450, "roadMap");
         this.add.image(120, 350, "InsertIcon");
         this.add.image(280, 420, "friendIcon");

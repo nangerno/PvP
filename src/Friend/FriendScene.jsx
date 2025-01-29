@@ -43,6 +43,8 @@ const FriendScene = {
       "dashboardIcon",
       "highlighted4",
       "ReferralCard",
+      "Sword",
+      "ExpandedCard",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -52,29 +54,53 @@ const FriendScene = {
     this.add
       .text(130, 40, "Gridlock Referral", {
         fontSize: "30px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
 
-    let clicked = false;
-    const leaderBoardButton = this.add.image(380, 40, "moreIcon");
-    leaderBoardButton.setInteractive();
-    leaderBoardButton.on("pointerdown", () => {
-      clicked = !clicked;
-      if (clicked) {
-        leaderBoardButton.setTexture("dashboardIcon");
-        this.scene.stop("Dash");
-        this.scene.launch("LeaderBoard");
-      } else {
-        leaderBoardButton.setTexture("leaderBoardIcon");
-        this.scene.stop("LeaderBoard");
-        this.scene.launch("Dash");
+    
+      const referralScene = this.scene.get("ExpandedCard");
+      this.scene.launch("ReferralCard");
+      if (!referralScene) {
+        console.error("ReferralCard scene not found!");
+        return;
       }
-    });
+      
+      const referralCamera = referralScene.cameras.main;
+      if (!referralCamera) {
+        console.error("ReferralCard scene's camera not found!");
+        return;
+      }
+      
+      const minY = 0;
+      const maxY = 300;
+      
+      this.input.mouse.wheelCallback = (event) => {
+        let moveDistance = 0;
+        if (event.deltaY < 0) {
+          moveDistance = -50;
+        } else if (event.deltaY > 0) {
+          moveDistance = 50;
+        }
+      
+       
+        let newY = Phaser.Math.Clamp(referralCamera.y + moveDistance, minY, maxY);
+    
+        this.tweens.add({
+          targets: referralCamera,
+          y: newY,
+          duration: 200,
+          ease: "Power2",
+        });
+      };
+      
+      // window.addEventListener("wheel", (event) => {
+      //   this.input.mouse.wheelCallback(event);
+      // });
+      
 
-    this.scene.launch("ReferralCard");
     // Main menu
     const menuBackground = this.add.image(200, 770, "menu");
     menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);

@@ -36,13 +36,13 @@ const DepositCard = {
       this.add.image(130, 170, "depositLogo");
       this.add.text(160, 150, "GRIDLOCK", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
       this.add.text(160, 180, "User ID: 123456789", {
         fontSize: "13px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
@@ -54,13 +54,13 @@ const DepositCard = {
       this.add.image(70, 300, "depositCardLogo");
       this.add.text(110, 280, "Keefe", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
       this.add.text(110, 300, "0 TLY", {
         fontSize: "22px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
@@ -81,22 +81,22 @@ const DepositCard = {
       }
   
       const messageText = this.add.text(50, 350, "", {
-        fontSize: "13px",
-        fontFamily: "Arial",
+        fontSize: "12px",
+        fontFamily: "Space Grotesk",
         color: "#DA5E5E",
         align: "center",
       });
   
       const TLYButton = this.add.text(160, 410, "TLY", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
       });
       TLYButton.setInteractive();
   
       const TLYLPButton = this.add.text(200, 410, "TLY LP", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
       });
       TLYLPButton.setInteractive();

@@ -70,7 +70,7 @@ const WalletCard = {
       this.add
       .text(210, 160, "Your wallet", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -80,20 +80,25 @@ const WalletCard = {
       this.add
       .text(120, 410, "Deposit", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-      this.add.image(280, 410, "blueButtonBg");
+      const withdrawButton = this.add.image(280, 410, "blueButtonBg");
       this.add
       .text(280, 410, "Withdraw", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
+      withdrawButton.setInteractive();
+      withdrawButton.on("pointerdown", () => {
+        // this.scene.stop("WalletCard");
+        this.scene.launch("ProfileDepositCard");
+      })
     },
   };
   

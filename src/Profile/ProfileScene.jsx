@@ -67,7 +67,7 @@ const ProfileScene = {
     this.add
       .text(200, 80, "Username: Keefe", {
         fontSize: "15px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -76,7 +76,7 @@ const ProfileScene = {
     this.add
       .text(200, 100, "User ID: 123456789", {
         fontSize: "15px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })

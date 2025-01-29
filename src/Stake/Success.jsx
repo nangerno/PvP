@@ -63,7 +63,7 @@ const Success = {
         this.add
           .text(120, 540, "Return", {
             fontSize: "18px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             align: "center",
           })
           .setOrigin(0.5, 0.5);
@@ -75,7 +75,7 @@ const Success = {
         this.add
           .text(280, 540, "Stake more", {
             fontSize: "18px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             align: "center",
           })
           .setOrigin(0.5, 0.5);

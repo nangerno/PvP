@@ -49,7 +49,7 @@ const DataScene = {
     this.add
       .text(110, 40, "Gridlock Data", {
         fontSize: "30px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })

@@ -85,7 +85,7 @@ const Navbar = {
     this.add
       .text(200, 90, "Username: Keefe", {
         fontSize: "15px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -94,7 +94,7 @@ const Navbar = {
     this.add
       .text(200, 110, "User ID: 123456789", {
         fontSize: "15px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -104,7 +104,7 @@ const Navbar = {
     this.add
       .text(200, 150, "Invite a Friend to\n upload a custom avatar", {
         fontSize: "15px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -113,7 +113,7 @@ const Navbar = {
     this.add
       .text(200, 200, "Or choose from the avatars below:", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })

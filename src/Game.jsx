@@ -39,9 +39,12 @@ import Success from "./Stake/Success";
 import Failed from "./Stake/Failed";
 import FriendScene from "./Friend/FriendScene";
 import ReferralCard from "./Friend/ReferralCard";
+import ExpandedCard from "./Friend/ExpandedCard";
 import ProfileScene from "./Profile/ProfileScene";
 import Navbar from "./Profile/Navbar";
 import WalletCard from "./Profile/WalletCard";
+import ProfileDepositCard from "./Profile/ProfileDepositCard";
+import ProfileDepositQRCard from "./Profile/ProfileDepositQRCard";
 import TxCard from "./Profile/TxCard";
 
 const Game = () => {
@@ -69,6 +72,10 @@ const Game = () => {
       width: 400,
       height: 800,
       parent: gameRef.current,
+            dom: {
+                createContainer: true
+            },
+
       backgroundColor: "#021744",
       scale: {
         mode: Phaser.Scale.FIT,
@@ -113,12 +120,17 @@ const Game = () => {
         FriendScene,
         
         ReferralCard,
-        
+        ExpandedCard,
         ProfileScene,
         
         WalletCard,
+        
+        
         TxCard,
+        
         Navbar,
+        ProfileDepositCard,
+        ProfileDepositQRCard,
         SelectWager,
         Matching,
         MatchingFound,
@@ -161,3 +173,4 @@ const Game = () => {
 };
 
 export default Game;
+

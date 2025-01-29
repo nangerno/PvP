@@ -60,7 +60,7 @@ const OverviewScene = {
       this.add
         .text(200, 200, "Lock Overview", {
           fontSize: "24px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
@@ -75,7 +75,7 @@ const OverviewScene = {
       this.add
       .text(110, 240, "TLY to be locked", {
         fontSize: "15px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "rgba(255, 255, 255, 0.5)",
         align: "center",
       })
@@ -83,7 +83,7 @@ const OverviewScene = {
       this.add
         .text(120, 270, "999,999 TLY", {
           fontSize: "24px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
@@ -91,7 +91,7 @@ const OverviewScene = {
         this.add
         .text(85, 300, "Total APR", {
           fontSize: "15px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "rgba(255, 255, 255, 0.5)",
           align: "center",
         })
@@ -99,7 +99,7 @@ const OverviewScene = {
         this.add
           .text(100, 330, "Up to 3.5%", {
             fontSize: "20px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             color: "#ffffff",
             align: "center",
           })
@@ -107,7 +107,7 @@ const OverviewScene = {
           this.add
           .text(80, 360, "Duration", {
             fontSize: "15px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             color: "rgba(255, 255, 255, 0.5)",
             align: "center",
           })
@@ -115,7 +115,7 @@ const OverviewScene = {
           this.add
             .text(95, 390, "5 weeeks", {
               fontSize: "20px",
-              fontFamily: "Arial",
+              fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
             })
@@ -125,14 +125,14 @@ const OverviewScene = {
             this.add
             .text(90, 480, "Unlock on", {
               fontSize: "15px",
-              fontFamily: "Arial",
+              fontFamily: "Space Grotesk",
               color: "rgba(255, 255, 255, 0.5)",
               align: "center",
             }).setOrigin(0.5, 0.5)
             this.add
             .text(180, 500, "10 Jul 2025 08:00 UTC ", {
               fontSize: "24px",
-              fontFamily: "Arial",
+              fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
             }).setOrigin(0.5, 0.5);
@@ -140,7 +140,7 @@ const OverviewScene = {
         this.add
           .text(200, 580, "Stake", {
             fontSize: "18px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             align: "center",
           })
           .setOrigin(0.5, 0.5);

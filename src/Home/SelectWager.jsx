@@ -19,7 +19,7 @@ const SelectWager = {
     this.add
       .text(200, 290, "Select your wager", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -36,7 +36,7 @@ const SelectWager = {
     const text1 = this.add
       .text(43 + 75, 330 + 43.5, "10,000 TLY", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -67,7 +67,7 @@ const SelectWager = {
     const text2 = this.add
       .text(205 + 75, 330 + 43.5, "25,000 TLY", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -85,7 +85,7 @@ const SelectWager = {
     const text3 = this.add
       .text(43 + 75, 430 + 43.5, "50,000 TLY", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -103,7 +103,7 @@ const SelectWager = {
     const text4 = this.add
       .text(205 + 75, 430 + 43.5, "100,000 TLY", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })

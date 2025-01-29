@@ -44,7 +44,7 @@ const WaitingRoomCard = {
       this.add.image(350, 200, "filterIcon");
       this.add.text(200, 200, "Waiting Room", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
@@ -57,13 +57,13 @@ const WaitingRoomCard = {
       this.add.image(200, 260, "tableRow");
       this.add.text(95, 250, "17 mins ago", {
         fontSize: "14px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
       this.add.text(100, 270, "10,000 TLY", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
@@ -78,13 +78,13 @@ const WaitingRoomCard = {
       this.add.image(200, 310, "tableRow");
       this.add.text(95, 300, "8 mins ago", {
         fontSize: "14px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
       this.add.text(100, 320, "25,000 TLY", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);

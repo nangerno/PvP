@@ -56,88 +56,35 @@ const LeaderBoard = {
     this.add
       .text(130, 160, "Gridlock leaderboard", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    this.add.image(200, 210, "tableHeader");
-    this.add
-      .text(70, 210, "Rank", {
-        fontSize: "15px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-    this.add
-      .text(160, 210, "Username", {
-        fontSize: "15px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-    this.add
-      .text(310, 210, "Total points", {
-        fontSize: "15px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-    for (let i = 0; i < 7; i++) {
-      this.add.image(200, 260 + i * 50, "tableRow");
-      this.add
-        .text(60, 260 + i * 50, i + 1, {
-          fontSize: "13px",
-          fontFamily: "Arial",
-          color: "#ffffff",
-          align: "center",
-        })
-        .setOrigin(0.5, 0.5);
-      this.add
-        .text(190, 260 + i * 50, "Example  long name...", {
-          fontSize: "13px",
-          fontFamily: "Arial",
-          color: "#ffffff",
-          align: "center",
-        })
-        .setOrigin(0.5, 0.5);
-      this.add
-        .text(320, 260 + i * 50, "120,000", {
-          fontSize: "13px",
-          fontFamily: "Arial",
-          color: "#ffffff",
-          align: "center",
-        })
-        .setOrigin(0.5, 0.5);
-    }
-    this.add.image(200, 608, "highlightedRow");
-    this.add
-      .text(70, 608, "999,999", {
-        fontSize: "13px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-    this.add
-      .text(190, 608, "You", {
-        fontSize: "13px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-    this.add
-      .text(320, 608, "100", {
-        fontSize: "13px",
-        fontFamily: "Arial",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
+      
+    this.add.dom(40, 190).createFromHTML(`
+      <div id="leaderboard-table-container">
+          <table id="leaderboard-table" style="width: 100%;">
+              <thead>
+                  <tr>
+                      <th>Rank</th>
+                      <th>Username</th>
+                      <th>Total points</th>
+                  </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Example long name...</td><td style="text-align:right;">120,0000</td></tr>
+                <tr><td>2</td><td>Example long name...</td><td style="text-align:right;">120,0000</td></tr>
+                <tr><td>3</td><td>Example long name...</td><td style="text-align:right;">120,0000</td></tr>
+                <tr><td>4</td><td>Example long name...</td><td style="text-align:right;">120,0000</td></tr>
+                <tr><td>5</td><td>Example long name...</td><td style="text-align:right;">120,0000</td></tr>
+                <tr><td>6</td><td>Example long name...</td><td style="text-align:right;">120,0000</td></tr>
+                <tr><td>7</td><td>Example long name...</td><td style="text-align:right;">120,0000</td></tr>
+                <tr><td>99,999</td><td>You</td><td style="text-align:right;">120,0000</td></tr>         
+              </tbody>
+          </table>
+      </div>
+  `);
   },
 };
 
