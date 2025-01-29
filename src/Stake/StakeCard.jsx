@@ -42,21 +42,21 @@ const StakeCard = {
       this.add.image(200, 400, "StakeBg");
       this.add.text(120, 200, "Staked Tokens", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5)
       const filterButton = this.add.image(350, 200, "filterIcon");
       this.add.text(200, 250, "No staked tokens", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5)
       const stakeButton = this.add.image(200, 300, "blueButtonBg");
       this.add.text(200, 300, "Stake now", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5)

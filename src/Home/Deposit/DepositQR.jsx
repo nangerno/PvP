@@ -44,7 +44,7 @@ const DepositQR = {
       const downloadQRButton = this.add.image(120, 540, "blueButtonBg");
       this.add.text(120, 540, "Download QR", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
@@ -56,7 +56,7 @@ const DepositQR = {
       const copyAddressButton = this.add.image(280, 540, "whiteButtonBg");
       this.add.text(280, 540, "Copy address", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#12BBCB",
         align: "center",
       }).setOrigin(0.5, 0.5);

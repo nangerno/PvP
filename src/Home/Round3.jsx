@@ -53,7 +53,7 @@ const Round3 = {
     this.add
       .text(200, 30, "Round 3", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -61,7 +61,7 @@ const Round3 = {
     const stateText = this.add
       .text(200, 54, currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -69,7 +69,7 @@ const Round3 = {
     const turnText = this.add
       .text(200, 210, "It's your turn!", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -97,7 +97,7 @@ const Round3 = {
     const player1Name = this.add
       .text(100, 150, "Mark Miles", {
         fontSize: "12px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -105,7 +105,7 @@ const Round3 = {
     const player1Score = this.add
       .text(100, 170, `point ${point1}`, {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -114,7 +114,7 @@ const Round3 = {
     const player2Name = this.add
       .text(300, 150, "Lily James", {
         fontSize: "12px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -122,7 +122,7 @@ const Round3 = {
     const player2Score = this.add
       .text(300, 170, `point ${point2}`, {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -132,7 +132,7 @@ const Round3 = {
     const counterText = this.add
       .text(200, 160, `${counter}`, {
         fontSize: "32px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -152,7 +152,7 @@ const Round3 = {
           //   this.add
           //     .text(200, 210, "Game start!", {
           //       fontSize: "24px",
-          //       fontFamily: "Arial",
+          //       fontFamily: "Space Grotesk",
           //       color: "#ffffff",
           //       align: "center",
           //     })
@@ -305,7 +305,7 @@ const Round3 = {
           this.add
             .text(x, y, gridValue[tileIndex], {
               fontSize: "24px",
-              fontFamily: "Arial",
+              fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
               fontWeight: "bold",
@@ -326,7 +326,7 @@ const Round3 = {
             this.add
               .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
-                fontFamily: "Arial",
+                fontFamily: "Space Grotesk",
                 color: "#ffffff",
                 align: "center",
                 fontWeight: "bold",
@@ -339,7 +339,7 @@ const Round3 = {
             this.add
               .text(x, y, this.registry.get("mysteryValue"), {
                 fontSize: "24px",
-                fontFamily: "Arial",
+                fontFamily: "Space Grotesk",
                 color: "#ffffff",
                 align: "center",
                 fontWeight: "bold",
@@ -367,7 +367,7 @@ const Round3 = {
               : gridValue[tileIndex],
             {
               fontSize: "24px",
-              fontFamily: "Arial",
+              fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
               fontWeight: "bold",
@@ -391,7 +391,7 @@ const Round3 = {
                 : gridValue[tileIndex],
               {
                 fontSize: "24px",
-                fontFamily: "Arial",
+                fontFamily: "Space Grotesk",
                 color: "#ffffff",
                 align: "center",
                 fontWeight: "bold",
@@ -413,7 +413,7 @@ const Round3 = {
             this.add
               .text(x, y, gridValue[tileIndex], {
                 fontSize: "24px",
-                fontFamily: "Arial",
+                fontFamily: "Space Grotesk",
                 color: "#ffffff",
                 align: "center",
                 fontWeight: "bold",
@@ -426,7 +426,7 @@ const Round3 = {
             this.add
               .text(x, y, gridValue[tileIndex], {
                 fontSize: "24px",
-                fontFamily: "Arial",
+                fontFamily: "Space Grotesk",
                 color: "#ffffff",
                 align: "center",
                 fontWeight: "bold",
@@ -516,7 +516,7 @@ const Round3 = {
                 this.add
                   .text(x, y, gridValue[index], {
                     fontSize: "24px",
-                    fontFamily: "Arial",
+                    fontFamily: "Space Grotesk",
                     color: "#ffffff",
                     align: "center",
                     fontWeight: "bold",
@@ -539,7 +539,7 @@ const Round3 = {
                 this.add
                   .text(x, y, gridValue[index], {
                     fontSize: "24px",
-                    fontFamily: "Arial",
+                    fontFamily: "Space Grotesk",
                     color: "#ffffff",
                     align: "center",
                     fontWeight: "bold",
@@ -566,7 +566,7 @@ const Round3 = {
                   this.add
                     .text(x, y, this.registry.get("trapValue"), {
                       fontSize: "24px",
-                      fontFamily: "Arial",
+                      fontFamily: "Space Grotesk",
                       color: "#ffffff",
                       align: "center",
                       fontWeight: "bold",
@@ -594,7 +594,7 @@ const Round3 = {
                   this.add
                     .text(x, y, this.registry.get("trapValue2"), {
                       fontSize: "24px",
-                      fontFamily: "Arial",
+                      fontFamily: "Space Grotesk",
                       color: "#ffffff",
                       align: "center",
                       fontWeight: "bold",
@@ -619,7 +619,7 @@ const Round3 = {
                 this.add
                   .text(x, y, gridValue[index], {
                     fontSize: "24px",
-                    fontFamily: "Arial",
+                    fontFamily: "Space Grotesk",
                     color: "#ffffff",
                     align: "center",
                     fontWeight: "bold",

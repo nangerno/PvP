@@ -38,7 +38,7 @@ const RoundLoading = {
     this.add
       .text(200, 380, `Round ${this.registry.get("currentRound") + 1}`, {
         fontSize: "28px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -56,7 +56,7 @@ const RoundLoading = {
     this.add
       .text(200, 430, roundTitle[this.registry.get("currentRound")], {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
         // wordWrap: { width: 400, useAdvancedWrap: true },
@@ -66,7 +66,7 @@ const RoundLoading = {
     // this.add
     //   .text(200, 54, "Ending...", {
     //     fontSize: "18px",
-    //     fontFamily: "Arial",
+    //     fontFamily: "Space Grotesk",
     //     color: "#ffffff",
     //     align: "center",
     //   })

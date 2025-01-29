@@ -38,7 +38,7 @@ const StartGame = {
     this.add
       .text(200, 30, "Round 1", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -51,7 +51,7 @@ const StartGame = {
     const player1Name = this.add
       .text(100, 150, "Mark Miles", {
         fontSize: "12px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -59,7 +59,7 @@ const StartGame = {
     const player1Score = this.add
       .text(100, 170, "0 points", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -68,7 +68,7 @@ const StartGame = {
     const player2Name = this.add
       .text(300, 150, "Lily James", {
         fontSize: "12px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -76,7 +76,7 @@ const StartGame = {
     const player2Score = this.add
       .text(300, 170, "0 points", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -86,7 +86,7 @@ const StartGame = {
     const counterText = this.add
       .text(200, 160, `${counter}`, {
         fontSize: "32px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -105,7 +105,7 @@ const StartGame = {
           this.add
             .text(200, 210, "Game start!", {
               fontSize: "24px",
-              fontFamily: "Arial",
+              fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
             })
@@ -342,7 +342,7 @@ const StartGame = {
           this.add
             .text(x, y, randomValue, {
               fontSize: "24px",
-              fontFamily: "Arial",
+              fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
               fontWeight: "bold",
@@ -407,7 +407,7 @@ const StartGame = {
       this.add
         .text(200, 210, isHeads ? "You flipped Heads!" : "You flipped Tails!", {
           fontSize: "24px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
@@ -433,7 +433,7 @@ const StartGame = {
       const matchingText = this.add
         .text(200, 380, "Round 1", {
           fontSize: "28px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
@@ -441,7 +441,7 @@ const StartGame = {
       this.add
         .text(200, 430, "2 tiles have been revealed.\n1 mystery tile has been added to the Grid.\nThere are 2 hidden traps. Beware!", {
           fontSize: "20px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
@@ -456,7 +456,7 @@ const StartGame = {
             : "Lily’s Turn",
           {
             fontSize: "18px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             color: "#ffffff",
             align: "center",
           }
@@ -466,7 +466,7 @@ const StartGame = {
       // this.add
       //   .text(200, 210, "It's your turn!", {
       //     fontSize: "24px",
-      //     fontFamily: "Arial",
+      //     fontFamily: "Space Grotesk",
       //     color: "#ffffff",
       //     align: "center",
       //   })

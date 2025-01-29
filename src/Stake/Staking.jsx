@@ -57,7 +57,7 @@ const Staking = {
     this.add
       .text(200, 200, "Staking", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -72,7 +72,7 @@ const Staking = {
     this.add
       .text(200, 240, "Select staking details", {
         fontSize: "20px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -90,14 +90,14 @@ const Staking = {
     const TLYLP_Text = this.add
       .text(160, 270, "TLY", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
     const TLY_Text = this.add
       .text(260, 270, "TLY LP", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
@@ -110,14 +110,14 @@ const Staking = {
     this.add
       .text(130, 310, isTLY ? "Add TLY" : "Add TLY LP Tokens", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
     this.add
       .text(310, 310, "Balance 0", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
         color: "rgba(255, 255, 255, 0.5)",
       })
@@ -132,7 +132,7 @@ const Staking = {
       const textObject = this.add
         .text(xStart + index * xOffset, yStart, value, {
           fontSize: "23px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           align: "center",
           color: "rgba(255, 255, 255, 0.5)",
         })
@@ -153,7 +153,7 @@ const Staking = {
     this.add
       .text(190, 370, isTLY ? "99,999 TLY" : "99,999 TLY LP", {
         fontSize: "23px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
         color: "rgba(255, 255, 255)",
       })
@@ -161,7 +161,7 @@ const Staking = {
     this.add
       .text(160, 395, isTLY ? "~27.5 USD" : "~27.5 USD", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
         color: "rgba(255, 255, 255, 0.5)",
       })
@@ -170,7 +170,7 @@ const Staking = {
     this.add
       .text(100, 420, "Add duration", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
@@ -188,7 +188,7 @@ const Staking = {
       const textObject = this.add
         .text(xStart1 + index * xOffset1, yStart1, value, {
           fontSize: "23px",
-          fontFamily: "Arial",
+          fontFamily: "Space Grotesk",
           align: "center",
           color: "rgba(255, 255, 255, 0.5)",
         })
@@ -212,7 +212,7 @@ const Staking = {
     this.add
       .text(200, 540, "Continue", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         align: "center",
       })
       .setOrigin(0.5, 0.5);

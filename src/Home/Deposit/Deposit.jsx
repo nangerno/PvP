@@ -1,6 +1,4 @@
 
-import io from 'socket.io-client';
-
 const Deposit = {
   key: "Deposit",
   preload: function () {
@@ -44,7 +42,7 @@ const Deposit = {
     this.add
       .text(200, 90, "Keep The Stakes Wild", {
         fontSize: "16px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffd04a",
         align: "center",
       })

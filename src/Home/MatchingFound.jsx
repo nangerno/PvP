@@ -16,7 +16,7 @@ const MatchingFound = {
     this.add
       .text(200, 380, "Match found!", {
         fontSize: "28px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -24,7 +24,7 @@ const MatchingFound = {
     this.add
       .text(200, 400, "10,000 TLY - Match method", {
         fontSize: "12px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -34,7 +34,7 @@ const MatchingFound = {
     this.add
       .text(200, 450, "Mark Miles", {
         fontSize: "12px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
@@ -88,7 +88,7 @@ const MatchingFound = {
 
     const RejectText = this.add.text(200, 540, "Reject", {
       fontSize: "18px",
-      fontFamily: "Arial",
+      fontFamily: "Space Grotesk",
       color: "#ffffff",
       align: "center",
     });

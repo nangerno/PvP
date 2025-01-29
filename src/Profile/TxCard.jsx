@@ -15,7 +15,7 @@ const TxCard = {
     //   this.add
     //   .text(210, 160, "Your wallet", {
     //     fontSize: "24px",
-    //     fontFamily: "Arial",
+    //     fontFamily: "Space Grotesk",
     //     color: "#ffffff",
     //     align: "center",
     //   })
@@ -25,7 +25,7 @@ const TxCard = {
     //   this.add
     //   .text(120, 410, "Deposit", {
     //     fontSize: "18px",
-    //     fontFamily: "Arial",
+    //     fontFamily: "Space Grotesk",
     //     color: "#ffffff",
     //     align: "center",
     //   })
@@ -34,7 +34,7 @@ const TxCard = {
     //   this.add
     //   .text(280, 410, "Withdraw", {
     //     fontSize: "18px",
-    //     fontFamily: "Arial",
+    //     fontFamily: "Space Grotesk",
     //     color: "#ffffff",
     //     align: "center",
     //   })

@@ -41,13 +41,13 @@ const DepositedCard = {
       this.add.image(130, 170, "depositLogo");
       this.add.text(160, 150, "GRIDLOCK", {
         fontSize: "24px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
       this.add.text(160, 180, "User ID: 123456789", {
         fontSize: "13px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
@@ -59,13 +59,13 @@ const DepositedCard = {
       this.add.image(70, 260, "depositCardLogo");
       this.add.text(110, 240, "Keefe", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
       this.add.text(110, 260, "0 TLY", {
         fontSize: "22px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
@@ -82,7 +82,7 @@ const DepositedCard = {
       this.add.image(120, 400, "depositCardLogo").setScale(0.5)
       this.add.text(220, 400, "Wager: 10,000 TLY", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
@@ -96,7 +96,7 @@ const DepositedCard = {
       this.add.image(120, 460, "HandCoins");
       this.add.text(220, 460, "Waiting Room | 3", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
@@ -109,7 +109,7 @@ const DepositedCard = {
       this.add.image(80, 520, "Book");
       this.add.text(120, 520, "Guide", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
@@ -117,7 +117,7 @@ const DepositedCard = {
       this.add.image(260, 520, "Robot");
       this.add.text(300, 520, "Vs AI", {
         fontSize: "18px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);

@@ -63,7 +63,7 @@ const Failed = {
         this.add
           .text(120, 540, "Return", {
             fontSize: "18px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             align: "center",
           })
           .setOrigin(0.5, 0.5);
@@ -77,7 +77,7 @@ const Failed = {
         this.add
           .text(280, 540, "Retry", {
             fontSize: "18px",
-            fontFamily: "Arial",
+            fontFamily: "Space Grotesk",
             align: "center",
           })
           .setOrigin(0.5, 0.5);

@@ -32,7 +32,7 @@ const Matching = {
     const matchingText = this.add
       .text(200, 400, "Matching...", {
         fontSize: "28px",
-        fontFamily: "Arial",
+        fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       })
