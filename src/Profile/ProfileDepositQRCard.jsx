@@ -29,6 +29,7 @@ const ProfileDepositQRCard = {
         "arrowleft",
         "blueButtonBg",
         "whiteButtonBg",
+        "closeIcon",
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
@@ -37,10 +38,15 @@ const ProfileDepositQRCard = {
       const BeforeButton = this.add.image(50, 230, "arrowleft");
       BeforeButton.setInteractive();
       BeforeButton.on("pointerdown", ()=> {
-        this.scene.stop("DepositQR");
-        this.scene.launch("DepositedCard");
+        this.scene.stop("ProfileDepositQRCard");
+        this.scene.launch("ProfileScene");
       })
-      
+      const closeButton = this.add.image(350, 230, "closeIcon");
+      closeButton.setInteractive();
+      closeButton.on("pointerdown", ()=> {
+        this.scene.stop("ProfileDepositQRCard");
+        this.scene.launch("ProfileScene");
+      })
       const downloadQRButton = this.add.image(120, 540, "blueButtonBg");
       this.add.text(120, 540, "Download QR", {
         fontSize: "18px",
@@ -50,8 +56,8 @@ const ProfileDepositQRCard = {
       }).setOrigin(0.5, 0.5);
       downloadQRButton.setInteractive();
       downloadQRButton.on("pointerdown", () => {
-        this.scene.stop("DepositQR");
-        this.scene.launch("DepositedCard");
+        this.scene.stop("ProfileDepositQRCard");
+        this.scene.launch("ProfileScene");
       });
       const copyAddressButton = this.add.image(280, 540, "whiteButtonBg");
       this.add.text(280, 540, "Copy address", {
@@ -62,8 +68,9 @@ const ProfileDepositQRCard = {
       }).setOrigin(0.5, 0.5);
       copyAddressButton.setInteractive();
       copyAddressButton.on("pointerdown", () => {
-        this.scene.stop("DepositQR");
-        this.scene.launch("DepositedCard");
+        this.scene.stop("ProfileDepositQRCard");
+        this.scene.launch("ProfileScene");
+        
       });
     },
   };

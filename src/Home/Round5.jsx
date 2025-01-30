@@ -39,6 +39,7 @@ const Round5 = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
+    let isRedBot = this.registry.get("isRedBot");
     let currentPlayer = this.game.config.firstPlayer === 'red'?'blue':'red';
     let point1 = this.registry.get("playerRedScore");
     let point2 = this.registry.get("playerBlueScore");
@@ -266,7 +267,7 @@ const Round5 = {
       tilesGroup.children.entries[botChoice].emit("pointerdown");
     }
     
-    if (currentPlayer === "red" && !botClicked) {
+    if (isRedBot && currentPlayer === "red" && !botClicked) {
       isPlayerInteractionAllowed = false;
       this.time.delayedCall(1000, () => {
         botPlay();

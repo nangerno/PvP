@@ -75,6 +75,7 @@ const DepositedCard = {
       const placeWagerButton = this.add.image(200, 340, "placeWagerButton");
       placeWagerButton.setInteractive();
       placeWagerButton.on("pointerdown", () => {
+        this.registry.set("isRedBot", false);
         this.scene.stop("DepositedCard");
         this.scene.start("SelectWager");
       })
@@ -124,6 +125,7 @@ const DepositedCard = {
       playAIButton.setInteractive();
       playAIButton.on("pointerdown", () => {
         this.scene.stop("DepositedCard");
+        this.registry.set("isRedBot", true);
         this.scene.start("StartGame");
       })
     },

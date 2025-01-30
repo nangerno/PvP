@@ -1,9 +1,9 @@
+import socket from "../socket";
+
 const Matching = {
   key: "Matching",
   preload: function () {
-    const assets = [
-      "match-bg",
-    ];
+    const assets = ["match-bg"];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
 
     this.load.spritesheet("matching-anim", "home-background.png", {
@@ -29,7 +29,7 @@ const Matching = {
       .play("matchingAnim");
     homeGif.setScale(0.43);
 
-    const matchingText = this.add
+    this.add
       .text(200, 400, "Matching...", {
         fontSize: "28px",
         fontFamily: "Space Grotesk",
@@ -37,10 +37,17 @@ const Matching = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
+    socket.emit("play_request");
+    socket.on("paired", (data) => {
+      console.log(`Paired with: ${data.me} & ${data.opponent}`);
+      socket.emit("message", { text: "We are now paired! Let's play!" });
+      if (data.me !== data.opponent) {
+        this.time.delayedCall(3000, () => {
+          this.scene.stop("Matching");
+          this.scene.launch("MatchingFound");
 
-    this.time.delayedCall(5000, () => {
-      this.scene.stop("Matching");
-      this.scene.launch("MatchingFound");
+        });
+      }
     });
   },
   update: function () {},

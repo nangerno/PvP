@@ -1,3 +1,5 @@
+import socket from "../socket";
+
 const MatchingFound = {
   key: "MatchingFound",
   preload: function () {
@@ -77,7 +79,9 @@ const MatchingFound = {
     ConfirmButton.setInteractive();
     ConfirmButton.on("pointerdown", () => {
       console.log("confirmbutton clicked");
-      this.scene.start("StartGame");
+      socket.emit('confirm_to_start');
+      
+      
     });
     ConfirmButton.on("pointerover", () => {
       console.log("confirmbutton overed");
@@ -102,6 +106,10 @@ const MatchingFound = {
     });
     RejectText.on("pointerout", () => {
       console.log("RejectText hoverout");
+    });
+
+    socket.on("game_start", () => {
+      this.scene.start("StartGame");
     });
   },
   update: function () {},
