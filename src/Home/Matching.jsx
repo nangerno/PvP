@@ -40,6 +40,9 @@ const Matching = {
     socket.emit("play_request");
     socket.on("paired", (data) => {
       console.log(`Paired with: ${data.me} & ${data.opponent}`);
+      this.registry.set("firstPlayerID", data.first_player);
+      const secondPlayerID = data.me === data.first_player ? data.opponent : data.first_player;
+      this.registry.set("secondPlayerID", secondPlayerID);
       socket.emit("message", { text: "We are now paired! Let's play!" });
       if (data.me !== data.opponent) {
         this.time.delayedCall(3000, () => {

@@ -40,6 +40,8 @@ const StartGame = {
         this.registry.set("mysteryValue", data.pre_data.mysteryValue);
         this.registry.set("trapPos", data.pre_data.trapPos);
         this.registry.set("trapPos2", data.pre_data.trapPos2);
+        this.registry.set("trapValue", data.pre_data.trapValue);
+        this.registry.set("trapValue2", data.pre_data.trapValue2);
         this.registry.set("round2RewardPos", data.pre_data.round2RewardPos);
         this.registry.set("round2RewardValue", data.pre_data.round2RewardValue);
         this.registry.set("round5RewardPos", data.pre_data.round5RewardPos);
@@ -49,6 +51,7 @@ const StartGame = {
         this.registry.set("playerRedClickedPos", data.pre_data.playerRedClickedPos);
         this.registry.set("playerBlueClickedPos", data.pre_data.playerBlueClickedPos);
         this.registry.set("isHeads", data.pre_data.isHeads);
+        
       }
       
       startGame();
@@ -193,6 +196,7 @@ const StartGame = {
         this.registry.set("playerBlueClickedPos", []);
         let isHeads = Math.random() > 0.5;
         this.registry.set("isHeads", isHeads);
+
         const getRandomTrapValue = () => {
           const randomNum = Math.floor(Math.random() * 100);
     
@@ -252,15 +256,12 @@ const StartGame = {
           }
         };
     
-    
         const getFinalValue = (reward) => {
           if (typeof reward.value === "object" && reward.value !== null) {
             return reward.value.value;
           }
           return reward.value;
         };
-
-
 
         while (revealedPositions.length < 2) {
           const randomPos = getRandomPosition(0, 15);

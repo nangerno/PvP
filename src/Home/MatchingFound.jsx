@@ -79,9 +79,10 @@ const MatchingFound = {
     ConfirmButton.setInteractive();
     ConfirmButton.on("pointerdown", () => {
       console.log("confirmbutton clicked");
-      socket.emit('confirm_to_start');
       
-      
+      this.time.delayedCall(2000, () => {
+        socket.emit('confirm_to_start');
+      });
     });
     ConfirmButton.on("pointerover", () => {
       console.log("confirmbutton overed");
@@ -109,7 +110,9 @@ const MatchingFound = {
     });
 
     socket.on("game_start", () => {
-      this.scene.start("StartGame");
+      this.time.delayedCall(1000, () => {
+        this.scene.start("StartGame");
+      });
     });
   },
   update: function () {},
