@@ -47,7 +47,7 @@ const DataScene = {
     const Bg = this.add.image(200, 400, "databg");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
     this.add
-      .text(110, 40, "Gridlock Data", {
+      .text(120, 40, "Gridlock Data", {
         fontSize: "30px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
