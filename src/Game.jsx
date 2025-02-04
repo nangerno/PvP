@@ -1,10 +1,5 @@
 import React, { useEffect, useRef } from "react";
-
-import io from 'socket.io-client';
-
 import Phaser from "phaser";
-
-
 import Home from "./Home";
 import SelectWager from "./Home/SelectWager";
 import Matching from "./Home/Matching";
@@ -21,7 +16,7 @@ import RoundLoading from "./Home/RoundLoading";
 import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
 import GridLocked from "./Home/GridLocked";
-import DataScene from './Data/DataScene';
+import DataScene from "./Data/DataScene";
 import Dash from "./Data/Dash";
 import LeaderBoard from "./Data/LeaderBoard";
 import Deposit from "./Home/Deposit/Deposit";
@@ -57,9 +52,9 @@ const Game = () => {
       width: 400,
       height: 800,
       parent: gameRef.current,
-            dom: {
-                createContainer: true
-            },
+      dom: {
+        createContainer: true,
+      },
 
       backgroundColor: "#021744",
       scale: {
@@ -73,22 +68,21 @@ const Game = () => {
         //     width: 800,
         //     height: 1600
         // }
-    },
-    // pixelArt: true,
+      },
+      // pixelArt: true,
       // loader: {
       //   baseURL: 'https://i.ibb.co/t8p496v/',
       //   crossOrigin: 'anonymous'
       // },
       resolution: window.devicePixelRatio || 1,
       scene: [
-        
         Home,
-        
+
         DataScene,
-        
+
         Dash,
         LeaderBoard,
-        
+
         Deposit,
         DepositQR,
         DepositCard,
@@ -103,16 +97,15 @@ const Game = () => {
         Success,
         Failed,
         FriendScene,
-        
+
         ReferralCard,
         ExpandedCard,
         ProfileScene,
-        
+
         WalletCard,
-        
-        
+
         TxCard,
-        
+
         Navbar,
         ProfileDepositCard,
         ProfileDepositQRCard,
@@ -136,7 +129,7 @@ const Game = () => {
         OverviewScene,
       ],
       //global value
-      firstPlayer: null
+      firstPlayer: null,
     };
 
     const game = new Phaser.Game(config);
@@ -159,4 +152,3 @@ const Game = () => {
 };
 
 export default Game;
-

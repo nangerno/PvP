@@ -49,6 +49,7 @@ const ReferralCard = {
         "InsertIcon",
         "friendIcon",
         "ExpandedCard",
+        "inviteIcon",
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
@@ -95,9 +96,57 @@ const ReferralCard = {
         })
         this.add.image(200, 450, "roadMap");
         this.add.image(120, 350, "InsertIcon");
-        this.add.image(280, 420, "friendIcon");
-        this.add.image(120, 490, "friendIcon");
-        this.add.image(280, 560, "friendIcon");
+        this.add.image(320, 420, "inviteIcon");
+        this.add
+        .text(270, 410, "3 friends", {
+          fontSize: "10px",
+          fontFamily: "Space Grotesk",
+          color: "#12BBCB",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(255, 425, "Coming Soon", {
+          fontSize: "12px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add.image(70, 490, "inviteIcon");
+        this.add
+        .text(120, 480, "5 friends", {
+          fontSize: "10px",
+          fontFamily: "Space Grotesk",
+          color: "#12BBCB",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(135, 495, "Coming Soon", {
+          fontSize: "12px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add.image(320, 560, "inviteIcon");
+        this.add
+        .text(270, 550, "9 friends", {
+          fontSize: "10px",
+          fontFamily: "Space Grotesk",
+          color: "#12BBCB",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(255, 565, "Coming Soon", {
+          fontSize: "12px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
 
     },
   };

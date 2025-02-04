@@ -1,4 +1,4 @@
-import socket from '../socket';
+import socket from "../socket";
 
 const StartGame = {
   key: "StartGame",
@@ -32,9 +32,8 @@ const StartGame = {
   },
   create: function () {
     socket.emit("message", { text: "Start Game" });
-    socket.once('message', (data) => {
-      
-      if(!this.registry.get("isRedBot")) {
+    socket.once("message", (data) => {
+      if (!this.registry.get("isRedBot")) {
         console.log("preData", data.pre_data);
         this.registry.set("mysteryPos", data.pre_data.mysteryTilePos);
         this.registry.set("mysteryValue", data.pre_data.mysteryValue);
@@ -48,15 +47,20 @@ const StartGame = {
         this.registry.set("round5RewardValue", data.pre_data.round5RewardValue);
         this.registry.set("revealedPos", data.pre_data.revealedPositions);
         this.registry.set("gridValue", data.pre_data.gridValue);
-        this.registry.set("playerRedClickedPos", data.pre_data.playerRedClickedPos);
-        this.registry.set("playerBlueClickedPos", data.pre_data.playerBlueClickedPos);
+        this.registry.set(
+          "playerRedClickedPos",
+          data.pre_data.playerRedClickedPos
+        );
+        this.registry.set(
+          "playerBlueClickedPos",
+          data.pre_data.playerBlueClickedPos
+        );
         this.registry.set("isHeads", data.pre_data.isHeads);
-        
       }
-      
+
       startGame();
     });
-    const startGame = () => {    
+    const startGame = () => {
       const Bg = this.add.image(200, 400, "battlebg");
       Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
       const BattleBanner = this.add.image(200, 20, "battlebanner");
@@ -107,7 +111,7 @@ const StartGame = {
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-  
+
       let counter = 20;
       const counterText = this.add
         .text(200, 160, `${counter}`, {
@@ -117,9 +121,9 @@ const StartGame = {
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-  
+
       let gameStarted = false;
-  
+
       this.time.addEvent({
         delay: 1000,
         callback: () => {
@@ -140,7 +144,7 @@ const StartGame = {
         },
         loop: true,
       });
-  
+
       const BattleFooter = this.add.image(
         200,
         this.cameras.main.height - 60,
@@ -149,32 +153,44 @@ const StartGame = {
       BattleFooter.setDisplaySize(this.cameras.main.width, 120);
       const buttonSpacing = 12;
       const button1 = this.add
-        .image(this.cameras.main.width / 2 - 120 - buttonSpacing, this.cameras.main.height - 60, "abilityButton1")
+        .image(
+          this.cameras.main.width / 2 - 120 - buttonSpacing,
+          this.cameras.main.height - 60,
+          "abilityButton1"
+        )
         .setInteractive()
         .setDisplaySize(120, 60);
-  
+
       const button2 = this.add
-        .image(this.cameras.main.width / 2, this.cameras.main.height - 60, "abilityButton2")
+        .image(
+          this.cameras.main.width / 2,
+          this.cameras.main.height - 60,
+          "abilityButton2"
+        )
         .setInteractive()
         .setDisplaySize(120, 60);
-  
+
       const button3 = this.add
-        .image(this.cameras.main.width / 2 + 120 + buttonSpacing, this.cameras.main.height - 60, "abilityButton3")
+        .image(
+          this.cameras.main.width / 2 + 120 + buttonSpacing,
+          this.cameras.main.height - 60,
+          "abilityButton3"
+        )
         .setInteractive()
         .setDisplaySize(120, 60);
-        
+
       button1.on("pointerdown", () => {
         console.log("Button 1 clicked!");
       });
-  
+
       button2.on("pointerdown", () => {
         console.log("Button 2 clicked!");
       });
-  
+
       button3.on("pointerdown", () => {
         console.log("Button 3 clicked!");
       });
-  
+
       const tileSize = 60;
       const gridSize = 4;
       const startX = 92.5;
@@ -182,12 +198,14 @@ const StartGame = {
       const spacing = 10;
       let tileIndex = 0;
 
-      if(this.registry.get("isRedBot")) {
+      if (this.registry.get("isRedBot")) {
         const getRandomPosition = (min, max) =>
           Math.floor(Math.random() * (max - min + 1)) + min;
         let revealedPositions = [];
         let mysteryTilePos;
-        let gridValue = Array.from({ length: 16 }, () => getRandomPosition(2, 5));
+        let gridValue = Array.from({ length: 16 }, () =>
+          getRandomPosition(2, 5)
+        );
         this.registry.set("gridValue", gridValue);
         let trapPos, trapPos2;
         let round2RewardPos;
@@ -199,13 +217,13 @@ const StartGame = {
 
         const getRandomTrapValue = () => {
           const randomNum = Math.floor(Math.random() * 100);
-    
+
           if (randomNum < 25) {
-            const negativePoints = Math.floor(Math.random() * 3) - 2; 
+            const negativePoints = Math.floor(Math.random() * 3) - 2;
             // Random number between -2 and 0
             return { type: "NP", value: negativePoints };
           } else if (randomNum < 50) {
-            const givePoints = -(Math.floor(Math.random() * 2) + 1); 
+            const givePoints = -(Math.floor(Math.random() * 2) + 1);
             // Random number between 1 and 2
             return { type: "RGP", value: givePoints };
           } else if (randomNum < 75) {
@@ -216,19 +234,19 @@ const StartGame = {
             return { type: "P", value: "P" };
           }
         };
-    
+
         const getRandomRewardValue = () => {
           const randomNum = Math.floor(Math.random() * 100);
-    
+
           if (randomNum < 25) {
-            const highPoints = Math.floor(Math.random() * 3) + 6; 
+            const highPoints = Math.floor(Math.random() * 3) + 6;
             // Random number between 6 and 8
             return { type: "HP", value: highPoints };
           } else if (randomNum < 50) {
             // 25% chance: Gain 1 Trap Protection (Persist between rounds)
             return { type: "TP", value: "TP" };
           } else if (randomNum < 75) {
-            const stealPoints = Math.floor(Math.random() * 2) + 1; 
+            const stealPoints = Math.floor(Math.random() * 2) + 1;
             // Random number between 1 and 2
             return { type: "SP", value: `S${stealPoints}` };
           } else {
@@ -236,15 +254,15 @@ const StartGame = {
             return { type: "DP", value: "x2" };
           }
         };
-    
+
         const getRandomMysteryValue = () => {
           const randomNum = Math.floor(Math.random() * 100);
-    
+
           if (randomNum < 10) {
             // 10% chance: No Effect
             return { type: "NE", value: 0 };
           } else if (randomNum < 40) {
-            const mysteryValue = Math.floor(Math.random() * 5) - 2; 
+            const mysteryValue = Math.floor(Math.random() * 5) - 2;
             // Random number from -2 to 2
             return { type: "M", value: mysteryValue };
           } else if (randomNum < 70) {
@@ -255,7 +273,7 @@ const StartGame = {
             return { type: "R", value: getRandomRewardValue() };
           }
         };
-    
+
         const getFinalValue = (reward) => {
           if (typeof reward.value === "object" && reward.value !== null) {
             return reward.value.value;
@@ -267,11 +285,10 @@ const StartGame = {
           const randomPos = getRandomPosition(0, 15);
           if (!revealedPositions.includes(randomPos)) {
             revealedPositions.push(randomPos);
-            
           }
         }
         this.registry.set("revealedPos", revealedPositions);
-    
+
         do {
           mysteryTilePos = getRandomPosition(0, 15);
         } while (
@@ -324,7 +341,7 @@ const StartGame = {
           this.registry.get("trapPos2") === round2RewardPos
         );
         this.registry.set("round2RewardPos", round2RewardPos);
-        
+
         do {
           round5RewardPos = getRandomPosition(0, 15);
         } while (
@@ -337,9 +354,7 @@ const StartGame = {
           this.registry.get("trapPos2") === round5RewardPos
         );
         this.registry.set("round5RewardPos", round5RewardPos);
-        
-    
-    
+
         let round2RewardValue = getFinalValue(getRandomRewardValue());
         let round5RewardValue = getRandomRewardValue();
         let mysteryValue = getFinalValue(getRandomMysteryValue());
@@ -360,16 +375,14 @@ const StartGame = {
         console.log("==>round2RewardPos", round2RewardPos);
         console.log("==>round5RewardPos", round5RewardPos);
       }
-  
+
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
           const y = startY + row * (tileSize + spacing);
 
           if (this.registry.get("revealedPos").includes(tileIndex)) {
-            this.add
-              .image(x, y, "unreveal")
-              .setDisplaySize(tileSize, tileSize);
+            this.add.image(x, y, "unreveal").setDisplaySize(tileSize, tileSize);
 
             this.add
               .text(x, y, this.registry.get("gridValue")[tileIndex], {
@@ -385,18 +398,16 @@ const StartGame = {
               .image(x, y, "roundmystery")
               .setDisplaySize(tileSize, tileSize);
           } else {
-            this.add
-              .image(x, y, "unreveal")
-              .setDisplaySize(tileSize, tileSize);
+            this.add.image(x, y, "unreveal").setDisplaySize(tileSize, tileSize);
           }
           tileIndex++;
         }
       }
-  
+
       const centerX = this.cameras.main.width / 2;
       const centerY = this.cameras.main.height / 2;
       const coin = this.add.sprite(centerX, centerY, "coinhead");
-      
+
       const throwCoin = () => {
         // coin.setScale(0.5);
         coin.setY(centerY);
@@ -409,7 +420,9 @@ const StartGame = {
           delay: 1000,
           ease: "Cubic.easeOut",
           onComplete: () => {
-            coin.setTexture(this.registry.get("isHeads") ? "coinhead" : "cointail");
+            coin.setTexture(
+              this.registry.get("isHeads") ? "coinhead" : "cointail"
+            );
             this.tweens.add({
               targets: coin,
               scale: 1,
@@ -422,20 +435,29 @@ const StartGame = {
         });
       };
       throwCoin();
-      this.game.config.firstPlayer = this.registry.get("isHeads") ? "blue" : "red";
+      this.game.config.firstPlayer = this.registry.get("isHeads")
+        ? "blue"
+        : "red";
       this.time.delayedCall(3000, () => {
         this.add
-          .text(200, 210, this.registry.get("isHeads") ? "You flipped Heads!" : "You flipped Tails!", {
-            fontSize: "24px",
-            fontFamily: "Space Grotesk",
-            color: "#ffffff",
-            align: "center",
-          })
+          .text(
+            200,
+            210,
+            this.registry.get("isHeads")
+              ? "You flipped Heads!"
+              : "You flipped Tails!",
+            {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+            }
+          )
           .setOrigin(0.5, 0.5);
       });
       this.time.delayedCall(4500, () => {
         coin.destroy();
-  
+
         this.anims.create({
           key: "startGameAnim",
           frames: this.anims.generateFrameNumbers("start-game", {
@@ -449,7 +471,7 @@ const StartGame = {
           .sprite(200, 400, "start-game")
           .play("startGameAnim");
         homeGif.setScale(0.43);
-  
+
         const matchingText = this.add
           .text(200, 380, "Round 1", {
             fontSize: "28px",
@@ -459,14 +481,19 @@ const StartGame = {
           })
           .setOrigin(0.5, 0.5);
         this.add
-          .text(200, 430, "2 tiles have been revealed.\n1 mystery tile has been added to the Grid.\nThere are 2 hidden traps. Beware!", {
-            fontSize: "20px",
-            fontFamily: "Space Grotesk",
-            color: "#ffffff",
-            align: "center",
-          })
+          .text(
+            200,
+            430,
+            "2 tiles have been revealed.\n1 mystery tile has been added to the Grid.\nThere are 2 hidden traps. Beware!",
+            {
+              fontSize: "20px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+            }
+          )
           .setOrigin(0.5, 0.5);
-  
+
         this.add
           .text(
             200,
@@ -482,7 +509,7 @@ const StartGame = {
             }
           )
           .setOrigin(0.5, 0.5);
-  
+
         // this.add
         //   .text(200, 210, "It's your turn!", {
         //     fontSize: "24px",
@@ -491,14 +518,14 @@ const StartGame = {
         //     align: "center",
         //   })
         //   .setOrigin(0.5, 0.5);
-  
+
         this.time.delayedCall(2000, () => {
           this.registry.set("playerBlueScore", 0);
           this.registry.set("playerRedScore", 0);
           this.scene.start("Round1");
         });
       });
-    }
+    };
   },
 
   update: function () {},
