@@ -4,6 +4,7 @@ import Home from "./Home";
 import SelectWager from "./Home/SelectWager";
 import Matching from "./Home/Matching";
 import MatchingFound from "./Home/MatchingFound";
+import BattleFooter from "./Home/BattleFooter";
 import StartGame from "./Home/StartGame";
 import Round1 from "./Home/Round1";
 import Round2 from "./Home/Round2";
@@ -12,6 +13,7 @@ import Round4 from "./Home/Round4";
 import Round5 from "./Home/Round5";
 import Round6 from "./Home/Round6";
 import Round7 from "./Home/Round7";
+
 import RoundLoading from "./Home/RoundLoading";
 import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
@@ -128,6 +130,7 @@ const Game = () => {
         Round6,
         Round7,
         RoundLoading,
+        BattleFooter,
         Victory,
         Defeat,
         GridLocked,

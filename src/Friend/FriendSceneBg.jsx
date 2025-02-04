@@ -11,7 +11,7 @@ const FriendSceneBg = {
       Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
 
       this.add
-      .text(130, 40, "Gridlock Referral", {
+      .text(145, 40, "Gridlock Referral", {
         fontSize: "30px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

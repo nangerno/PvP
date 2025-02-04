@@ -21,6 +21,11 @@ const StartGame = {
       "abilityButton1",
       "abilityButton2",
       "abilityButton3",
+      "ActiveTrapBg",
+      "DisableTrapBg",
+      "ActiveTransportBg",
+      "ActiveTimeBg",
+      "DisableTimeBg",
       "roundtrap",
       "roundmystery",
     ];
@@ -145,51 +150,7 @@ const StartGame = {
         loop: true,
       });
 
-      const BattleFooter = this.add.image(
-        200,
-        this.cameras.main.height - 60,
-        "battlebanner"
-      );
-      BattleFooter.setDisplaySize(this.cameras.main.width, 120);
-      const buttonSpacing = 12;
-      const button1 = this.add
-        .image(
-          this.cameras.main.width / 2 - 120 - buttonSpacing,
-          this.cameras.main.height - 60,
-          "abilityButton1"
-        )
-        .setInteractive()
-        .setDisplaySize(120, 60);
-
-      const button2 = this.add
-        .image(
-          this.cameras.main.width / 2,
-          this.cameras.main.height - 60,
-          "abilityButton2"
-        )
-        .setInteractive()
-        .setDisplaySize(120, 60);
-
-      const button3 = this.add
-        .image(
-          this.cameras.main.width / 2 + 120 + buttonSpacing,
-          this.cameras.main.height - 60,
-          "abilityButton3"
-        )
-        .setInteractive()
-        .setDisplaySize(120, 60);
-
-      button1.on("pointerdown", () => {
-        console.log("Button 1 clicked!");
-      });
-
-      button2.on("pointerdown", () => {
-        console.log("Button 2 clicked!");
-      });
-
-      button3.on("pointerdown", () => {
-        console.log("Button 3 clicked!");
-      });
+      this.scene.launch("BattleFooter");
 
       const tileSize = 60;
       const gridSize = 4;
