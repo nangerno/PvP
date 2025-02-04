@@ -111,7 +111,7 @@ const Round6 = {
       })
       .setOrigin(0.5, 0.5);
     const player1Score = this.add
-      .text(100, 170, `point ${point1}`, {
+      .text(100, 170, `${point1} points`, {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -128,7 +128,7 @@ const Round6 = {
       })
       .setOrigin(0.5, 0.5);
     const player2Score = this.add
-      .text(300, 170, `point ${point2}`, {
+      .text(300, 170, `${point2} points`, {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -712,9 +712,9 @@ const Round6 = {
             );
 
             if (currentPlayer === "red") {
-              player2Score.setText(this.registry.get("playerRedScore"));
+              player2Score.setText(this.registry.get("playerRedScore") + "points");
             } else {
-              player1Score.setText(this.registry.get("playerBlueScore"));
+              player1Score.setText(this.registry.get("playerBlueScore") + "points");
             }
 
             // Update the tile and move the player
