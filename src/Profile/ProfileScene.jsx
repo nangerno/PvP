@@ -53,14 +53,12 @@ const ProfileScene = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    const Bg = this.add.image(200, 400, "databg");
-    Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
+    this.scene.launch("ProfileSceneBg");
 
     const NavbarCard = this.add.image(200, 70, "NavbarCard");
     NavbarCard.setInteractive();
     NavbarCard.on("pointerdown", () => {
       this.scene.launch("Navbar");
-      // NavbarCard.setTexture("profileNavbar");
     });
 
     this.add.image(200, 40, "editProfile");
@@ -76,7 +74,7 @@ const ProfileScene = {
     EditButton.setInteractive();
     EditButton.on("pointerdown", () => {
       this.scene.launch("ChangeNameCard");
-    })
+    });
     this.add
       .text(200, 100, "User ID: 123456789", {
         fontSize: "15px",
@@ -86,9 +84,45 @@ const ProfileScene = {
       })
       .setOrigin(0.5, 0.5);
     this.add.image(275, 100, "copyIcon");
+
     this.scene.launch("WalletCard");
-    // this.scene.launch("TxCard");
-    
+    this.scene.launch("TxCard");
+
+    const walletScene = this.scene.get("WalletCard");
+    const referralScene = this.scene.get("TxCard");
+
+    const walletCamera = walletScene.cameras.main;
+    const referralCamera = referralScene.cameras.main;
+    const minScrollY = -200;
+    const maxScrollY = 200;
+
+    this.input.on("wheel", (pointer, gameObjects, deltaX, deltaY, deltaZ) => {
+      let moveDistance = deltaY > 0 ? 50 : -50;
+      let newWalletY = Phaser.Math.Clamp(
+        walletCamera.scrollY + moveDistance,
+        minScrollY,
+        maxScrollY
+      );
+      this.tweens.add({
+        targets: walletCamera,
+        props: { scrollY: newWalletY },
+        duration: 200,
+        ease: "Power2",
+      });
+
+      let newReferralY = Phaser.Math.Clamp(
+        referralCamera.scrollY + moveDistance,
+        minScrollY,
+        maxScrollY
+      );
+      this.tweens.add({
+        targets: referralCamera,
+        props: { scrollY: newReferralY },
+        duration: 200,
+        ease: "Power2",
+      });
+    });
+
     // Main menu
     const menuBackground = this.add.image(200, 770, "menu");
     menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);
@@ -113,23 +147,31 @@ const ProfileScene = {
         console.log(`menu ${i + 1} clicked!`);
         if (i == 0) {
           this.scene.stop("ProfileScene");
+          this.scene.stop("ProfileSceneBg");
           this.scene.stop("WalletCard");
           this.scene.stop("Navbar");
+          this.scene.stop("TxCard");
           this.scene.start("Home");
         } else if (i == 1) {
           this.scene.stop("ProfileScene");
+          this.scene.stop("ProfileSceneBg");
           this.scene.stop("WalletCard");
           this.scene.stop("Navbar");
+          this.scene.stop("TxCard");
           this.scene.start("DataScene");
         } else if (i == 2) {
           this.scene.stop("ProfileScene");
+          this.scene.stop("ProfileSceneBg");
           this.scene.stop("WalletCard");
+          this.scene.stop("TxCard");
           this.scene.stop("Navbar");
           this.scene.start("StakeScene");
         } else if (i == 3) {
           this.scene.stop("ProfileScene");
+          this.scene.stop("ProfileSceneBg");
           this.scene.stop("WalletCard");
           this.scene.stop("Navbar");
+          this.scene.stop("TxCard");
           this.scene.start("FriendScene");
         } else if (i == 4) return;
       });

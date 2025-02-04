@@ -33,9 +33,11 @@ import OverviewScene from "./Stake/OverviewScene";
 import Success from "./Stake/Success";
 import Failed from "./Stake/Failed";
 import FriendScene from "./Friend/FriendScene";
+import FriendSceneBg from "./Friend/FriendSceneBg";
 import ReferralCard from "./Friend/ReferralCard";
 import ExpandedCard from "./Friend/ExpandedCard";
 import ProfileScene from "./Profile/ProfileScene";
+import ProfileSceneBg from "./Profile/ProfileSceneBg";
 import Navbar from "./Profile/Navbar";
 import WalletCard from "./Profile/WalletCard";
 import ProfileDepositCard from "./Profile/ProfileDepositCard";
@@ -96,16 +98,19 @@ const Game = () => {
         Staking,
         Success,
         Failed,
-        FriendScene,
-
+        
+        FriendSceneBg,
         ReferralCard,
         ExpandedCard,
-        ProfileScene,
+        FriendScene,
+        
 
+
+        ProfileSceneBg,
         WalletCard,
 
         TxCard,
-
+        ProfileScene,
         Navbar,
         ProfileDepositCard,
         ProfileDepositQRCard,

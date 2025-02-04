@@ -42,7 +42,7 @@ const StakeScene = {
     const Bg = this.add.image(200, 400, "databg");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
     this.add
-      .text(110, 40, "Gridlock Stake", {
+      .text(115, 40, "Gridlock Stake", {
         fontSize: "30px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

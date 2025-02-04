@@ -100,18 +100,18 @@ const DataScene = {
         else if (i == 1) this.scene.launch("DataScene");
         else if (i == 2) {
             this.scene.stop("Dash");
-            this.scene.stop("leaderBoard");
+            this.scene.stop("LeaderBoard");
             this.scene.stop("DataScene");
             this.scene.start("StakeScene");
         }
         else if (i == 3) {
             this.scene.stop("Dash");
-            this.scene.stop("leaderBoard");
+            this.scene.stop("LeaderBoard");
             this.scene.stop("DataScene");
             this.scene.start("FriendScene");
         } else if (i == 4) {
             this.scene.stop("Dash");
-            this.scene.stop("leaderBoard");
+            this.scene.stop("LeaderBoard");
             this.scene.stop("DataScene");
             this.scene.start("ProfileScene");
         }

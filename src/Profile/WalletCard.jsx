@@ -60,7 +60,6 @@ const WalletCard = {
         "WalletInfoBg",
         "whiteButtonBg",
         "blueButtonBg",
-        "TxCard",
         "solIcon",
         
       ];

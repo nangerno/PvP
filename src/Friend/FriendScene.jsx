@@ -49,57 +49,29 @@ const FriendScene = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    const Bg = this.add.image(200, 400, "databg");
-    Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
-    this.add
-      .text(130, 40, "Gridlock Referral", {
-        fontSize: "30px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
 
-    
-      
-      this.scene.launch("ReferralCard");
-      const referralScene = this.scene.get("ExpandedCard");
-      if (!referralScene) {
-        console.error("ReferralCard scene not found!");
-        return;
-      }
-      
-      const referralCamera = referralScene.cameras.main;
-      if (!referralCamera) {
-        console.error("ReferralCard scene's camera not found!");
-        return;
-      }
-      
-      const minY = 0;
-      const maxY = 300;
-      
-      this.input.mouse.wheelCallback = (event) => {
-        let moveDistance = 0;
-        if (event.deltaY < 0) {
-          moveDistance = -50;
-        } else if (event.deltaY > 0) {
-          moveDistance = 50;
-        }
-      
-       
-        let newY = Phaser.Math.Clamp(referralCamera.y + moveDistance, minY, maxY);
-    
-        this.tweens.add({
-          targets: referralCamera,
-          y: newY,
-          duration: 200,
-          ease: "Power2",
-        });
-      };
-      
-      // window.addEventListener("wheel", (event) => {
-      //   this.input.mouse.wheelCallback(event);
-      // });
+    this.scene.launch('FriendSceneBg');  
+    this.scene.launch("ReferralCard");
+
+    const referralScene = this.scene.get("ExpandedCard");
+    const referralCamera = referralScene.cameras.main;
+    const minScrollY = -200;
+    const maxScrollY = 200;
+
+    this.input.on("wheel", (pointer, gameObjects, deltaX, deltaY, deltaZ) => {
+      let moveDistance = deltaY > 0 ? 50 : -50;
+      let newReferralY = Phaser.Math.Clamp(
+        referralCamera.scrollY + moveDistance,
+        minScrollY,
+        maxScrollY
+      );
+      this.tweens.add({
+        targets: referralCamera,
+        props: { scrollY: newReferralY },
+        duration: 200,
+        ease: "Power2",
+      });
+    });
       
 
     // Main menu
@@ -128,15 +100,21 @@ const FriendScene = {
         else if (i == 1) {
           this.scene.stop("FriendScene");
           this.scene.stop("ReferralCard");
+          this.scene.stop("ExpandedCard");
+          this.scene.stop("FriendSceneBg");
           this.scene.start("DataScene");
         } else if (i == 2) {
           this.scene.stop("FriendScene");
           this.scene.stop("ReferralCard");
+          this.scene.stop("ExpandedCard");
+          this.scene.stop("FriendSceneBg");
           this.scene.start("StakeScene");
         } else if (i == 3) return;
         else if (i == 4) {
           this.scene.stop("FriendScene");
           this.scene.stop("ReferralCard");
+          this.scene.stop("ExpandedCard");
+          this.scene.stop("FriendSceneBg");
           this.scene.start("ProfileScene");
         }
       });
