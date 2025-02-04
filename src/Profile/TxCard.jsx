@@ -8,10 +8,33 @@ const TxCard = {
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
-// Create the image and store it in a variable
+      this.add.image(200, 670, "TxCard");
+      // const referralScene = this.scene.get("TxCard");
     
-
-    //   this.add.image(130, 160, "Wallet");
+      // const referralCamera = referralScene.cameras.main;      
+      // const minY = 0;
+      // const maxY = 300;
+      
+      // this.input.mouse.wheelCallback = (event) => {
+      //   let moveDistance = 0;
+      //   if (event.deltaY < 0) {
+      //     moveDistance = -50;
+      //   } else if (event.deltaY > 0) {
+      //     moveDistance = 50;
+      //   }
+      //   let newY = Phaser.Math.Clamp(referralCamera.y + moveDistance, minY, maxY);
+    
+      //   this.tweens.add({
+      //     targets: referralCamera,
+      //     y: newY,
+      //     duration: 200,
+      //     ease: "Power2",
+      //   });
+      // };
+      
+      // window.addEventListener("wheel", (event) => {
+      //   this.input.mouse.wheelCallback(event);
+      // });
     //   this.add
     //   .text(210, 160, "Your wallet", {
     //     fontSize: "24px",

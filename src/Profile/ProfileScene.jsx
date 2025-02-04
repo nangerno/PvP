@@ -72,7 +72,11 @@ const ProfileScene = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    this.add.image(270, 80, "editIcon");
+    const EditButton = this.add.image(270, 80, "editIcon");
+    EditButton.setInteractive();
+    EditButton.on("pointerdown", () => {
+      this.scene.launch("ChangeNameCard");
+    })
     this.add
       .text(200, 100, "User ID: 123456789", {
         fontSize: "15px",
@@ -83,6 +87,7 @@ const ProfileScene = {
       .setOrigin(0.5, 0.5);
     this.add.image(275, 100, "copyIcon");
     this.scene.launch("WalletCard");
+    // this.scene.launch("TxCard");
     
     // Main menu
     const menuBackground = this.add.image(200, 770, "menu");

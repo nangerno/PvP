@@ -49,11 +49,15 @@ const ExpandedCard = {
         "InsertIcon",
         "friendIcon",
         "ExpandedCard",
+        "inviteOneIcon",
+        "inviteIcon"
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
-      const cardBg = this.add.image(200, 400, "ExpandedCard");
+        let inviteNum = 1;
+
+      this.add.image(200, 400, "ExpandedCard");
       this.add.image(60, 30, "AddressBookTabs");
       this.add
         .text(135, 30, "Total friends:", {
@@ -64,7 +68,7 @@ const ExpandedCard = {
         })
         .setOrigin(0.5, 0.5);
         this.add
-        .text(350, 30, "0", {
+        .text(350, 30, `${inviteNum}`, {
           fontSize: "20px",
           fontFamily: "Space Grotesk",
           color: "#ffffff",
@@ -114,11 +118,64 @@ const ExpandedCard = {
             this.scene.stop("ExpandedCard");
             this.scene.launch("ReferralCard");
         })
+
         this.add.image(200, 600, "roadMap");
-        this.add.image(120, 500, "InsertIcon");
-        this.add.image(280, 570, "friendIcon");
-        this.add.image(120, 660, "friendIcon");
-        this.add.image(280, 710, "friendIcon");
+        const insertButton = this.add.image(120, 500, "InsertIcon");
+        if(inviteNum == 1) {
+            insertButton.setVisible(false);
+            this.add.image(200, 485, "inviteOneIcon");
+        }
+        this.add.image(330, 570, "inviteIcon");
+        this.add
+        .text(275, 560, "3 friends", {
+          fontSize: "10px",
+          fontFamily: "Space Grotesk",
+          color: "#12BBCB",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(260, 575, "Coming Soon", {
+          fontSize: "12px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add.image(60, 660, "inviteIcon");
+        this.add
+        .text(115, 650, "5 friends", {
+          fontSize: "10px",
+          fontFamily: "Space Grotesk",
+          color: "#12BBCB",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(130, 665, "Coming Soon", {
+          fontSize: "12px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add.image(330, 710, "inviteIcon");
+        this.add
+        .text(275, 700, "9 friends", {
+          fontSize: "10px",
+          fontFamily: "Space Grotesk",
+          color: "#12BBCB",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        this.add
+        .text(260, 715, "Coming Soon", {
+          fontSize: "12px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          align: "center",
+        })
+        .setOrigin(0.5, 0.5);
 
     },
   };

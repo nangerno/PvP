@@ -1,3 +1,5 @@
+import { flushSync } from "react-dom";
+
 const Staking = {
   key: "Staking",
   preload: function () {
@@ -48,6 +50,9 @@ const Staking = {
       "disactiveContinueButton",
       "stakeButtonBg",
       "disableButtonBg",
+      "addDuration",
+      "highlightedFaders",
+      
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -109,14 +114,14 @@ const Staking = {
 
     this.add
       .text(130, 310, isTLY ? "Add TLY" : "Add TLY LP Tokens", {
-        fontSize: "18px",
+        fontSize: "16px",
         fontFamily: "Space Grotesk",
         align: "center",
       })
       .setOrigin(0.5, 0.5);
     this.add
       .text(310, 310, "Balance 0", {
-        fontSize: "18px",
+        fontSize: "14px",
         fontFamily: "Space Grotesk",
         align: "center",
         color: "rgba(255, 255, 255, 0.5)",
@@ -131,7 +136,7 @@ const Staking = {
     const textObjects = percentItem.map((value, index) => {
       const textObject = this.add
         .text(xStart + index * xOffset, yStart, value, {
-          fontSize: "23px",
+          fontSize: "21px",
           fontFamily: "Space Grotesk",
           align: "center",
           color: "rgba(255, 255, 255, 0.5)",
@@ -151,16 +156,16 @@ const Staking = {
 
     this.add.image(200, 380, "tokenPriceBg");
     this.add
-      .text(190, 370, isTLY ? "99,999 TLY" : "99,999 TLY LP", {
-        fontSize: "23px",
+      .text(200, 370, isTLY ? "99,999 TLY" : "99,999 TLY LP", {
+        fontSize: "24px",
         fontFamily: "Space Grotesk",
         align: "center",
         color: "rgba(255, 255, 255)",
       })
       .setOrigin(0.5, 0.5);
     this.add
-      .text(160, 395, isTLY ? "~27.5 USD" : "~27.5 USD", {
-        fontSize: "18px",
+      .text(150, 395, isTLY ? "~27.5 USD" : "~27.5 USD", {
+        fontSize: "14px",
         fontFamily: "Space Grotesk",
         align: "center",
         color: "rgba(255, 255, 255, 0.5)",
@@ -168,8 +173,8 @@ const Staking = {
       .setOrigin(0.5, 0.5);
 
     this.add
-      .text(100, 420, "Add duration", {
-        fontSize: "18px",
+      .text(110, 420, "Add duration", {
+        fontSize: "16px",
         fontFamily: "Space Grotesk",
         align: "center",
       })
@@ -177,30 +182,85 @@ const Staking = {
     this.add.image(200, 460, "Tabs");
 
     let selectedIndex1 = null;
-    const durationItem = ["1w", "1m", "3m", "6m", "1y", ""];
+    const durationItem = ["1w", "1m", "3m", "6m", "1y"];
     const xStart1 = 90;
     const yStart1 = 460;
     const xOffset1 = 45;
 
     const fadersImage = this.add.image(310, 460, "Faders");
-
+    const highlightedFadersImg = this.add.image(310, 460, "highlightedFaders");
+    highlightedFadersImg.setVisible(false);
+    let highlightedFaders = false;
+    fadersImage.setInteractive();
+    fadersImage.on('pointerdown', () => {
+      if(highlightedFaders) highlightedFadersImg.setVisible(true);
+      else highlightedFadersImg.setVisible(false);
+      highlightedFaders = !highlightedFaders;
+    })
+    
+    const durationBg = this.add
+      .image(200, 505, "addDuration")
+      .setVisible(false);
+    const durationText = this.add
+      .text(120, 505, "", {
+        fontSize: "23px",
+        fontFamily: "Space Grotesk",
+        align: "center",
+        color: "rgba(255, 255, 255, 0.5)",
+      })
+      .setOrigin(0.5, 0.5)
+      .setVisible(false);
     const textObjects1 = durationItem.map((value, index) => {
       const textObject = this.add
         .text(xStart1 + index * xOffset1, yStart1, value, {
-          fontSize: "23px",
+          fontSize: "24px",
           fontFamily: "Space Grotesk",
           align: "center",
           color: "rgba(255, 255, 255, 0.5)",
         })
         .setOrigin(0.5, 0.5)
         .setInteractive();
-        
+
       textObject.on("pointerdown", () => {
+        highlightedFadersImg.setVisible(false);
         if (selectedIndex1 !== null) {
-          if (index == 6) return;
           textObjects1[selectedIndex1].setColor("rgba(255, 255, 255, 0.5)");
         }
+        
+        durationBg.setVisible(true);
 
+        switch (index) {
+          default: {
+            durationText.setVisible(false);
+            durationText.setText("");
+            break;
+          }
+          case 0: {
+            durationText.setVisible(true);
+            durationText.setText("1 week");
+            break;
+          }
+          case 1: {
+            durationText.setVisible(true);
+            durationText.setText("4 weeks");
+            break;
+          }
+          case 2: {
+            durationText.setVisible(true);
+            durationText.setText("12 weeks");
+            break;
+          }
+          case 3: {
+            durationText.setVisible(true);
+            durationText.setText("24 weeks");
+            break;
+          }
+          case 4: {
+            durationText.setVisible(true);
+            durationText.setText("48 weeks");
+            break;
+          }
+        }
         selectedIndex1 = index;
         textObject.setColor("#ffffff");
       });
@@ -208,9 +268,13 @@ const Staking = {
       return textObject;
     });
 
-    const continueButton = this.add.image(200, 540, isTLY?"disableButtonBg":"stakeButtonBg");
+    const continueButton = this.add.image(
+      200,
+      560,
+      isTLY ? "disableButtonBg" : "stakeButtonBg"
+    );
     this.add
-      .text(200, 540, "Continue", {
+      .text(200, 560, "Continue", {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         align: "center",
@@ -221,7 +285,7 @@ const Staking = {
       this.scene.stop("StakeCard");
       this.scene.stop("Staking");
       this.scene.launch("OverviewScene");
-    })
+    });
   },
 };
 

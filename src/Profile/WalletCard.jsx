@@ -61,6 +61,8 @@ const WalletCard = {
         "whiteButtonBg",
         "blueButtonBg",
         "TxCard",
+        "solIcon",
+        
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
@@ -75,6 +77,68 @@ const WalletCard = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
+      this.add
+      .text(210, 210, "Wallet Address (SOL)", {
+        fontSize: "16px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+      this.add.image(150, 240, "solIcon");
+      this.add
+      .text(210, 240, "dfas .... esfs", {
+        fontSize: "16px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+      const graphics = this.add.graphics();
+      graphics.lineStyle(1, 0x12BBCB, 0.2);
+      graphics.strokeLineShape(new Phaser.Geom.Line(100, 260, 300, 260));
+      this.add
+      .text(200, 275, "Balances", {
+        fontSize: "16px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+      this.add
+      .text(150, 310, "TLY", {
+        fontSize: "16px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+      this.add
+      .text(150, 340, "99,999", {
+        fontSize: "16px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+      this.add
+      .text(250, 310, "TLY LP", {
+        fontSize: "16px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+      this.add
+      .text(250, 340, "99,999", {
+        fontSize: "16px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      })
+      .setOrigin(0.5, 0.5);
+
+
       this.add.image(200, 280, "WalletInfoBg");
       this.add.image(120, 410, "whiteButtonBg");
       this.add
@@ -99,6 +163,7 @@ const WalletCard = {
         // this.scene.stop("WalletCard");
         this.scene.launch("ProfileDepositCard");
       })
+
     },
   };
   

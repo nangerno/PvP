@@ -61,8 +61,9 @@ const FriendScene = {
       .setOrigin(0.5, 0.5);
 
     
-      const referralScene = this.scene.get("ExpandedCard");
+      
       this.scene.launch("ReferralCard");
+      const referralScene = this.scene.get("ExpandedCard");
       if (!referralScene) {
         console.error("ReferralCard scene not found!");
         return;

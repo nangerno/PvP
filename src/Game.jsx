@@ -1,10 +1,5 @@
 import React, { useEffect, useRef } from "react";
-
-import io from 'socket.io-client';
-
 import Phaser from "phaser";
-
-
 import Home from "./Home";
 import SelectWager from "./Home/SelectWager";
 import Matching from "./Home/Matching";
@@ -21,7 +16,7 @@ import RoundLoading from "./Home/RoundLoading";
 import Victory from "./Home/Victory";
 import Defeat from "./Home/Defeat";
 import GridLocked from "./Home/GridLocked";
-import DataScene from './Data/DataScene';
+import DataScene from "./Data/DataScene";
 import Dash from "./Data/Dash";
 import LeaderBoard from "./Data/LeaderBoard";
 import Deposit from "./Home/Deposit/Deposit";
@@ -46,35 +41,20 @@ import WalletCard from "./Profile/WalletCard";
 import ProfileDepositCard from "./Profile/ProfileDepositCard";
 import ProfileDepositQRCard from "./Profile/ProfileDepositQRCard";
 import TxCard from "./Profile/TxCard";
+import ChangeNameCard from "./Profile/ChangeNameCard";
 
 const Game = () => {
   const gameRef = useRef(null);
-  // const socket = useRef(null);
-    const socket = io('http://localhost:3000');
-    socket.emit('create', 'room1');
-    socket.emit("join", { username: "Player1" });
-    socket.on('event', (data) => {
-      console.log(data);
-    })
-    socket.on("startgame", (data) => {
-      console.log("Game started with players:", data);
-    });
   useEffect(() => {
-    // socket.current = io('http://localhost:3000');
-    // socket.current.emit("join", { username: "Player1" });
-
-    // socket.current.on("startgame", (data) => {
-    //   console.log("Game started with players:", data.players);
-    // });
     const config = {
       type: Phaser.AUTO,
       // type: Phaser.CANVAS,
       width: 400,
       height: 800,
       parent: gameRef.current,
-            dom: {
-                createContainer: true
-            },
+      dom: {
+        createContainer: true,
+      },
 
       backgroundColor: "#021744",
       scale: {
@@ -88,22 +68,21 @@ const Game = () => {
         //     width: 800,
         //     height: 1600
         // }
-    },
-    // pixelArt: true,
+      },
+      // pixelArt: true,
       // loader: {
       //   baseURL: 'https://i.ibb.co/t8p496v/',
       //   crossOrigin: 'anonymous'
       // },
       resolution: window.devicePixelRatio || 1,
       scene: [
-        
         Home,
-        
+
         DataScene,
-        
+
         Dash,
         LeaderBoard,
-        
+
         Deposit,
         DepositQR,
         DepositCard,
@@ -118,19 +97,20 @@ const Game = () => {
         Success,
         Failed,
         FriendScene,
-        
+
         ReferralCard,
         ExpandedCard,
         ProfileScene,
-        
+
         WalletCard,
-        
-        
+
         TxCard,
-        
+
         Navbar,
         ProfileDepositCard,
         ProfileDepositQRCard,
+        ChangeNameCard,
+
         SelectWager,
         Matching,
         MatchingFound,
@@ -149,14 +129,13 @@ const Game = () => {
         OverviewScene,
       ],
       //global value
-      firstPlayer: null
+      firstPlayer: null,
     };
 
     const game = new Phaser.Game(config);
 
     return () => {
       game.destroy(true);
-      socket.disconnect();
     };
   }, []);
   return (
@@ -173,4 +152,3 @@ const Game = () => {
 };
 
 export default Game;
-

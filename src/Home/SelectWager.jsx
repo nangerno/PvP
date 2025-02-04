@@ -8,8 +8,7 @@ const SelectWager = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    const CardContainer = this.add.container(0, 0);
-    const Card = this.add.image(200, 400, "card");
+    this.add.image(200, 400, "card");
     const prevButton = this.add.image(50, 290, "arrowleft");
     prevButton.setInteractive();
     prevButton.on("pointerdown", () => {
@@ -33,7 +32,7 @@ const SelectWager = {
       .zone(43, 330, 150, 87)
       .setOrigin(0)
       .setInteractive();
-    const text1 = this.add
+    this.add
       .text(43 + 75, 330 + 43.5, "10,000 TLY", {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
@@ -42,7 +41,7 @@ const SelectWager = {
       })
       .setOrigin(0.5, 0.5);
     button1.on("pointerdown", () => {
-      CardContainer.setVisible(false);
+      this.scene.stop("SelectWager");
       this.scene.launch("PlaceWager");
     });
     button1.on("pointerover", () => {
@@ -64,7 +63,7 @@ const SelectWager = {
       .zone(205, 330, 150, 87)
       .setOrigin(0)
       .setInteractive();
-    const text2 = this.add
+    this.add
       .text(205 + 75, 330 + 43.5, "25,000 TLY", {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
@@ -82,7 +81,7 @@ const SelectWager = {
       .zone(43, 430, 150, 87)
       .setOrigin(0)
       .setInteractive();
-    const text3 = this.add
+    this.add
       .text(43 + 75, 430 + 43.5, "50,000 TLY", {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
@@ -100,7 +99,7 @@ const SelectWager = {
       .zone(205, 430, 150, 87)
       .setOrigin(0)
       .setInteractive();
-    const text4 = this.add
+    this.add
       .text(205 + 75, 430 + 43.5, "100,000 TLY", {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
@@ -109,22 +108,6 @@ const SelectWager = {
       })
       .setOrigin(0.5, 0.5);
     button4.on("pointerdown", () => {});
-
-    CardContainer.add([
-      Card,
-      graphics1,
-      button1,
-      text1,
-      graphics2,
-      button2,
-      text2,
-      graphics3,
-      button3,
-      text3,
-      graphics4,
-      button4,
-      text4,
-    ]);
   },
 };
 
