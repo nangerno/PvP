@@ -114,6 +114,10 @@ const DepositedCard = {
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
+      guideButton.setInteractive();
+      guideButton.on('pointerdown', () => {
+        this.scene.start("GuideScene");
+      })
       const playAIButton = this.add.image(290, 520, "whiteButtonBg");
       this.add.image(260, 520, "Robot");
       this.add.text(300, 520, "Vs AI", {

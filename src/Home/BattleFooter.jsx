@@ -9,6 +9,9 @@ const BattleFooter = {
       "ActiveTransportBg",
       "ActiveTimeBg",
       "DisableTimeBg",
+      "battlebanner",
+      "blueButtonBg",
+      "whiteButtonBg",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -21,7 +24,7 @@ const BattleFooter = {
       BattleFooter.setDisplaySize(this.cameras.main.width, 120);
 
 
-      this.add
+      const footerTitle = this.add
       .text(200, 700, "Abilities", {
         fontSize: "14px",
         fontFamily: "Space Grotesk",
@@ -30,7 +33,9 @@ const BattleFooter = {
       })
       .setOrigin(0.5, 0.5);
 
-      const buttonSpacing = 5;
+
+      const abilityButtonContainer = this.add.container(0, 0)
+      const buttonSpacing = 20;
       const button1 = this.add
         .image(
           this.cameras.main.width / 2 - 100 - buttonSpacing,
@@ -38,7 +43,7 @@ const BattleFooter = {
           "ActiveTransportBg"
         )
         .setInteractive()
-        this.add
+      const button1Text = this.add
         .text(this.cameras.main.width / 2 - 100 - buttonSpacing, 780, "Random Teleport", {
             fontSize: "14px",
             fontFamily: "Space Grotesk",
@@ -53,7 +58,7 @@ const BattleFooter = {
           "DisableTrapBg"
         )
         .setInteractive()
-        this.add
+      const button2Text = this.add
         .text(this.cameras.main.width / 2, 780, "Trap Reveal", {
             fontSize: "14px",
             fontFamily: "Space Grotesk",
@@ -69,7 +74,7 @@ const BattleFooter = {
           "DisableTimeBg"
         )
         .setInteractive()
-        this.add
+      const button3Text = this.add
         .text(this.cameras.main.width / 2 + 100 + buttonSpacing, 780, "Add Time", {
             fontSize: "14px",
             fontFamily: "Space Grotesk",
@@ -78,17 +83,79 @@ const BattleFooter = {
         })
         .setOrigin(0.5, 0.5);
 
+
+
+      abilityButtonContainer.add([button1, button1Text, button2, button2Text, button3, button3Text])
+      
       button1.on("pointerdown", () => {
-        console.log("Button 1 clicked!");
+        console.log("Teleport Button clicked");
+        teleportContainer.setVisible(true);
+        abilityButtonContainer.setVisible(false);
+        footerTitle.setText("Random Teleport: Teleport to a random tile?");
       });
 
       button2.on("pointerdown", () => {
         console.log("Button 2 clicked!");
+        teleportContainer.setVisible(true);
+        abilityButtonContainer.setVisible(false);
+        footerTitle.setText("Reveal Trap: Check 1 tile for traps");
       });
 
       button3.on("pointerdown", () => {
         console.log("Button 3 clicked!");
+        teleportContainer.setVisible(true);
+        abilityButtonContainer.setVisible(false);
+        footerTitle.setText("Add Time - Add 5 seconds to your timer?");
       });
+
+
+      const teleportContainer = this.add.container(0, 0).setVisible(false)
+      const confirmButton = this.add
+        .image(
+          this.cameras.main.width / 2 + 80,
+          this.cameras.main.height - 60,
+          "blueButtonBg"
+        )
+        .setInteractive()
+      const confirmButtonText = this.add
+        .text(this.cameras.main.width / 2 + 80, this.cameras.main.height - 60, "Confirm", {
+            fontSize: "14px",
+            fontFamily: "Space Grotesk",
+            color: "#ffffff",
+            align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+      const cancelButton = this.add
+        .image(
+          this.cameras.main.width / 2 - 80,
+          this.cameras.main.height - 60,
+          "whiteButtonBg"
+        )
+        .setInteractive()
+      const cancelButtonText = this.add
+        .text(this.cameras.main.width / 2 - 80, this.cameras.main.height - 60, "Cancel", {
+            fontSize: "14px",
+            fontFamily: "Space Grotesk",
+            color: "#ffffff",
+            align: "center",
+        })
+        .setOrigin(0.5, 0.5);
+        teleportContainer.add([confirmButton, confirmButtonText, cancelButton, cancelButtonText])
+
+        confirmButton.on('pointerdown', () => {
+          teleportContainer.setVisible(false);
+          abilityButtonContainer.setVisible(true);
+          footerTitle.setText("Abilities");
+        });
+
+        cancelButton.on('pointerdown', () => {
+          teleportContainer.setVisible(false);
+          abilityButtonContainer.setVisible(true);
+          footerTitle.setText("Abilities");
+        })
+
+
+
   },
 
   update: function () {},

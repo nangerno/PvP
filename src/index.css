@@ -27,7 +27,7 @@ tr {
 }
 
 th {
-  background-image: url('../public/tableHeader.png');
+  background-image: url('/tableHeader.png');
   background-size: cover;
   text-align: left;
   border: 0;
@@ -40,7 +40,7 @@ th:last-child {
 }
 
 td {
-  background-image: url('../public/tableRow.png');
+  background-image: url('/tableRow.png');
   background-size: cover;
   text-align: left;
   border: 0;
@@ -80,7 +80,7 @@ table
   border: 0;
 }
 #leaderboard-table tr:last-child {
-  background-image: url('../public/highlightedRow.png');
+  background-image: url('/highlightedRow.png');
   background-size: cover;
   background-repeat: no-repeat;
 }

@@ -179,16 +179,18 @@ const Staking = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    this.add.image(200, 460, "Tabs");
+
+
+    this.add.image(200, 455, "Tabs");
 
     let selectedIndex1 = null;
     const durationItem = ["1w", "1m", "3m", "6m", "1y"];
     const xStart1 = 90;
-    const yStart1 = 460;
+    const yStart1 = 455;
     const xOffset1 = 45;
 
-    const fadersImage = this.add.image(310, 460, "Faders");
-    const highlightedFadersImg = this.add.image(310, 460, "highlightedFaders");
+    const fadersImage = this.add.image(310, 455, "Faders");
+    const highlightedFadersImg = this.add.image(310, 455, "highlightedFaders");
     highlightedFadersImg.setVisible(false);
     let highlightedFaders = false;
     fadersImage.setInteractive();
@@ -199,10 +201,10 @@ const Staking = {
     })
     
     const durationBg = this.add
-      .image(200, 505, "addDuration")
+      .image(200, 500, "addDuration")
       .setVisible(false);
     const durationText = this.add
-      .text(120, 505, "", {
+      .text(120, 500, "", {
         fontSize: "23px",
         fontFamily: "Space Grotesk",
         align: "center",
@@ -263,6 +265,7 @@ const Staking = {
         }
         selectedIndex1 = index;
         textObject.setColor("#ffffff");
+        textObject.setShadow(2, 2, '#23CD75', 10); 
       });
 
       return textObject;

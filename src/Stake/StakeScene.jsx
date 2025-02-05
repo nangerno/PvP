@@ -79,20 +79,32 @@ const StakeScene = {
         if (i == 0) {
           this.scene.stop("StakeCard");
           this.scene.stop("Staking");
+          this.scene.stop("Success");
+          this.scene.stop("Failed");
+          this.scene.stop("OverviewScene");
           this.scene.start("Deposit");
         } else if (i == 1) {
           this.scene.stop("StakeCard");
           this.scene.stop("Staking");
+          this.scene.stop("Success");
+          this.scene.stop("Failed");
+          this.scene.stop("OverviewScene");
           this.scene.start("DataScene");
         } else if (i == 2) {
           return;
         } else if (i == 3) {
           this.scene.stop("StakeCard");
           this.scene.stop("Staking");
+          this.scene.stop("Success");
+          this.scene.stop("Failed");
+          this.scene.stop("OverviewScene");
           this.scene.start("FriendScene");
         } else if (i == 4) {
           this.scene.stop("StakeCard");
           this.scene.stop("Staking");
+          this.scene.stop("Success");
+          this.scene.stop("Failed");
+          this.scene.stop("OverviewScene");
           this.scene.start("ProfileScene");
         } 
       });

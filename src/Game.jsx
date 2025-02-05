@@ -47,6 +47,8 @@ import ProfileDepositQRCard from "./Profile/ProfileDepositQRCard";
 import TxCard from "./Profile/TxCard";
 import ChangeNameCard from "./Profile/ChangeNameCard";
 
+import GuideScene from "./Guide/GuideScene";
+
 const Game = () => {
   const gameRef = useRef(null);
   useEffect(() => {
@@ -94,7 +96,8 @@ const Game = () => {
         PlaceWager,
         AcceptWager,
         WaitingRoomCard,
-
+        GuideScene,
+        
         StakeScene,
         StakeCard,
         Staking,
