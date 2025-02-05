@@ -1,4 +1,6 @@
 
+import socket from "../../socket";
+
 const Deposit = {
   key: "Deposit",
   preload: function () {
@@ -50,6 +52,13 @@ const Deposit = {
 
     this.scene.launch("DepositCard");
 
+    
+    
+    
+    
+
+
+    
     // Main menu
     const menuBackground = this.add.image(200, 770, "menu");
     menuBackground.setDisplaySize(this.cameras.main.width + 50, 150);
@@ -71,43 +80,62 @@ const Deposit = {
         .setDisplaySize(iconWidth, iconWidth);
       icon.setInteractive();
       icon.on("pointerdown", () => {
-        console.log(`menu ${i + 1} clicked!`);
         if (i == 0) {
-          this.scene.start("Deposit");
+          return;
         } else if (i == 1) {
           this.scene.stop("PlaceWager");
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
+          this.scene.stop("DepositQR");
+          this.scene.stop("Deposit");
+          this.scene.stop("BattleFooter");
+          this.scene.stop("Matching");
+          this.scene.stop("MatchingFound");
           this.scene.start("DataScene");
+
         } else if (i == 2) {
           this.scene.stop("PlaceWager");
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
+          this.scene.stop("DepositQR");
+          this.scene.stop("Deposit");
+          this.scene.stop("Matching");
+          this.scene.stop("MatchingFound");
           this.scene.start("StakeScene");
         } else if (i == 3) {
-          this.scene.stop("Deposit");
           this.scene.stop("PlaceWager");
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
+          this.scene.stop("DepositQR");
+          this.scene.stop("Deposit");
+          this.scene.stop("Matching");
+          this.scene.stop("MatchingFound");
           this.scene.start("FriendScene");
         } else if (i == 4) {
-          this.scene.stop("Deposit");
           this.scene.stop("PlaceWager");
           this.scene.stop("AcceptWager");
           this.scene.stop("WaitingRoomCard");
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
+          this.scene.stop("DepositQR");
+          this.scene.stop("Deposit");
+          this.scene.stop("Matching");
+          this.scene.stop("MatchingFound");
           this.scene.start("ProfileScene");
         }
       });
       menuContainer.add(icon);
     }
+
+
+
+
   },
 };
 

@@ -40,6 +40,7 @@ const DepositedCard = {
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
+      
       this.add.image(130, 170, "depositLogo");
       this.add.text(160, 150, "GRIDLOCK", {
         fontSize: "24px",
@@ -130,7 +131,6 @@ const DepositedCard = {
       }).setOrigin(0.5, 0.5);
       playAIButton.setInteractive();
       playAIButton.on("pointerdown", () => {
-        socket.disconnect();
         this.scene.stop("DepositedCard");
         this.registry.set("isRedBot", true);
         this.scene.start("StartGame");

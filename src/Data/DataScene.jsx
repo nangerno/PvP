@@ -92,9 +92,13 @@ const DataScene = {
         .setDisplaySize(iconWidth, iconWidth);
       icon.setInteractive();
       icon.on("pointerdown", () => {
-        console.log(`menu ${i + 1} clicked!`);
-        if (i == 0) this.scene.start("Home");
-        else if (i == 1) this.scene.launch("DataScene");
+        if (i == 0) {
+          this.scene.stop("Dash");
+          this.scene.stop("LeaderBoard");
+          this.scene.stop("DataScene");
+          this.scene.start("Home");
+        }
+        else if (i == 1) return;
         else if (i == 2) {
             this.scene.stop("Dash");
             this.scene.stop("LeaderBoard");

@@ -38,6 +38,7 @@ const Victory = {
         } else {
           this.scene.stop(`Round${this.registry.get('currentRound')}`)
           this.scene.start("Home");
+          this.scene.stop("BattleFooter");
         }
       },
       loop: true,

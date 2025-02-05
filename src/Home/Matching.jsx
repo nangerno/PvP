@@ -37,6 +37,7 @@ const Matching = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
+      
     socket.emit("play_request");
     socket.on("paired", (data) => {
       console.log(`Paired with: ${data.me} & ${data.opponent}`);

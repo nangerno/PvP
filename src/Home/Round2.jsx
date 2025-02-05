@@ -687,7 +687,10 @@ const Round2 = {
         return rowDiff <= 1 && colDiff <= 1;
       };
 
-      if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+      if ((lastPosition === undefined || isAdjacent(lastPosition, index)) || (lastPosition === undefined || this.registry.get("teleportEnable"))) {
+        
+        this.registry.set("teleportEnable", false);
+        
         totalClicked++;
 
         console.log("total clicked", totalClicked);

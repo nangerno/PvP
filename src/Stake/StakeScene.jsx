@@ -75,7 +75,6 @@ const StakeScene = {
         .setDisplaySize(iconWidth, iconWidth);
       icon.setInteractive();
       icon.on("pointerdown", () => {
-        console.log(`menu ${i + 1} clicked!`);
         if (i == 0) {
           this.scene.stop("StakeCard");
           this.scene.stop("Staking");
@@ -90,9 +89,8 @@ const StakeScene = {
           this.scene.stop("Failed");
           this.scene.stop("OverviewScene");
           this.scene.start("DataScene");
-        } else if (i == 2) {
-          return;
-        } else if (i == 3) {
+        } else if (i == 2) return;
+        else if (i == 3) {
           this.scene.stop("StakeCard");
           this.scene.stop("Staking");
           this.scene.stop("Success");

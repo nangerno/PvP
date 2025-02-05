@@ -92,8 +92,13 @@ const FriendScene = {
         .setDisplaySize(iconWidth, iconWidth);
       icon.setInteractive();
       icon.on("pointerdown", () => {
-        console.log(`menu ${i + 1} clicked!`);
-        if (i == 0) this.scene.start("Home");
+        if (i == 0) {
+          this.scene.stop("FriendScene");
+          this.scene.stop("ReferralCard");
+          this.scene.stop("ExpandedCard");
+          this.scene.stop("FriendSceneBg");
+          this.scene.start("Home");
+        }
         else if (i == 1) {
           this.scene.stop("FriendScene");
           this.scene.stop("ReferralCard");

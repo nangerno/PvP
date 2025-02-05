@@ -89,6 +89,7 @@ const BattleFooter = {
       
       button1.on("pointerdown", () => {
         console.log("Teleport Button clicked");
+        this.registry.set("teleportEnable", true);
         teleportContainer.setVisible(true);
         abilityButtonContainer.setVisible(false);
         footerTitle.setText("Random Teleport: Teleport to a random tile?");
@@ -103,6 +104,7 @@ const BattleFooter = {
 
       button3.on("pointerdown", () => {
         console.log("Button 3 clicked!");
+        this.registry.set("addTimeEnable", true);
         teleportContainer.setVisible(true);
         abilityButtonContainer.setVisible(false);
         footerTitle.setText("Add Time - Add 5 seconds to your timer?");
@@ -146,6 +148,7 @@ const BattleFooter = {
           teleportContainer.setVisible(false);
           abilityButtonContainer.setVisible(true);
           footerTitle.setText("Abilities");
+          
         });
 
         cancelButton.on('pointerdown', () => {

@@ -69,7 +69,8 @@ const Success = {
           .setOrigin(0.5, 0.5);
           returnButton.setInteractive();
           returnButton.on("pointerdown", () => {
-            
+            this.scene.stop("Success");
+            this.scene.start("StakeScene");
         })
         const stakeMoreButton = this.add.image(280, 540, "blueButtonBg");
         this.add

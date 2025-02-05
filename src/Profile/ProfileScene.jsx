@@ -141,13 +141,19 @@ const ProfileScene = {
         .setDisplaySize(iconWidth, iconWidth);
       icon.setInteractive();
       icon.on("pointerdown", () => {
-        console.log(`menu ${i + 1} clicked!`);
         if (i == 0) {
           this.scene.stop("ProfileScene");
           this.scene.stop("ProfileSceneBg");
           this.scene.stop("WalletCard");
           this.scene.stop("Navbar");
           this.scene.stop("TxCard");
+          this.scene.stop("ChangeNameCard");
+          this.scene.stop("DepositSuccessCard");
+          this.scene.stop("DepositFailedCard");
+          this.scene.stop("ProfileDepositQRCard");
+          this.scene.stop("WithdrawSuccessCard");
+          this.scene.stop("WithdrawFailedCard");
+          this.scene.stop("ProfileDepositCard");
           this.scene.start("Home");
         } else if (i == 1) {
           this.scene.stop("ProfileScene");
@@ -155,13 +161,27 @@ const ProfileScene = {
           this.scene.stop("WalletCard");
           this.scene.stop("Navbar");
           this.scene.stop("TxCard");
+          this.scene.stop("ChangeNameCard");
+          this.scene.stop("DepositSuccessCard");
+          this.scene.stop("DepositFailedCard");
+          this.scene.stop("ProfileDepositQRCard");
+          this.scene.stop("WithdrawSuccessCard");
+          this.scene.stop("WithdrawFailedCard");
+          this.scene.stop("ProfileDepositCard");
           this.scene.start("DataScene");
         } else if (i == 2) {
           this.scene.stop("ProfileScene");
           this.scene.stop("ProfileSceneBg");
           this.scene.stop("WalletCard");
-          this.scene.stop("TxCard");
           this.scene.stop("Navbar");
+          this.scene.stop("TxCard");
+          this.scene.stop("ChangeNameCard");
+          this.scene.stop("DepositSuccessCard");
+          this.scene.stop("DepositFailedCard");
+          this.scene.stop("ProfileDepositQRCard");
+          this.scene.stop("WithdrawSuccessCard");
+          this.scene.stop("WithdrawFailedCard");
+          this.scene.stop("ProfileDepositCard");
           this.scene.start("StakeScene");
         } else if (i == 3) {
           this.scene.stop("ProfileScene");
@@ -169,6 +189,13 @@ const ProfileScene = {
           this.scene.stop("WalletCard");
           this.scene.stop("Navbar");
           this.scene.stop("TxCard");
+          this.scene.stop("ChangeNameCard");
+          this.scene.stop("DepositSuccessCard");
+          this.scene.stop("DepositFailedCard");
+          this.scene.stop("ProfileDepositQRCard");
+          this.scene.stop("WithdrawSuccessCard");
+          this.scene.stop("WithdrawFailedCard");
+          this.scene.stop("ProfileDepositCard");
           this.scene.start("FriendScene");
         } else if (i == 4) return;
       });

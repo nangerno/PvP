@@ -134,7 +134,7 @@ const Round1 = {
       })
       .setOrigin(0.5, 0.5);
 
-    let counter = 20;
+    let counter = this.registry.get("addTimeEnable") ? 25 : 20;
     let gameStarted = false;
 
     const counterText = this.add
@@ -155,14 +155,6 @@ const Round1 = {
         } else if (!gameStarted) {
           gameStarted = true;
           nonPlay();
-          //   this.add
-          //     .text(200, 210, "Game start!", {
-          //       fontSize: "24px",
-          //       fontFamily: "Space Grotesk",
-          //       color: "#ffffff",
-          //       align: "center",
-          //     })
-          //     .setOrigin(0.5, 0.5);
         }
       },
       loop: true,
@@ -294,6 +286,7 @@ const Round1 = {
           }
         }
       }
+      
       else totalClicked++;
       let currentScore = this.registry.get("playerRedScore");
       this.registry.set("playerRedScore", currentScore + this.registry.get("gridValue")[botChoice]);
@@ -571,7 +564,7 @@ const Round1 = {
         return rowDiff <= 1 && colDiff <= 1;
       };
 
-      if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+      if ((lastPosition === undefined || isAdjacent(lastPosition, index)) || (lastPosition === undefined || this.registry.get("teleportEnable"))) {
         totalClicked++;
 
         const currentPlayerKey =

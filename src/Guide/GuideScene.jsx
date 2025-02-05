@@ -16,6 +16,7 @@ const GuideScene = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
+    this.scene.stop("Deposit");
     const Bg = this.add.image(200, 400, "guide1");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
     this.add.image(30, 30, "DisableBeforeIcon");
@@ -51,7 +52,7 @@ const GuideScene = {
     });
     closeButton.on("pointerdown", () => {
       this.scene.stop("GuideScene");
-      this.scene.start("DepositedCard");
+      this.scene.start("Deposit");
     });
   },
 };
