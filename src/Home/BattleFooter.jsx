@@ -112,13 +112,13 @@ const BattleFooter = {
       const teleportContainer = this.add.container(0, 0).setVisible(false)
       const confirmButton = this.add
         .image(
-          this.cameras.main.width / 2 + 80,
+          this.cameras.main.width / 2 + 95,
           this.cameras.main.height - 60,
           "blueButtonBg"
         )
         .setInteractive()
       const confirmButtonText = this.add
-        .text(this.cameras.main.width / 2 + 80, this.cameras.main.height - 60, "Confirm", {
+        .text(this.cameras.main.width / 2 + 95, this.cameras.main.height - 60, "Confirm", {
             fontSize: "14px",
             fontFamily: "Space Grotesk",
             color: "#ffffff",
@@ -127,13 +127,13 @@ const BattleFooter = {
         .setOrigin(0.5, 0.5);
       const cancelButton = this.add
         .image(
-          this.cameras.main.width / 2 - 80,
+          this.cameras.main.width / 2 - 95,
           this.cameras.main.height - 60,
           "whiteButtonBg"
         )
         .setInteractive()
       const cancelButtonText = this.add
-        .text(this.cameras.main.width / 2 - 80, this.cameras.main.height - 60, "Cancel", {
+        .text(this.cameras.main.width / 2 - 95, this.cameras.main.height - 60, "Cancel", {
             fontSize: "14px",
             fontFamily: "Space Grotesk",
             color: "#ffffff",
