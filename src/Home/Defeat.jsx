@@ -40,6 +40,7 @@ const Defeat = {
           counterText.setText(`Exit to Home in ${counter}`);
         } else {
           this.scene.stop(`Round${this.registry.get('currentRound')}`)
+          this.scene.stop('BattleFooter');
           this.scene.start("Home");
         }
       },

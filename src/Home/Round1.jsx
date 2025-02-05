@@ -109,7 +109,7 @@ const Round1 = {
       })
       .setOrigin(0.5, 0.5);
     const player1Score = this.add
-      .text(100, 170, `${point1} point `, {
+      .text(100, 170, `${point1} points `, {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -126,7 +126,7 @@ const Round1 = {
       })
       .setOrigin(0.5, 0.5);
     const player2Score = this.add
-      .text(300, 170, `${point2} point`, {
+      .text(300, 170, `${point2} points`, {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -254,23 +254,59 @@ const Round1 = {
       return availableTiles;
     };
     const botPlay = () => {
-      console.log("botplay!!!")
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       if (botChoice === null) return;
       isBotInteractionAllowed = true;
-      // tilesGroup.children.entries[botChoice].emit("pointerdown");
       this.registry.get("playerRedClickedPos").push(botChoice);
-      if(this.registry.get("playerBlueClickedPos").length > 1) totalClicked+=2;
+      if(this.registry.get("playerBlueClickedPos").length >= 1) {
+        totalClicked = 2;
+        if (totalClicked == clickLimit) {
+          tilesGroup.children.iterate((tile) => {
+            tile.disableInteractive();
+          });
+  
+          const allRevealedPos = [
+            ...this.registry.get("playerRedClickedPos"),
+            ...this.registry.get("playerBlueClickedPos"),
+          ];
+          const isRedLocked = isLockedFunc(
+            this.registry.get("playerRedClickedPos").slice(-1),
+            allRevealedPos
+          );
+          const isBlueLocked = isLockedFunc(
+            this.registry.get("playerBlueClickedPos").slice(-1),
+            allRevealedPos
+          );
+  
+          if (isRedLocked || isBlueLocked) {
+            this.time.delayedCall(2000, () => {
+              stateText.setText("Ending...");
+              this.registry.set("currentRound", 1);
+              this.scene.launch("GridLocked");
+            });
+          } else {
+            this.time.delayedCall(2000, () => {
+              stateText.setText("Ending...");
+              this.registry.set("currentRound", 1);
+              this.scene.launch("RoundLoading");
+            });
+          }
+        }
+      }
       else totalClicked++;
+      let currentScore = this.registry.get("playerRedScore");
+      this.registry.set("playerRedScore", currentScore + this.registry.get("gridValue")[botChoice]);
+      player2Score.setText(this.registry.get("playerRedScore") + " points");
       isBotInteractionAllowed = false;
       botClicked = true;
       
       currentPlayer = 'blue';
       updateTiles();
     };
+
+
     if (isRedBot && currentPlayer === "red" && !botClicked) {
-      console.log("=====")
       isPlayerInteractionAllowed = false;
       this.time.delayedCall(1000, () => {
         botPlay();
@@ -283,10 +319,8 @@ const Round1 = {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       this.registry.get(currentPlayer==="red"?"playerRedClickedPos":"playerBlueClickedPos").push(botChoice);
-      // tilesGroup.children.entries[botChoice].emit("pointerdown");
       currentPlayer = currentPlayer==="red"?'blue':'red';
       updateTiles();
-
     };
 
     const initialTileRender = () => {
@@ -550,9 +584,9 @@ const Round1 = {
         );
 
         if (currentPlayer === "red") {
-          player2Score.setText(this.registry.get("playerRedScore") + "points");
+          player2Score.setText(this.registry.get("playerRedScore") + " points");
         } else {
-          player1Score.setText(this.registry.get("playerBlueScore") + "points");
+          player1Score.setText(this.registry.get("playerBlueScore") + " points");
         }
 
         if (index === this.registry.get("mysteryPos")) {
@@ -751,8 +785,6 @@ const Round1 = {
     };
 
     socket.on("update_game_state", (newState) => {
-
-      console.log("round1");
       this.registry.set("playerBlueClickedPos", newState.playerBlueClickedPos);
       this.registry.set("playerRedClickedPos", newState.playerRedClickedPos);
       currentPlayer = newState.currentPlayer;

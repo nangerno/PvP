@@ -1,3 +1,5 @@
+import socket from "../../socket";
+
 const DepositedCard = {
     key: "DepositedCard",
     preload: function () {
@@ -128,6 +130,7 @@ const DepositedCard = {
       }).setOrigin(0.5, 0.5);
       playAIButton.setInteractive();
       playAIButton.on("pointerdown", () => {
+        socket.disconnect();
         this.scene.stop("DepositedCard");
         this.registry.set("isRedBot", true);
         this.scene.start("StartGame");

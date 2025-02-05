@@ -113,12 +113,12 @@ const BattleFooter = {
       const confirmButton = this.add
         .image(
           this.cameras.main.width / 2 + 95,
-          this.cameras.main.height - 60,
+          this.cameras.main.height - 50,
           "blueButtonBg"
         )
         .setInteractive()
       const confirmButtonText = this.add
-        .text(this.cameras.main.width / 2 + 95, this.cameras.main.height - 60, "Confirm", {
+        .text(this.cameras.main.width / 2 + 95, this.cameras.main.height - 50, "Confirm", {
             fontSize: "14px",
             fontFamily: "Space Grotesk",
             color: "#ffffff",
@@ -128,12 +128,12 @@ const BattleFooter = {
       const cancelButton = this.add
         .image(
           this.cameras.main.width / 2 - 95,
-          this.cameras.main.height - 60,
+          this.cameras.main.height - 50,
           "whiteButtonBg"
         )
         .setInteractive()
       const cancelButtonText = this.add
-        .text(this.cameras.main.width / 2 - 95, this.cameras.main.height - 60, "Cancel", {
+        .text(this.cameras.main.width / 2 - 95, this.cameras.main.height - 50, "Cancel", {
             fontSize: "14px",
             fontFamily: "Space Grotesk",
             color: "#ffffff",

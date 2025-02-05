@@ -219,66 +219,142 @@ const Round5 = {
       return isLocked;
     };
 
-    let lastPosition =
-      this.registry.get("playerRedClickedPos").length > 0
-        ? this.registry.get("playerRedClickedPos").slice(-1)[0]
-        : undefined;
-    let botClicked = false;
-    let isPlayerInteractionAllowed = true;
-    let isBotInteractionAllowed = false;
+  let lastPosition =
+    this.registry.get("playerRedClickedPos").length > 0
+      ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+      : undefined;
+  let botClicked = false;
+  let isPlayerInteractionAllowed = true;
+  let isBotInteractionAllowed = false;
 
-    const isAdjacent = (lastPos, newPos) => {
-      const lastRow = Math.floor(lastPos / gridSize);
-      const lastCol = lastPos % gridSize;
-      const newRow = Math.floor(newPos / gridSize);
-      const newCol = newPos % gridSize;
+  const isAdjacent = (lastPos, newPos) => {
+    const lastRow = Math.floor(lastPos / gridSize);
+    const lastCol = lastPos % gridSize;
+    const newRow = Math.floor(newPos / gridSize);
+    const newCol = newPos % gridSize;
 
-      const rowDiff = Math.abs(lastRow - newRow);
-      const colDiff = Math.abs(lastCol - newCol);
-      return rowDiff <= 1 && colDiff <= 1;
-    };
+    const rowDiff = Math.abs(lastRow - newRow);
+    const colDiff = Math.abs(lastCol - newCol);
+    return rowDiff <= 1 && colDiff <= 1;
+  };
 
-    const getAvailableTiles = () => {
-      const allClickedPositions = [
-        ...(this.registry.get("playerBlueClickedPos") || []),
-        ...(this.registry.get("playerRedClickedPos") || []),
-      ];
-      const availableTiles = [];
+  const getAvailableTiles = () => {
+    const allClickedPositions = [
+      ...(this.registry.get("playerBlueClickedPos") || []),
+      ...(this.registry.get("playerRedClickedPos") || []),
+    ];
+    const availableTiles = [];
 
-      for (let i = 0; i < gridSize * gridSize; i++) {
-        if (
-          lastPosition === undefined ||
-          (!allClickedPositions.includes(i) && isAdjacent(lastPosition, i))
-        ) {
-          availableTiles.push(i);
-        }
+    for (let i = 0; i < gridSize * gridSize; i++) {
+      if (
+        lastPosition === undefined ||
+        (!allClickedPositions.includes(i) && isAdjacent(lastPosition, i))
+      ) {
+        availableTiles.push(i);
       }
-      return availableTiles;
-    };
-
-    const botPlay = () => {
-      const availableTiles = getAvailableTiles();
-      const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-      if (botChoice === null) return;
-      isBotInteractionAllowed = true;
-      tilesGroup.children.entries[botChoice].emit("pointerdown");
-      isBotInteractionAllowed = false;
-      botClicked = true;
-    };
-
-    const nonPlay = () => {
-      const availableTiles = getAvailableTiles();
-      const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-      // tilesGroup.children.entries[botChoice].emit("pointerdown");
-    };
-
-    if (isRedBot && currentPlayer === "red" && !botClicked) {
-      isPlayerInteractionAllowed = false;
-      this.time.delayedCall(1000, () => {
-        botPlay();
-        isPlayerInteractionAllowed = true;
-      });
     }
+    return availableTiles;
+  };
+  const botPlay = () => {
+    const availableTiles = getAvailableTiles();
+    const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+    if (botChoice === null) return;
+    isBotInteractionAllowed = true;
+    this.registry.get("playerRedClickedPos").push(botChoice);
+    if (this.registry.get("playerBlueClickedPos").length >= 5) {
+      totalClicked = 2;
+      if (totalClicked == clickLimit) {
+        tilesGroup.children.iterate((tile) => {
+          tile.disableInteractive();
+        });
+
+        const allRevealedPos = [
+          ...this.registry.get("playerRedClickedPos"),
+          ...this.registry.get("playerBlueClickedPos"),
+        ];
+        const isRedLocked = isLockedFunc(
+          this.registry.get("playerRedClickedPos").slice(-1),
+          allRevealedPos
+        );
+        const isBlueLocked = isLockedFunc(
+          this.registry.get("playerBlueClickedPos").slice(-1),
+          allRevealedPos
+        );
+
+        // if (isRedLocked || isBlueLocked) {
+        //   this.time.delayedCall(2000, () => {
+        //     stateText.setText("Ending...");
+        //     this.registry.set("currentRound", 5);
+        //     this.scene.launch("GridLocked");
+        //   });
+        // } else {
+        this.time.delayedCall(2000, () => {
+          socket.off("update_game_state");
+          stateText.setText("Ending...");
+          this.registry.set("currentRound", 5);
+          if (
+            this.registry.get("playerRedScore") >
+            this.registry.get("playerBlueScore")
+          ) {
+            console.log(
+              "Red player has a higher score:",
+              this.registry.get("playerRedScore")
+            );
+            this.scene.launch("Defeat");
+          } else if (
+            this.registry.get("playerRedScore") <
+            this.registry.get("playerBlueScore")
+          ) {
+            console.log(
+              "Blue player has a higher score:",
+              this.registry.get("playerBlueScore")
+            );
+            this.scene.launch("Victory");
+          } else {
+            console.log(
+              "Both players have the same score:",
+              this.registry.get("playerRedScore")
+            );
+
+            this.scene.launch("RoundLoading");
+          }
+        });
+      }
+    } else totalClicked++;
+    let currentScore = this.registry.get("playerRedScore");
+    this.registry.set(
+      "playerRedScore",
+      currentScore + this.registry.get("gridValue")[botChoice]
+    );
+    player2Score.setText(this.registry.get("playerRedScore") + " points");
+    isBotInteractionAllowed = false;
+    botClicked = true;
+
+    currentPlayer = "blue";
+    updateTiles();
+  };
+
+  if (isRedBot && currentPlayer === "red" && !botClicked) {
+    isPlayerInteractionAllowed = false;
+    this.time.delayedCall(1000, () => {
+      botPlay();
+      isPlayerInteractionAllowed = true;
+    });
+  }
+
+  const nonPlay = () => {
+    const availableTiles = getAvailableTiles();
+    const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+    this.registry
+      .get(
+        currentPlayer === "red"
+          ? "playerRedClickedPos"
+          : "playerBlueClickedPos"
+      )
+      .push(botChoice);
+    currentPlayer = currentPlayer === "red" ? "blue" : "red";
+    updateTiles();
+  };
 
     const initialTileRender = () => {
       let tileIndex = 0;
@@ -465,6 +541,18 @@ const Round5 = {
               })(tileIndex)
             );
           }
+
+          else if (isRedBot && currentPlayer == "blue") {
+            tile.on(
+              "pointerdown",
+              ((index) => {
+                return () => {
+                  handleClickTile(index, x, y);
+                };
+              })(tileIndex)
+            );
+          }
+
           tileIndex++;
         }
       }
@@ -715,9 +803,9 @@ const Round5 = {
         );
 
         if (currentPlayer === "red") {
-          player2Score.setText(this.registry.get("playerRedScore") + "points");
+          player2Score.setText(this.registry.get("playerRedScore") + " points");
         } else {
-          player1Score.setText(this.registry.get("playerBlueScore") + "points");
+          player1Score.setText(this.registry.get("playerBlueScore") + " points");
         }
 
         if (index === this.registry.get("mysteryPos")) {
@@ -865,6 +953,72 @@ const Round5 = {
               : this.registry.get("playerRedScore"),
           totalClicked: totalClicked,
         });
+
+
+
+
+        if (isRedBot) {
+          if (totalClicked == clickLimit) {
+            tilesGroup.children.iterate((tile) => {
+              tile.disableInteractive();
+            });
+    
+            const allRevealedPos = [
+              ...this.registry.get("playerRedClickedPos"),
+              ...this.registry.get("playerBlueClickedPos"),
+            ];
+            const isRedLocked = isLockedFunc(
+              this.registry.get("playerRedClickedPos").slice(-1),
+              allRevealedPos
+            );
+            const isBlueLocked = isLockedFunc(
+              this.registry.get("playerBlueClickedPos").slice(-1),
+              allRevealedPos
+            );
+    
+            // if (isRedLocked || isBlueLocked) {
+            //   this.time.delayedCall(2000, () => {
+            //     stateText.setText("Ending...");
+            //     this.registry.set("currentRound", 5);
+            //     this.scene.launch("GridLocked");
+            //   });
+            // } else {
+            this.time.delayedCall(2000, () => {
+              socket.off("update_game_state");
+              stateText.setText("Ending...");
+              this.registry.set("currentRound", 5);
+              if (
+                this.registry.get("playerRedScore") >
+                this.registry.get("playerBlueScore")
+              ) {
+                console.log(
+                  "Red player has a higher score:",
+                  this.registry.get("playerRedScore")
+                );
+                this.scene.launch("Defeat");
+              } else if (
+                this.registry.get("playerRedScore") <
+                this.registry.get("playerBlueScore")
+              ) {
+                console.log(
+                  "Blue player has a higher score:",
+                  this.registry.get("playerBlueScore")
+                );
+                this.scene.launch("Victory");
+              } else {
+                console.log(
+                  "Both players have the same score:",
+                  this.registry.get("playerRedScore")
+                );
+    
+                this.scene.launch("RoundLoading");
+              }
+            });
+          }
+        }
+
+
+
       } else {
         console.log("Invalid move");
       }

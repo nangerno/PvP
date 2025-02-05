@@ -254,15 +254,60 @@ const Round4 = {
       }
       return availableTiles;
     };
-
     const botPlay = () => {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       if (botChoice === null) return;
       isBotInteractionAllowed = true;
-      tilesGroup.children.entries[botChoice].emit("pointerdown");
+      this.registry.get("playerRedClickedPos").push(botChoice);
+      if (this.registry.get("playerBlueClickedPos").length >= 4) {
+        totalClicked = 2;
+        if (totalClicked == clickLimit) {
+          tilesGroup.children.iterate((tile) => {
+            tile.disableInteractive();
+          });
+
+          const allRevealedPos = [
+            ...this.registry.get("playerRedClickedPos"),
+            ...this.registry.get("playerBlueClickedPos"),
+          ];
+          const isRedLocked = isLockedFunc(
+            this.registry.get("playerRedClickedPos").slice(-1),
+            allRevealedPos
+          );
+          const isBlueLocked = isLockedFunc(
+            this.registry.get("playerBlueClickedPos").slice(-1),
+            allRevealedPos
+          );
+
+          if (isRedLocked || isBlueLocked) {
+            this.time.delayedCall(2000, () => {
+              socket.off("update_game_state");
+              stateText.setText("Ending...");
+              this.registry.set("currentRound", 4);
+              this.scene.launch("GridLocked");
+            });
+          } else {
+            this.time.delayedCall(2000, () => {
+              socket.off("update_game_state");
+              stateText.setText("Ending...");
+              this.registry.set("currentRound", 4);
+              this.scene.launch("RoundLoading");
+            });
+          }
+        }
+      } else totalClicked++;
+      let currentScore = this.registry.get("playerRedScore");
+      this.registry.set(
+        "playerRedScore",
+        currentScore + this.registry.get("gridValue")[botChoice]
+      );
+      player2Score.setText(this.registry.get("playerRedScore") + " points");
       isBotInteractionAllowed = false;
       botClicked = true;
+
+      currentPlayer = "blue";
+      updateTiles();
     };
 
     if (isRedBot && currentPlayer === "red" && !botClicked) {
@@ -276,7 +321,15 @@ const Round4 = {
     const nonPlay = () => {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-      // tilesGroup.children.entries[botChoice].emit("pointerdown");
+      this.registry
+        .get(
+          currentPlayer === "red"
+            ? "playerRedClickedPos"
+            : "playerBlueClickedPos"
+        )
+        .push(botChoice);
+      currentPlayer = currentPlayer === "red" ? "blue" : "red";
+      updateTiles();
     };
 
     const initialTileRender = () => {
@@ -459,6 +512,15 @@ const Round4 = {
                 };
               })(tileIndex)
             );
+          } else if (isRedBot && currentPlayer == "blue") {
+            tile.on(
+              "pointerdown",
+              ((index) => {
+                return () => {
+                  handleClickTile(index, x, y);
+                };
+              })(tileIndex)
+            );
           }
 
           tileIndex++;
@@ -467,6 +529,7 @@ const Round4 = {
     };
 
     initialTileRender();
+
     const updateTiles = () => {
       let tileIndex = 0;
       for (let row = 0; row < gridSize; row++) {
@@ -703,9 +766,11 @@ const Round4 = {
         );
 
         if (currentPlayer === "red") {
-          player2Score.setText(this.registry.get("playerRedScore") + "points");
+          player2Score.setText(this.registry.get("playerRedScore") + " points");
         } else {
-          player1Score.setText(this.registry.get("playerBlueScore") + "points");
+          player1Score.setText(
+            this.registry.get("playerBlueScore") + " points"
+          );
         }
 
         // Update the tile and move the player
@@ -855,6 +920,43 @@ const Round4 = {
               : this.registry.get("playerRedScore"),
           totalClicked: totalClicked,
         });
+
+        if (isRedBot) {
+          if (totalClicked == clickLimit) {
+            tilesGroup.children.iterate((tile) => {
+              tile.disableInteractive();
+            });
+
+            const allRevealedPos = [
+              ...this.registry.get("playerRedClickedPos"),
+              ...this.registry.get("playerBlueClickedPos"),
+            ];
+            const isRedLocked = isLockedFunc(
+              this.registry.get("playerRedClickedPos").slice(-1),
+              allRevealedPos
+            );
+            const isBlueLocked = isLockedFunc(
+              this.registry.get("playerBlueClickedPos").slice(-1),
+              allRevealedPos
+            );
+
+            if (isRedLocked || isBlueLocked) {
+              this.time.delayedCall(2000, () => {
+                socket.off("update_game_state");
+                stateText.setText("Ending...");
+                this.registry.set("currentRound", 4);
+                this.scene.launch("GridLocked");
+              });
+            } else {
+              this.time.delayedCall(2000, () => {
+                socket.off("update_game_state");
+                stateText.setText("Ending...");
+                this.registry.set("currentRound", 4);
+                this.scene.launch("RoundLoading");
+              });
+            }
+          }
+        }
       } else {
         console.log("Invalid move");
       }
