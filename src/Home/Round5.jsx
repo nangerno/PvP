@@ -976,44 +976,45 @@ const Round5 = {
               allRevealedPos
             );
     
-            // if (isRedLocked || isBlueLocked) {
-            //   this.time.delayedCall(2000, () => {
-            //     stateText.setText("Ending...");
-            //     this.registry.set("currentRound", 5);
-            //     this.scene.launch("GridLocked");
-            //   });
-            // } else {
-            this.time.delayedCall(2000, () => {
-              socket.off("update_game_state");
-              stateText.setText("Ending...");
-              this.registry.set("currentRound", 5);
-              if (
-                this.registry.get("playerRedScore") >
-                this.registry.get("playerBlueScore")
-              ) {
-                console.log(
-                  "Red player has a higher score:",
-                  this.registry.get("playerRedScore")
-                );
-                this.scene.launch("Defeat");
-              } else if (
-                this.registry.get("playerRedScore") <
-                this.registry.get("playerBlueScore")
-              ) {
-                console.log(
-                  "Blue player has a higher score:",
-                  this.registry.get("playerBlueScore")
-                );
-                this.scene.launch("Victory");
-              } else {
-                console.log(
-                  "Both players have the same score:",
-                  this.registry.get("playerRedScore")
-                );
-    
-                this.scene.launch("RoundLoading");
-              }
-            });
+            if (isRedLocked || isBlueLocked) {
+              this.time.delayedCall(2000, () => {
+                stateText.setText("Ending...");
+                this.registry.set("currentRound", 5);
+                this.scene.launch("GridLocked");
+              });
+            } else {
+                this.time.delayedCall(2000, () => {
+                  socket.off("update_game_state");
+                  stateText.setText("Ending...");
+                  this.registry.set("currentRound", 5);
+                  if (
+                    this.registry.get("playerRedScore") >
+                    this.registry.get("playerBlueScore")
+                  ) {
+                    console.log(
+                      "Red player has a higher score:",
+                      this.registry.get("playerRedScore")
+                    );
+                    this.scene.launch("Defeat");
+                  } else if (
+                    this.registry.get("playerRedScore") <
+                    this.registry.get("playerBlueScore")
+                  ) {
+                    console.log(
+                      "Blue player has a higher score:",
+                      this.registry.get("playerBlueScore")
+                    );
+                    this.scene.launch("Victory");
+                  } else {
+                    console.log(
+                      "Both players have the same score:",
+                      this.registry.get("playerRedScore")
+                    );
+        
+                    this.scene.launch("RoundLoading");
+                  }
+                });
+            }
           }
         }
 

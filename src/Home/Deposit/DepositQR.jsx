@@ -2,31 +2,8 @@ const DepositQR = {
     key: "DepositQR",
     preload: function () {
       const assets = [
-        "bg",
-        "card",
-        "menu",
-        "menu1",
-        "menu2",
-        "menu3",
-        "menu4",
-        "menu5",
-        "highlighted1",
-        "match-bg",
-        "logo-background",
-        "logo",
-        "progressbar",
-        "confirmbutton",
-        "player1",
-        "depositLogo",
-        "copyIcon",
-        "depositCardHeader",
-        "depositCardBg",
-        "depositCardLogo",
-        "depositButton",
-        "depositTabs",
-        "depositQR",
-        "ArrowClockwise",
         "arrowleft",
+        "depositQR",
         "blueButtonBg",
         "whiteButtonBg",
       ];
@@ -50,8 +27,7 @@ const DepositQR = {
       }).setOrigin(0.5, 0.5);
       downloadQRButton.setInteractive();
       downloadQRButton.on("pointerdown", () => {
-        this.scene.stop("DepositQR");
-        this.scene.launch("DepositedCard");
+        
       });
       const copyAddressButton = this.add.image(280, 540, "whiteButtonBg");
       this.add.text(280, 540, "Copy address", {
@@ -62,8 +38,7 @@ const DepositQR = {
       }).setOrigin(0.5, 0.5);
       copyAddressButton.setInteractive();
       copyAddressButton.on("pointerdown", () => {
-        this.scene.stop("DepositQR");
-        this.scene.launch("DepositedCard");
+
       });
     },
   };

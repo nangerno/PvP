@@ -421,8 +421,8 @@ const Round4 = {
                 tileIndex === this.registry.get("trapPos")
                   ? this.registry.get("trapValue")
                   : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
+                    ? this.registry.get("trapValue2")
+                    : this.registry.get("gridValue")[tileIndex],
                 {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -445,8 +445,8 @@ const Round4 = {
                 tileIndex === this.registry.get("trapPos")
                   ? this.registry.get("trapValue")
                   : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
+                    ? this.registry.get("trapValue2")
+                    : this.registry.get("gridValue")[tileIndex],
                 {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -619,8 +619,8 @@ const Round4 = {
                 tileIndex === this.registry.get("trapPos")
                   ? this.registry.get("trapValue")
                   : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
+                    ? this.registry.get("trapValue2")
+                    : this.registry.get("gridValue")[tileIndex],
                 {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -643,8 +643,8 @@ const Round4 = {
                 tileIndex === this.registry.get("trapPos")
                   ? this.registry.get("trapValue")
                   : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
+                    ? this.registry.get("trapValue2")
+                    : this.registry.get("gridValue")[tileIndex],
                 {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -740,8 +740,8 @@ const Round4 = {
             ? this.registry.get("playerBlueClickedPos").slice(-1)[0]
             : undefined
           : this.registry.get("playerRedClickedPos").length > 0
-          ? this.registry.get("playerRedClickedPos").slice(-1)[0]
-          : undefined;
+            ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+            : undefined;
 
       const isAdjacent = (lastPos, newPos) => {
         const lastRow = Math.floor(lastPos / gridSize);
@@ -790,13 +790,13 @@ const Round4 = {
             .setOrigin(0.5, 0.5);
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
-                ...(this.registry.get("playerBlueClickedPos") || []),
-                index,
-              ])
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
             : this.registry.set("playerRedClickedPos", [
-                ...(this.registry.get("playerRedClickedPos") || []),
-                index,
-              ]);
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
         } else if (this.registry.get("revealedPos").includes(index)) {
           console.log("Revealed tile clicked!");
           this.add
@@ -813,13 +813,13 @@ const Round4 = {
             .setOrigin(0.5, 0.5);
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
-                ...(this.registry.get("playerBlueClickedPos") || []),
-                index,
-              ])
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
             : this.registry.set("playerRedClickedPos", [
-                ...(this.registry.get("playerRedClickedPos") || []),
-                index,
-              ]);
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
         } else if (index === this.registry.get("trapPos")) {
           console.log("Clicked trap tile");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
@@ -839,13 +839,13 @@ const Round4 = {
           });
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
-                ...(this.registry.get("playerBlueClickedPos") || []),
-                index,
-              ])
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
             : this.registry.set("playerRedClickedPos", [
-                ...(this.registry.get("playerRedClickedPos") || []),
-                index,
-              ]);
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
         } else {
           console.log("Unrevealed tile clicked!");
           this.add
@@ -862,13 +862,13 @@ const Round4 = {
             .setOrigin(0.5, 0.5);
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
-                ...(this.registry.get("playerBlueClickedPos") || []),
-                index,
-              ])
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
             : this.registry.set("playerRedClickedPos", [
-                ...(this.registry.get("playerRedClickedPos") || []),
-                index,
-              ]);
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
         }
 
         turnText.setText(
