@@ -25,7 +25,7 @@ const TxCard = {
       .setOrigin(0.5, 0.5);
       this.add.image(200, 550, "TxTabs");
       const TxList = ["Deposits", "Withdrawals", "Battles"];
-      const xStart = 85
+      const xStart = 85;
       let currentActiveText = null;
 
       TxList.forEach((value, index) => {
