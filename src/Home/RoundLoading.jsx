@@ -20,6 +20,7 @@ const RoundLoading = {
     });
     this.load.image("player1", "player1.png");
   },
+  
   create: function () {
     this.anims.create({
       key: "roundLoadingAnim",
