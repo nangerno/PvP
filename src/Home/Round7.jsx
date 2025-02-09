@@ -1111,7 +1111,6 @@ const Round7 = {
             ]);
         }
 
-
         else if (index === this.registry.get("round5RewardPos")) {
           console.log("round2Reward tile clicked");
           this.add
@@ -1146,7 +1145,6 @@ const Round7 = {
         }
 
         else {
-          console.log("Unrevealed tile clicked!");
           this.add
             .image(x, y, currentPlayer === "red" ? "red" : "blue")
             .setDisplaySize(tileSize, tileSize);
@@ -1170,9 +1168,7 @@ const Round7 = {
             ]);
         }
 
-        
         // Toggle the player and update the UI
-
         turnText.setText(
           currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
         );

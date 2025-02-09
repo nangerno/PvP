@@ -50,15 +50,7 @@ const Defeat = {
     const rematchButton = this.add.image(100, 470, "rematch");
     rematchButton.setInteractive();
     rematchButton.on("pointerdown", () => {
-      this.scene.stop("PlaceWager");
-      this.scene.stop("AcceptWager");
-      this.scene.stop("WaitingRoomCard");
-      this.scene.stop("DepositCard");
-      this.scene.stop("DepositedCard");
-      this.scene.stop("DepositQR");
-      this.scene.stop("Deposit");
       this.scene.stop("BattleFooter");
-      this.scene.stop("MatchingFound");
       this.scene.stop(`Round${this.registry.get('currentRound')}`);
       this.scene.start("Matching");
     });
@@ -66,15 +58,7 @@ const Defeat = {
     nextMatchButton.setInteractive();
     nextMatchButton.on("pointerdown", () => {
       this.scene.stop(`Round${this.registry.get('currentRound')}`);
-      this.scene.stop("PlaceWager");
-      this.scene.stop("AcceptWager");
-      this.scene.stop("WaitingRoomCard");
-      this.scene.stop("DepositCard");
-      this.scene.stop("DepositedCard");
-      this.scene.stop("DepositQR");
-      this.scene.stop("Deposit");
       this.scene.stop("BattleFooter");
-      this.scene.stop("MatchingFound");
       this.scene.start("Matching");
     });
     this.time.delayedCall(2000, () => {
