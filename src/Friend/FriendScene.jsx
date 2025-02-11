@@ -50,8 +50,8 @@ const FriendScene = {
     this.scene.launch('FriendSceneBg');  
     this.scene.launch("ReferralCard");
 
-    const minScrollY = -200;
-    const maxScrollY = 200;
+    const minScrollY = -100;
+    const maxScrollY = 120;
 
     this.input.on("wheel", (pointer, gameObjects, deltaX, deltaY, deltaZ) => {
       

@@ -86,7 +86,7 @@ const ProfileScene = {
     this.scene.launch("TxCard");
 
 
-    const minScrollY = -200;
+    const minScrollY = -30;
     const maxScrollY = 200;
 
     this.input.on("wheel", (pointer, gameObjects, deltaX, deltaY, deltaZ) => {

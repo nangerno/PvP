@@ -107,39 +107,15 @@ const StartGame = {
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-
-      let counter = 20;
-      const counterText = this.add
-        .text(200, 160, `${counter}`, {
+        
+      this.add
+        .text(200, 160, 20, {
           fontSize: "32px",
           fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-
-      let gameStarted = false;
-
-      this.time.addEvent({
-        delay: 1000,
-        callback: () => {
-          if (counter > 0) {
-            counter--;
-            counterText.setText(`${counter}`);
-          } else if (!gameStarted) {
-            gameStarted = true;
-            this.add
-              .text(200, 210, "Game start!", {
-                fontSize: "24px",
-                fontFamily: "Space Grotesk",
-                color: "#ffffff",
-                align: "center",
-              })
-              .setOrigin(0.5, 0.5);
-          }
-        },
-        loop: true,
-      });
 
       this.scene.launch("BattleFooter");
 
