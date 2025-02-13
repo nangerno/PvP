@@ -125,8 +125,8 @@ const Round2 = {
 
       console.log(">>>", this.registry.get("round2RewardPos"));
       let currentPlayer = this.game.config.firstPlayer;
-    let point1 = this.registry.get("playerRedScore");
-    let point2 = this.registry.get("playerBlueScore");
+    let point1 = this.registry.get("playerBlueScore");
+    let point2 = this.registry.get("playerRedScore");
     const Bg = this.add.image(
       200,
       400,
@@ -246,13 +246,6 @@ const Round2 = {
       loop: true,
     });
 
-    const BattleFooter = this.add.image(
-      200,
-      this.cameras.main.height - 60,
-      "battlebanner"
-    );
-    BattleFooter.setDisplaySize(this.cameras.main.width, 120);
-
     const tileSize = 60;
     const gridSize = 4;
     const startX = 92.5;
@@ -332,6 +325,7 @@ const Round2 = {
       return availableTiles;
     };
     const botPlay = () => {
+      
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       if (botChoice === null) return;
@@ -382,6 +376,12 @@ const Round2 = {
       botClicked = true;
 
       currentPlayer = 'blue';
+      turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
+      caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+      caretArrow.setTexture(
+        currentPlayer === "red" ? "caretright" : "caretleft"
+      );
+      Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
       updateTiles();
     };
 
@@ -1142,6 +1142,8 @@ const Round2 = {
         );
 
         if (isRedLocked || isBlueLocked) {
+          if(isRedLocked) this.registry.set("isRedLocked", true);
+          if(isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             stateText.setText("Ending...");
             this.registry.set("currentRound", 2);
@@ -1242,6 +1244,8 @@ const Round2 = {
         );
 
         if (isRedLocked || isBlueLocked) {
+          if(isRedLocked) this.registry.set("isRedLocked", true);
+          if(isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             socket.off("update_game_state");
             stateText.setText("Ending...");

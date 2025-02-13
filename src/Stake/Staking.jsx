@@ -4,39 +4,6 @@ const Staking = {
   key: "Staking",
   preload: function () {
     const assets = [
-      "bg",
-      "card",
-      "menu",
-      "menu1",
-      "menu2",
-      "menu3",
-      "menu4",
-      "menu5",
-      "highlighted1",
-      "highlighted2",
-      "highlighted3",
-      "match-bg",
-      "logo-background",
-      "logo",
-      "progressbar",
-      "confirmbutton",
-      "player1",
-      "depositLogo",
-      "copyIcon",
-      "depositCardHeader",
-      "depositCardBg",
-      "depositCardLogo",
-      "depositButton",
-      "depositTabs",
-      "depositQR",
-      "ArrowClockwise",
-      "blueButtonBg",
-      "whiteButtonBg",
-      "StakeBg",
-      "databg",
-      "leaderBoardIcon",
-      "filterIcon",
-      "moreIcon",
       "question",
       "stakingCard",
       "StakingCardBg",
@@ -134,13 +101,12 @@ const Staking = {
       .setOrigin(0.5, 0.5);
 
     const percentItem = ["25%", "50%", "75%", "Max"];
-    const xStart = 100;
+    const xCordList = [95, 165, 235, 305];
     const yStart = 340;
-    const xOffset = 60;
 
     const textObjects = percentItem.map((value, index) => {
       const textObject = this.add
-        .text(xStart + index * xOffset, yStart, value, {
+        .text(xCordList[index], yStart, value, {
           fontSize: "21px",
           fontFamily: "Space Grotesk",
           align: "center",
@@ -188,14 +154,12 @@ const Staking = {
 
     this.add.image(200, 455, "Tabs");
 
-    const fadersImage = this.add.image(310, 455, "Faders");
+    const fadersImage = this.add.image(330, 455, "Faders");
     const durationItem = ["1w", "1m", "3m", "6m", "1y", ""];
-    const xStart1 = 85;
     const yStart1 = 455;
-    const xOffset1 = 45;
 
     const highlightedFadersImg = this.add
-      .image(310, 455, "highlightedFaders")
+      .image(330, 455, "highlightedFaders")
       .setVisible(false);
 
     const durationBg = this.add
@@ -210,13 +174,13 @@ const Staking = {
       })
       .setOrigin(0.5, 0.5)
       .setVisible(false);
-
+    const xCord = [80, 130, 185, 240, 285, 330]
     const textObjects1 = durationItem.map((value, index) => {
       let textObject;
 
       if (value !== "") {
         textObject = this.add
-          .text(xStart1 + index * xOffset1, yStart1, value, {
+          .text(xCord[index], yStart1, value, {
             fontSize: "24px",
             fontFamily: "Space Grotesk",
             align: "center",
@@ -226,7 +190,7 @@ const Staking = {
           .setInteractive();
       } else {
         textObject = this.add
-          .rectangle(xStart1 + index * xOffset1, yStart1, 40, 30, 0x000000, 0) // Invisible rectangle
+          .rectangle(xCord[5], yStart1, 40, 30, 0x000000, 0)
           .setOrigin(0.5, 0.5)
           .setInteractive();
       }

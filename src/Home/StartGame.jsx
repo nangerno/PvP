@@ -398,6 +398,11 @@ const StartGame = {
         });
       });
     };
+
+    this.registry.set("isRedLocked", false);
+    this.registry.set("isBlueLocked", false);
+
+
     if(this.registry.get("isRedBot")) startGame();
   },
 
