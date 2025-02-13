@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/gridlock(.*)",
-      "destination": "https://pvp-tg-game.vercel.app$1"
-    }
-  ]
-}
