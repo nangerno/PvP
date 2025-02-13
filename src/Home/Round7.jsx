@@ -940,6 +940,7 @@ const Round7 = {
 
         // Update the tile and move the player
         if (index === this.registry.get("mysteryPos")) {
+          turnText.setText("Mystery tile clicked!");
           console.log("Mystery tile clicked!");
           this.add
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
@@ -1000,6 +1001,7 @@ const Round7 = {
         }
 
         else if (index === this.registry.get("trapPos")) {
+          turnText.setText("Trap tile clicked!");
           console.log("Clicked trap tile");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
           this.time.delayedCall(500, () => {
@@ -1039,6 +1041,7 @@ const Round7 = {
 
 
         else if (index === this.registry.get("trapPos2")) {
+          turnText.setText("Trap tile clicked!");
           console.log("Clicked trap tile2");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
           this.time.delayedCall(500, () => {
@@ -1078,6 +1081,7 @@ const Round7 = {
         }
 
         else if (index === this.registry.get("round2RewardPos")) {
+          turnText.setText("Reward tile clicked!");
           console.log("round2Reward tile clicked");
           this.add
             .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
@@ -1111,7 +1115,8 @@ const Round7 = {
         }
 
         else if (index === this.registry.get("round5RewardPos")) {
-          console.log("round2Reward tile clicked");
+          turnText.setText("Reward tile clicked!");
+          console.log("round5Reward tile clicked");
           this.add
             .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
             .setDisplaySize(tileSize, tileSize);
@@ -1168,9 +1173,9 @@ const Round7 = {
         }
 
         // Toggle the player and update the UI
-        turnText.setText(
-          currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
-        );
+        // turnText.setText(
+        //   currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
+        // );
         caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
         caretArrow.setTexture(
           currentPlayer === "blue" ? "caretleft" : "caretright"

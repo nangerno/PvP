@@ -649,6 +649,7 @@ const Round1 = {
         }
 
         if (index === this.registry.get("mysteryPos")) {
+          turnText.setText("Mystery tile clicked!");
           console.log("Mystery tile clicked!");
           this.add
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
@@ -705,6 +706,7 @@ const Round1 = {
               index,
             ]);
         } else if (index === this.registry.get("trapPos")) {
+          turnText.setText("Trap tile clicked!");
           console.log("Clicked trap tile");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
           this.time.delayedCall(500, () => {
@@ -741,6 +743,7 @@ const Round1 = {
               index,
             ]);
         } else if (index === this.registry.get("trapPos2")) {
+          turnText.setText("Trap tile clicked!");
           console.log("Clicked trap tile2");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
           this.time.delayedCall(500, () => {
@@ -803,9 +806,13 @@ const Round1 = {
             ]);
         }
 
-        turnText.setText(
-          currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
-        );
+
+
+        // this.time.delayedCall(1000, () => {
+        //   turnText.setText(
+        //     currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
+        //   );
+        // });
         caretArrow.setPosition(currentPlayer === "blue" ? 230 : 170, 140);
         caretArrow.setTexture(
           currentPlayer === "blue" ? "caretright" : "caretleft"
