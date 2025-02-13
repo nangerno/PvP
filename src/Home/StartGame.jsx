@@ -42,10 +42,6 @@ const StartGame = {
       this.registry.set("trapPos2", data.pre_data.trapPos2);
       this.registry.set("trapValue", data.pre_data.trapValue);
       this.registry.set("trapValue2", data.pre_data.trapValue2);
-      this.registry.set("round2RewardPos", data.pre_data.round2RewardPos);
-      this.registry.set("round2RewardValue", data.pre_data.round2RewardValue);
-      this.registry.set("round5RewardPos", data.pre_data.round5RewardPos);
-      this.registry.set("round5RewardValue", data.pre_data.round5RewardValue);
       this.registry.set("revealedPos", data.pre_data.revealedPositions);
       this.registry.set("gridValue", data.pre_data.gridValue);
       this.registry.set(
@@ -111,39 +107,15 @@ const StartGame = {
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-
-      let counter = 20;
-      const counterText = this.add
-        .text(200, 160, `${counter}`, {
+        
+      this.add
+        .text(200, 160, 20, {
           fontSize: "32px",
           fontFamily: "Space Grotesk",
           color: "#ffffff",
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-
-      let gameStarted = false;
-
-      this.time.addEvent({
-        delay: 1000,
-        callback: () => {
-          if (counter > 0) {
-            counter--;
-            counterText.setText(`${counter}`);
-          } else if (!gameStarted) {
-            gameStarted = true;
-            this.add
-              .text(200, 210, "Game start!", {
-                fontSize: "24px",
-                fontFamily: "Space Grotesk",
-                color: "#ffffff",
-                align: "center",
-              })
-              .setOrigin(0.5, 0.5);
-          }
-        },
-        loop: true,
-      });
 
       this.scene.launch("BattleFooter");
 
@@ -164,8 +136,6 @@ const StartGame = {
         );
         this.registry.set("gridValue", gridValue);
         let trapPos, trapPos2;
-        let round2RewardPos;
-        let round5RewardPos;
         this.registry.set("playerRedClickedPos", []);
         this.registry.set("playerBlueClickedPos", []);
         let isHeads = Math.random() > 0.5;
@@ -251,8 +221,6 @@ const StartGame = {
           this.registry.get("revealedPos").includes(mysteryTilePos) ||
           this.registry.get("playerBlueClickedPos").includes(mysteryTilePos) ||
           this.registry.get("playerRedClickedPos").includes(mysteryTilePos) ||
-          this.registry.get("round2RewardPos") === mysteryTilePos ||
-          this.registry.get("round5RewardPos") === mysteryTilePos ||
           this.registry.get("trapPos") === mysteryTilePos ||
           this.registry.get("trapPos2") === mysteryTilePos
         );
@@ -265,8 +233,6 @@ const StartGame = {
           this.registry.get("playerBlueClickedPos").includes(trapPos) ||
           this.registry.get("playerRedClickedPos").includes(trapPos) ||
           this.registry.get("mysteryPos") === trapPos ||
-          this.registry.get("round2RewardPos") === trapPos ||
-          this.registry.get("round5RewardPos") === trapPos ||
           this.registry.get("trapPos2") === trapPos
         );
         this.registry.set("trapPos", trapPos);
@@ -279,57 +245,16 @@ const StartGame = {
           this.registry.get("playerBlueClickedPos").includes(trapPos2) ||
           this.registry.get("playerRedClickedPos").includes(trapPos2) ||
           this.registry.get("mysteryPos") === trapPos2 ||
-          this.registry.get("round2RewardPos") === trapPos2 ||
-          this.registry.get("round5RewardPos") === trapPos2 ||
           this.registry.get("trapPos") === trapPos2
         );
         this.registry.set("trapPos2", trapPos2);
 
-        do {
-          round2RewardPos = getRandomPosition(0, 15);
-        } while (
-          this.registry.get("revealedPos").includes(round2RewardPos) ||
-          this.registry.get("playerBlueClickedPos").includes(round2RewardPos) ||
-          this.registry.get("playerRedClickedPos").includes(round2RewardPos) ||
-          this.registry.get("mysteryPos") === round2RewardPos ||
-          this.registry.get("round5RewardPos") === round2RewardPos ||
-          this.registry.get("trapPos") === round2RewardPos ||
-          this.registry.get("trapPos2") === round2RewardPos
-        );
-        this.registry.set("round2RewardPos", round2RewardPos);
-
-        do {
-          round5RewardPos = getRandomPosition(0, 15);
-        } while (
-          this.registry.get("revealedPos").includes(round5RewardPos) ||
-          this.registry.get("playerBlueClickedPos").includes(round5RewardPos) ||
-          this.registry.get("playerRedClickedPos").includes(round5RewardPos) ||
-          this.registry.get("mysteryPos") === round5RewardPos ||
-          this.registry.get("round2RewardPos") === round5RewardPos ||
-          this.registry.get("trapPos") === round5RewardPos ||
-          this.registry.get("trapPos2") === round5RewardPos
-        );
-        this.registry.set("round5RewardPos", round5RewardPos);
-
-        let round2RewardValue = getFinalValue(getRandomRewardValue());
-        let round5RewardValue = getRandomRewardValue();
         let mysteryValue = getFinalValue(getRandomMysteryValue());
-        // 2 traps for round 1
         let trapValue = getFinalValue(getRandomTrapValue());
         let trapValue2 = getFinalValue(getRandomTrapValue());
-        // 1 reward tile for round 2
-        this.registry.set("round2RewardValue", round2RewardValue);
-        // 1 reward tile for round 5
-        this.registry.set("round5RewardValue", round5RewardValue);
         this.registry.set("mysteryValue", mysteryValue);
-        // 2 traps for round 1
         this.registry.set("trapValue", trapValue);
         this.registry.set("trapValue2", trapValue2);
-
-        console.log("==>trapPos", trapPos);
-        console.log("==>trapPos2", trapPos2);
-        console.log("==>round2RewardPos", round2RewardPos);
-        console.log("==>round5RewardPos", round5RewardPos);
       }
 
       for (let row = 0; row < gridSize; row++) {
@@ -473,6 +398,11 @@ const StartGame = {
         });
       });
     };
+
+    this.registry.set("isRedLocked", false);
+    this.registry.set("isBlueLocked", false);
+
+
     if(this.registry.get("isRedBot")) startGame();
   },
 

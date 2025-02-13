@@ -50,12 +50,17 @@ const FriendScene = {
     this.scene.launch('FriendSceneBg');  
     this.scene.launch("ReferralCard");
 
-    const referralScene = this.scene.get("ExpandedCard");
-    const referralCamera = referralScene.cameras.main;
-    const minScrollY = -200;
-    const maxScrollY = 200;
+    const minScrollY = -100;
+    const maxScrollY = 120;
 
     this.input.on("wheel", (pointer, gameObjects, deltaX, deltaY, deltaZ) => {
+      
+      const referralScene = this.scene.get("ExpandedCard");
+      if(!referralScene) return;
+
+      const referralCamera = referralScene.cameras.main;
+      if(!referralCamera) return;
+      
       let moveDistance = deltaY > 0 ? 50 : -50;
       let newReferralY = Phaser.Math.Clamp(
         referralCamera.scrollY + moveDistance,

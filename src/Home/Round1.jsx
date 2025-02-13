@@ -35,8 +35,8 @@ const Round1 = {
   create: function () {
     let isRedBot = this.registry.get("isRedBot");
     let currentPlayer = this.game.config.firstPlayer;
-    let point1 = this.registry.get("playerRedScore");
-    let point2 = this.registry.get("playerBlueScore");
+    let point1 = this.registry.get("playerBlueScore");
+    let point2 = this.registry.get("playerRedScore");
     const Bg = this.add.image(
       200,
       400,
@@ -151,17 +151,11 @@ const Round1 = {
         } else if (!gameStarted) {
           gameStarted = true;
           nonPlay();
+          counter = 21;
         }
       },
       loop: true,
     });
-
-    const BattleFooter = this.add.image(
-      200,
-      this.cameras.main.height - 60,
-      "battlebanner"
-    );
-    BattleFooter.setDisplaySize(this.cameras.main.width, 120);
 
     const tileSize = 60;
     const gridSize = 4;
@@ -239,6 +233,8 @@ const Round1 = {
       return availableTiles;
     };
     const botPlay = () => {
+      
+
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       if (botChoice === null) return;
@@ -288,12 +284,19 @@ const Round1 = {
       botClicked = true;
 
       currentPlayer = 'blue';
+      turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
+      caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+      caretArrow.setTexture(
+        currentPlayer === "red" ? "caretright" : "caretleft"
+      );
+      Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
+
       updateTiles();
     };
 
     if (isRedBot && currentPlayer === "red" && !botClicked) {
       isPlayerInteractionAllowed = false;
-      this.time.delayedCall(1000, () => {
+      this.time.delayedCall(2000, () => {
         botPlay();
         isPlayerInteractionAllowed = true;
       });
@@ -304,7 +307,45 @@ const Round1 = {
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
       currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
+      turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
+      caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+      caretArrow.setTexture(
+        currentPlayer === "red" ? "caretright" : "caretleft"
+      );
+      Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
       updateTiles();
+      if(this.game.config.firstPlayer == 'red') {
+        tilesGroup.children.iterate((tile) => {
+          tile.disableInteractive();
+        });
+
+        const allRevealedPos = [
+          ...this.registry.get("playerRedClickedPos"),
+          ...this.registry.get("playerBlueClickedPos"),
+        ];
+        const isRedLocked = isLockedFunc(
+          this.registry.get("playerRedClickedPos").slice(-1),
+          allRevealedPos
+        );
+        const isBlueLocked = isLockedFunc(
+          this.registry.get("playerBlueClickedPos").slice(-1),
+          allRevealedPos
+        );
+
+        if (isRedLocked || isBlueLocked) {
+          this.time.delayedCall(2000, () => {
+            stateText.setText("Ending...");
+            this.registry.set("currentRound", 1);
+            this.scene.launch("GridLocked");
+          });
+        } else {
+          this.time.delayedCall(2000, () => {
+            stateText.setText("Ending...");
+            this.registry.set("currentRound", 1);
+            this.scene.launch("RoundLoading");
+          });
+        }
+      }
     };
 
     const initialTileRender = () => {
@@ -869,6 +910,8 @@ const Round1 = {
         );
 
         if (isRedLocked || isBlueLocked) {
+          if(isRedLocked) this.registry.set("isRedLocked", true);
+          if(isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             socket.off("update_game_state");
             stateText.setText("Ending...");

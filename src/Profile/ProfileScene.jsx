@@ -85,15 +85,21 @@ const ProfileScene = {
     this.scene.launch("WalletCard");
     this.scene.launch("TxCard");
 
-    const walletScene = this.scene.get("WalletCard");
-    const referralScene = this.scene.get("TxCard");
 
-    const walletCamera = walletScene.cameras.main;
-    const referralCamera = referralScene.cameras.main;
-    const minScrollY = -200;
+    const minScrollY = 0;
     const maxScrollY = 200;
 
     this.input.on("wheel", (pointer, gameObjects, deltaX, deltaY, deltaZ) => {
+      const walletScene = this.scene.get("WalletCard");
+      const referralScene = this.scene.get("TxCard");
+      
+      if(!walletScene || !referralScene) return;
+
+      const walletCamera = walletScene.cameras.main;
+      const referralCamera = referralScene.cameras.main;
+
+      if(!walletCamera || !referralCamera) return;
+
       let moveDistance = deltaY > 0 ? 50 : -50;
       let newWalletY = Phaser.Math.Clamp(
         walletCamera.scrollY + moveDistance,

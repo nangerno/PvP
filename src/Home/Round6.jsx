@@ -43,8 +43,8 @@ const Round6 = {
   create: function () {
     let isRedBot = this.registry.get("isRedBot");
     let currentPlayer = this.game.config.firstPlayer === "red" ? "blue" : "red";
-    let point1 = this.registry.get("playerRedScore");
-    let point2 = this.registry.get("playerBlueScore");
+    let point1 = this.registry.get("playerBlueScore");
+    let point2 = this.registry.get("playerRedScore");
     const Bg = this.add.image(
       200,
       400,
@@ -163,13 +163,6 @@ const Round6 = {
       },
       loop: true,
     });
-
-    const BattleFooter = this.add.image(
-      200,
-      this.cameras.main.height - 60,
-      "battlebanner"
-    );
-    BattleFooter.setDisplaySize(this.cameras.main.width, 120);
 
     const tileSize = 60;
     const gridSize = 4;
@@ -301,6 +294,12 @@ const Round6 = {
       botClicked = true;
 
       currentPlayer = "blue";
+      turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
+      caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+      caretArrow.setTexture(
+        currentPlayer === "red" ? "caretright" : "caretleft"
+      );
+      Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
       updateTiles();
     };
 
@@ -1201,6 +1200,8 @@ const Round6 = {
         );
 
         if (isRedLocked || isBlueLocked) {
+          if(isRedLocked) this.registry.set("isRedLocked", true);
+          if(isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             stateText.setText("Ending...");
             this.registry.set("currentRound", 6);
