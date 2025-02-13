@@ -1035,6 +1035,7 @@ const Round5 = {
           }
 
           if (index === this.registry.get("mysteryPos")) {
+            turnText.setText("Mystery tile clicked!");
             console.log("Mystery tile clicked!");
             this.add
               .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
@@ -1095,6 +1096,7 @@ const Round5 = {
           }
 
           else if (index === this.registry.get("trapPos")) {
+            turnText.setText("Trap tile clicked!");
             console.log("Clicked trap tile");
             this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
             this.time.delayedCall(500, () => {
@@ -1134,6 +1136,7 @@ const Round5 = {
 
 
           else if (index === this.registry.get("trapPos2")) {
+            turnText.setText("Trap tile clicked!");
             console.log("Clicked trap tile2");
             this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
             this.time.delayedCall(500, () => {
@@ -1173,6 +1176,7 @@ const Round5 = {
           }
 
           else if (index === this.registry.get("round2RewardPos")) {
+            turnText.setText("Reward tile clicked!");
             console.log("round2Reward tile clicked");
             this.add
               .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
@@ -1207,7 +1211,8 @@ const Round5 = {
 
 
           else if (index === this.registry.get("round5RewardPos")) {
-            console.log("round2Reward tile clicked");
+            turnText.setText("Reward tile clicked!");
+            console.log("round5Reward tile clicked");
             this.add
               .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
               .setDisplaySize(tileSize, tileSize);
@@ -1264,9 +1269,9 @@ const Round5 = {
               ]);
           }
 
-          turnText.setText(
-            currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
-          );
+          // turnText.setText(
+          //   currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
+          // );
           caretArrow.setPosition(currentPlayer === "blue" ? 230 : 170, 140);
           caretArrow.setTexture(
             currentPlayer === "blue" ? "caretright" : "caretleft"

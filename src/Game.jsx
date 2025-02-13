@@ -54,7 +54,6 @@ const Game = () => {
   useEffect(() => {
     const config = {
       type: Phaser.AUTO,
-      // type: Phaser.CANVAS,
       width: 400,
       height: 800,
       parent: gameRef.current,
@@ -64,22 +63,9 @@ const Game = () => {
 
       backgroundColor: "#021744",
       scale: {
-        mode: Phaser.Scale.FIT,
+        mode: Phaser.Scale.HEIGHT_CONTROLS_WIDTH,
         autoCenter: Phaser.Scale.CENTER_BOTH,
-        // min: {
-        //     width: 400,
-        //     height: 800
-        // },
-        // max: {
-        //     width: 800,
-        //     height: 1600
-        // }
       },
-      // pixelArt: true,
-      // loader: {
-      //   baseURL: 'https://i.ibb.co/t8p496v/',
-      //   crossOrigin: 'anonymous'
-      // },
       resolution: window.devicePixelRatio || 1,
       scene: [
         Home,
@@ -149,11 +135,15 @@ const Game = () => {
       game.destroy(true);
     };
   }, []);
+
   return (
     <div
       style={{
-        width: "100vw",
-        height: "100vh",
+        width: "100%",
+        height: "100%",
+        position: "absolute",
+        top: 0,
+        left: 0,
         overflow: "hidden",
       }}
     >

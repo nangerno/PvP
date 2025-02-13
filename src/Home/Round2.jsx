@@ -106,15 +106,17 @@ const Round2 = {
     }
 
     else {
-      socket.emit("round2", { text: "round2!!!", round1Data: {
-        revealedPositions: this.registry.get("revealedPos"),
-        playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
-        playerRedClickedPos: this.registry.get("playerRedClickedPos"),
-        mysteryTilePos: this.registry.get("mysteryPos"),
-        trapPos: this.registry.get("trapPos"),
-        trapPos2: this.registry.get("trapPos2")
-      }});
-  
+      socket.emit("round2", {
+        text: "round2!!!", round1Data: {
+          revealedPositions: this.registry.get("revealedPos"),
+          playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
+          playerRedClickedPos: this.registry.get("playerRedClickedPos"),
+          mysteryTilePos: this.registry.get("mysteryPos"),
+          trapPos: this.registry.get("trapPos"),
+          trapPos2: this.registry.get("trapPos2")
+        }
+      });
+
       socket.once("round2", (round2Data) => {
         console.log("<<<<<", round2Data)
         this.registry.set("round2RewardPos", round2Data.round2Data.round2RewardPos);
@@ -123,8 +125,8 @@ const Round2 = {
       })
     }
 
-      console.log(">>>", this.registry.get("round2RewardPos"));
-      let currentPlayer = this.game.config.firstPlayer;
+    console.log(">>>", this.registry.get("round2RewardPos"));
+    let currentPlayer = this.game.config.firstPlayer;
     let point1 = this.registry.get("playerBlueScore");
     let point2 = this.registry.get("playerRedScore");
     const Bg = this.add.image(
@@ -325,7 +327,7 @@ const Round2 = {
       return availableTiles;
     };
     const botPlay = () => {
-      
+
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       if (botChoice === null) return;
@@ -915,6 +917,7 @@ const Round2 = {
 
 
         if (index === this.registry.get("mysteryPos")) {
+          turnText.setText("Mystery tile clicked!");
           console.log("Mystery tile clicked!");
           this.add
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
@@ -977,6 +980,7 @@ const Round2 = {
 
         else if (index === this.registry.get("trapPos")) {
           console.log("Clicked trap tile");
+          turnText.setText("Trap tile clicked!");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
           this.time.delayedCall(500, () => {
             this.add
@@ -1012,6 +1016,7 @@ const Round2 = {
               index,
             ]);
         } else if (index === this.registry.get("trapPos2")) {
+          turnText.setText("Trap tile clicked!");
           console.log("Clicked trap tile2");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
           this.time.delayedCall(500, () => {
@@ -1052,6 +1057,7 @@ const Round2 = {
 
 
         else if (index === this.registry.get("round2RewardPos")) {
+          turnText.setText("Reward tile clicked!");
           console.log("round2Reward tile clicked");
           this.add
             .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
@@ -1109,9 +1115,9 @@ const Round2 = {
             ]);
         }
 
-        turnText.setText(
-          currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
-        );
+        // turnText.setText(
+        //   currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
+        // );
         caretArrow.setPosition(currentPlayer === "blue" ? 230 : 170, 140);
         caretArrow.setTexture(
           currentPlayer === "blue" ? "caretright" : "caretleft"
@@ -1142,8 +1148,8 @@ const Round2 = {
         );
 
         if (isRedLocked || isBlueLocked) {
-          if(isRedLocked) this.registry.set("isRedLocked", true);
-          if(isBlueLocked) this.registry.set("isBlueLocked", true);
+          if (isRedLocked) this.registry.set("isRedLocked", true);
+          if (isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             stateText.setText("Ending...");
             this.registry.set("currentRound", 2);
@@ -1244,8 +1250,8 @@ const Round2 = {
         );
 
         if (isRedLocked || isBlueLocked) {
-          if(isRedLocked) this.registry.set("isRedLocked", true);
-          if(isBlueLocked) this.registry.set("isBlueLocked", true);
+          if (isRedLocked) this.registry.set("isRedLocked", true);
+          if (isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             socket.off("update_game_state");
             stateText.setText("Ending...");
