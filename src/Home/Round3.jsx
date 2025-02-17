@@ -137,7 +137,8 @@ const Round3 = {
       })
       .setOrigin(0.5, 0.5);
 
-    let counter = 20;
+    let counter = this.registry.get("addTimeEnable") ? 25 : 20;
+
     const counterText = this.add
       .text(200, 160, `${counter}`, {
         fontSize: "32px",
@@ -237,6 +238,7 @@ const Round3 = {
       }
       return availableTiles;
     };
+
     const botPlay = () => {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
@@ -824,46 +826,101 @@ const Round3 = {
 
       if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
         totalClicked++;
-        const currentPlayerKey =
-          currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
-        const currentPlayerScore = this.registry.get(currentPlayerKey);
 
-        this.registry.set(
-          currentPlayerKey,
-          currentPlayerScore + this.registry.get("gridValue")[index]
-        );
+        let anouncerText = '';
+        let anouncerValue = null;
 
-        if (currentPlayer === "red") {
-          player2Score.setText(this.registry.get("playerRedScore") + " points");
-        } else {
-          player1Score.setText(this.registry.get("playerBlueScore") + " points");
-        }
 
         if (index === this.registry.get("mysteryPos")) {
-          turnText.setText("Mystery tile clicked!");
-          console.log("Mystery tile clicked!");
           this.add
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
             .setDisplaySize(tileSize, tileSize);
-          this.time.delayedCall('500', () => {
-            if (this.registry.get("mysteryValue") === "number") {
-              const updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = this.registry.get("mysteryValue");
+
+          if (typeof this.registry.get("mysteryValue").value === "object" && this.registry.get("mysteryValue").value !== null) {
+            if (this.registry.get("mysteryValue").value.type === "NP") {
+              anouncerText = `Trap: ${this.registry.get("mysteryValue").value.value} points`;
+              anouncerValue = this.registry.get("mysteryValue").value.value;
+              let updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
             }
-            this.add
-              .image(x, y, currentPlayer === "red" ? "revealedBlueMysteryTile" : "revealedRedMysteryTile")
-              .setDisplaySize(tileSize, tileSize);
-            this.add
-              .text(x, y, this.registry.get("gridValue")[index], {
-                fontSize: "24px",
-                fontFamily: "Space Grotesk",
-                color: "#ffffff",
-                align: "center",
-                fontWeight: "bold",
-              })
-              .setOrigin(0.5, 0.5);
-          });
+            else if (this.registry.get("mysteryValue").value.type === "RGP") {
+              anouncerText = `Gained: ${this.registry.get("mysteryValue").value.value} points`;
+              anouncerValue = this.registry.get("mysteryValue").value.value;
+              let updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = anouncerValue;
+              this.registry.set("gridValue", updatedGridValue);
+            }
+            else if (this.registry.get("mysteryValue").value.type === "RGP") {
+              anouncerText = `Random number: ${this.registry.get("mysteryValue").value.value} points`;
+              anouncerValue = this.registry.get("mysteryValue").value.value;
+              let updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = anouncerValue;
+              this.registry.set("gridValue", updatedGridValue);
+            }
+
+            else if (this.registry.get("mysteryValue").value.type === "X") {
+              anouncerText = "Lose random ability";
+            }
+            else if (this.registry.get("mysteryValue").value.type === "P") {
+              anouncerText = "Poisoned for each turn";
+              this.registry.set("poisoned", true);
+            }
+            else if (this.registry.get("mysteryValue").value.type === "HP") {
+              anouncerText = `High Points: ${this.registry.get("mysteryValue").value.value} points`;
+              anouncerValue = this.registry.get("mysteryValue").value.value;
+              let updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = anouncerValue;
+              this.registry.set("gridValue", updatedGridValue);
+            }
+            else if (this.registry.get("mysteryValue").value.type === "TP") {
+              anouncerText = "Gain 1 trap protection";
+            }
+
+            else if (this.registry.get("mysteryValue").value.type === "SP") {
+              anouncerText = `Steal Points: ${this.registry.get("mysteryValue").value.value} points`;
+              anouncerValue = this.registry.get("mysteryValue").value.value;
+              this.registry.set("stealPoints", anouncerValue);
+            }
+            else if (this.registry.get("mysteryValue").value.type === "DP") {
+              anouncerText = "Double points next turn";
+              anouncerValue = this.registry.get("mysteryValue").value.value;
+              let updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = anouncerValue;
+              this.registry.set("gridValue", updatedGridValue);
+            }
+          }
+          else {
+            if (this.registry.get("mysteryValue").type === "NE") {
+              anouncerText = "No Effect";
+              anouncerValue = this.registry.get("mysteryValue").value;
+              let updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = anouncerValue;
+              this.registry.set("gridValue", updatedGridValue);
+            }
+            else if (this.registry.get("mysteryValue").type === "M") {
+              anouncerText = "Random Points";
+              anouncerValue = this.registry.get("mysteryValue").value;
+              let updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = anouncerValue;
+              this.registry.set("gridValue", updatedGridValue);
+            }
+          }
+
+
+
+          this.add
+            .image(x, y, currentPlayer === "red" ? "revealedRedMysteryTile" : "revealedBlueMysteryTile")
+            .setDisplaySize(tileSize, tileSize);
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
               ...(this.registry.get("playerBlueClickedPos") || []),
@@ -873,7 +930,7 @@ const Round3 = {
               ...(this.registry.get("playerRedClickedPos") || []),
               index,
             ]);
-        } 
+        }
         
         else if (this.registry.get("revealedPos").includes(index)) {
           console.log("Revealed tile clicked!");
@@ -901,33 +958,44 @@ const Round3 = {
         } 
         
         else if (index === this.registry.get("trapPos")) {
-          turnText.setText("Trap tile clicked!");
           console.log("Clicked trap tile");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
-          this.time.delayedCall(500, () => {
-            this.add
-              .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
-              .setDisplaySize(tileSize, tileSize);
-            if (this.registry.get("trapValue") === "number") {
-              console.log("number")
-              this.registry.get("trapValue")
-              const updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = this.registry.get("trapValue");
-              this.registry.set("gridValue", updatedGridValue);
-            }
-            else {
-              this.registry.get("gridValue")[index];
-            }
-            this.add
-              .text(x, y, this.registry.get("gridValue")[index], {
-                fontSize: "24px",
-                fontFamily: "Space Grotesk",
-                color: "#ffffff",
-                align: "center",
-                fontWeight: "bold",
-              })
-              .setOrigin(0.5, 0.5);
-          });
+
+          this.add
+            .image(x, y, currentPlayer === "red" ? "revealedRedTrapTile" : "revealedBlueTrapTile")
+            .setDisplaySize(tileSize, tileSize);
+
+          if (this.registry.get("trapValue").type === "NP") {
+            anouncerText = `Trap: ${this.registry.get("trapValue").value} points`;
+            anouncerValue = this.registry.get("trapValue").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          else if (this.registry.get("trapValue").type === "RGP") {
+            anouncerText = `Random number: ${this.registry.get("trapValue").value} points`;
+            anouncerValue = this.registry.get("trapValue").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          else if (this.registry.get("trapValue").type === "X") {
+            anouncerText = "Lose random ability";
+          }
+          else if (this.registry.get("trapValue").type === "P") {
+            anouncerText = "Poisoned for each turn";
+            this.registry.set("poisoned", true);
+          }
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
+
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
               ...(this.registry.get("playerBlueClickedPos") || []),
@@ -937,37 +1005,47 @@ const Round3 = {
               ...(this.registry.get("playerRedClickedPos") || []),
               index,
             ]);
-        } 
-        
-        
+        }
+
         else if (index === this.registry.get("trapPos2")) {
-          turnText.setText("Trap tile clicked!");
           console.log("Clicked trap tile2");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
-          this.time.delayedCall(500, () => {
-            this.add
-              .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
-              .setDisplaySize(tileSize, tileSize);
-            if (this.registry.get("trapValue2") === "number") {
-              console.log("number")
-              this.registry.get("trapValue2")
-              const updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = this.registry.get("trapValue2");
-              this.registry.set("gridValue", updatedGridValue);
-            }
-            else {
-              this.registry.get("gridValue")[index];
-            }
-            this.add
-              .text(x, y, this.registry.get("gridValue")[index], {
-                fontSize: "24px",
-                fontFamily: "Space Grotesk",
-                color: "#ffffff",
-                align: "center",
-                fontWeight: "bold",
-              })
-              .setOrigin(0.5, 0.5);
-          });
+
+          this.add
+            .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
+            .setDisplaySize(tileSize, tileSize);
+
+          if (this.registry.get("trapValue2").type === "NP") {
+            anouncerText = `Trap: ${this.registry.get("trapValue2").value} points`;
+            anouncerValue = this.registry.get("trapValue2").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          else if (this.registry.get("trapValue2").type === "RGP") {
+            anouncerText = `Random number: ${this.registry.get("trapValue2").value} points`;
+            anouncerValue = this.registry.get("trapValue2").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          else if (this.registry.get("trapValue2").type === "X") {
+            anouncerText = "Lose random ability";
+          }
+          else if (this.registry.get("trapValue2").type === "P") {
+            anouncerText = "Poisoned for each turn";
+            this.registry.set("poisoned", true);
+          }
+
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
 
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
@@ -983,26 +1061,44 @@ const Round3 = {
         else if (index === this.registry.get("round2RewardPos")) {
           turnText.setText("Reward tile clicked!");
           console.log("round2Reward tile clicked");
-            this.add
-              .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
-              .setDisplaySize(tileSize, tileSize);
-            if (this.registry.get("round2RewardValue") === "number") {
-              const updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = this.registry.get("round2RewardValue");
-              this.registry.set("gridValue", updatedGridValue);
-            }
-            else {
-              this.registry.get("gridValue")[index];
-            }
-            this.add
-              .text(x, y, this.registry.get("gridValue")[index], {
-                fontSize: "24px",
-                fontFamily: "Space Grotesk",
-                color: "#ffffff",
-                align: "center",
-                fontWeight: "bold",
-              })
-              .setOrigin(0.5, 0.5);
+          this.add
+            .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
+            .setDisplaySize(tileSize, tileSize);
+
+
+          if (this.registry.get("round2RewardValue").type === "HP") {
+            anouncerText = `High Points: ${this.registry.get("round2RewardValue").value} points`;
+            anouncerValue = this.registry.get("round2RewardValue").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+
+          else if (this.registry.get("round2RewardValue").type === "TP") {
+            anouncerText = "Gain 1 trap protection";
+          }
+          else if (this.registry.get("round2RewardValue").type === "SP") {
+            anouncerText = `Steal Points: ${this.registry.get("round2RewardValue").value} points`;
+            anouncerValue = this.registry.get("round2RewardValue").value;
+            this.registry.set("stealPoints", anouncerValue);
+          }
+
+          else if (this.registry.get("round2RewardValue").type === "DP") {
+            anouncerText = "Double points next turn";
+            anouncerValue = this.registry.get("round2RewardValue").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
               ...(this.registry.get("playerBlueClickedPos") || []),
@@ -1012,7 +1108,7 @@ const Round3 = {
               ...(this.registry.get("playerRedClickedPos") || []),
               index,
             ]);
-        } 
+        }
 
         else {
           console.log("Unrevealed tile clicked!");
@@ -1038,6 +1134,23 @@ const Round3 = {
                 index,
               ]);
         }
+
+        const currentPlayerKey =
+          currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+        const currentPlayerScore = this.registry.get(currentPlayerKey);
+
+        this.registry.set(
+          currentPlayerKey,
+          currentPlayerScore + this.registry.get("gridValue")[index]
+        );
+
+        if (currentPlayer === "red") {
+          player2Score.setText(this.registry.get("playerRedScore") + " points");
+        } else {
+          player1Score.setText(this.registry.get("playerBlueScore") + " points");
+        }
+
+        turnText.setText(anouncerText);
 
         // turnText.setText(
         //   currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"

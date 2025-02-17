@@ -323,6 +323,8 @@ const Round7 = {
   };
 
     const initialTileRender = () => {
+      let tileIndex = 0;
+      
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
@@ -609,6 +611,7 @@ const Round7 = {
     initialTileRender();
 
     const updateTiles = () => {
+      let tileIndex = 0;
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
