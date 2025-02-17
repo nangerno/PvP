@@ -16,12 +16,21 @@ const Victory = {
     video.on("complete", () => {
       console.log("completed playing video")
     }, this)
-    this.add.image(200, 350, "victoryLabel");
 
+    this.add
+    .text(200, 370, "VICTORY", {
+      fontSize: "bold 48px",
+      fontFamily: "Space Grotesk",
+      color: "#ffffff",
+      align: "center",
+    })
+    .setOrigin(0.5, 0.5)
+    .setShadow(2, 2, "#23CD75", 10);
+    
     let counter = 5;
 
     const counterText = this.add
-      .text(200, 390, `Exit to Home in ${counter}`, {
+      .text(200, 410, `Exit to Home in ${counter}`, {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -44,16 +53,20 @@ const Victory = {
       loop: true,
     });
 
-    const rematchButton = this.add.image(100, 470, "rematch");
+    const rematchButton = this.add.image(110, 485, "rematch");
     rematchButton.setInteractive();
     rematchButton.on("pointerdown", () => {
-      this.scene.stop(`Round${this.registry.get('currentRound')}`)
+      this.scene.stop(`Round${this.registry.get('currentRound')}`);
+      this.scene.stop("BattleFooter");
+      this.scene.stop("MatchingFound");
       this.scene.start("Matching");
     });
-    const nextMatchButton = this.add.image(300, 470, "nextmatch");
+    const nextMatchButton = this.add.image(290, 485, "nextmatch");
     nextMatchButton.setInteractive();
     nextMatchButton.on("pointerdown", () => {
-      this.scene.stop(`Round${this.registry.get('currentRound')}`)
+      this.scene.stop(`Round${this.registry.get('currentRound')}`);
+      this.scene.stop("BattleFooter");
+      this.scene.stop("MatchingFound");
       this.scene.start("Matching");
     });
     this.time.delayedCall(2000, () => {

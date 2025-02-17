@@ -12,6 +12,7 @@ const Matching = {
     });
   },
   create: function () {
+    
     const MatchBg = this.add.image(200, 400, "match-bg");
     MatchBg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
 

@@ -8,15 +8,42 @@ const GridLocked = {
       "gridlockedLabel",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
+    this.load.video("loading", "loading.mp4");
   },
   create: function () {
-    this.add.image(200, 400, "gridlocked");
-    this.add.image(200, 350, "gridlockedLabel");
-    
+
+    const video = this.add.video(200, 400, 'loading').setOrigin(0.5, 0.5);
+    video.setDisplaySize(110, 120);
+    video.play(true);
+    video.on("complete", () => {
+      console.log("completed playing video")
+    }, this)
+
+    this.add
+      .text(200, 360, this.registry.get("isRedLocked")?"VICTORY":"DEFEAT", {
+        fontSize: "bold 48px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+        
+      })
+      .setOrigin(0.5, 0.5)
+      .setShadow(2, 2, "#23CD75", 10);
+    this.add
+      .text(200, 400, "By Gridlock", {
+        fontSize: "bold 24px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+        
+      })
+      .setOrigin(0.5, 0.5)
+      .setShadow(2, 2, "#23CD75", 10);
+
     let counter = 5;
 
     const counterText = this.add
-      .text(200, 390, `Exit to Home in ${counter}`, {
+      .text(200, 430, `Exit to Home in ${counter}`, {
         fontSize: "20px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -39,13 +66,13 @@ const GridLocked = {
       loop: true,
     });
 
-    const rematchButton = this.add.image(100, 435, "rematch");
+    const rematchButton = this.add.image(110, 485, "rematch");
     rematchButton.setInteractive();
     rematchButton.on("pointerdown", () => {
       this.scene.stop(`Round${this.registry.get('currentRound')}`)
       this.scene.start("Matching");
     });
-    const nextMatchButton = this.add.image(300, 435, "nextmatch");
+    const nextMatchButton = this.add.image(290, 485, "nextmatch");
     nextMatchButton.setInteractive();
     nextMatchButton.on("pointerdown", () => {
       this.scene.stop(`Round${this.registry.get('currentRound')}`)

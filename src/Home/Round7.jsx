@@ -43,8 +43,8 @@ const Round7 = {
   create: function () {
     let isRedBot = this.registry.get("isRedBot");
     let currentPlayer = this.game.config.firstPlayer === "red" ? "blue" : "red";
-    let point1 = this.registry.get("playerRedScore");
-    let point2 = this.registry.get("playerBlueScore");
+    let point1 = this.registry.get("playerBlueScore");
+    let point2 = this.registry.get("playerRedScore");
     const Bg = this.add.image(
       200,
       400,
@@ -82,6 +82,8 @@ const Round7 = {
     beforeButton.setInteractive();
     beforeButton.on("pointerdown", () => {
       this.scene.stop("Round1");
+      this.scene.stop("BattleFooter");
+      this.scene.stop("RoundLoading");
       this.scene.start("DepositedCard");
     });
     const QuestionButton = this.add.image(350, 40, "question");
@@ -146,36 +148,18 @@ const Round7 = {
       })
       .setOrigin(0.5, 0.5);
 
-    let gameStarted = false;
-
     this.time.addEvent({
       delay: 1000,
       callback: () => {
         if (counter > 0) {
           counter--;
           counterText.setText(`${counter}`);
-        } else if (!gameStarted) {
-          gameStarted = true;
+        } else {
           nonPlay();
-          //   this.add
-          //     .text(200, 210, "Game start!", {
-          //       fontSize: "24px",
-          //       fontFamily: "Space Grotesk",
-          //       color: "#ffffff",
-          //       align: "center",
-          //     })
-          //     .setOrigin(0.5, 0.5);
         }
       },
       loop: true,
     });
-
-    const BattleFooter = this.add.image(
-      200,
-      this.cameras.main.height - 60,
-      "battlebanner"
-    );
-    BattleFooter.setDisplaySize(this.cameras.main.width, 120);
 
     const tileSize = 60;
     const gridSize = 4;
@@ -307,6 +291,12 @@ const Round7 = {
     botClicked = true;
 
     currentPlayer = "blue";
+    turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
+    caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+    caretArrow.setTexture(
+      currentPlayer === "red" ? "caretright" : "caretleft"
+    );
+    Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
     updateTiles();
   };
 
@@ -333,11 +323,14 @@ const Round7 = {
   };
 
     const initialTileRender = () => {
+      let tileIndex = 0;
+      
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
           const y = startY + row * (tileSize + spacing);
           let tile;
+          
           if (this.registry.get("revealedPos").includes(tileIndex)) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
@@ -368,7 +361,9 @@ const Round7 = {
                 fontWeight: "bold",
               })
               .setOrigin(0.5, 0.5);
-          } else if (tileIndex === this.registry.get("mysteryPos")) {
+          }
+
+          else if (tileIndex === this.registry.get("mysteryPos")) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
               .includes(tileIndex);
@@ -378,98 +373,7 @@ const Round7 = {
               .includes(tileIndex);
             if (isRedTile) {
               tile = this.add
-                .image(x, y, "previousred")
-                .setDisplaySize(tileSize, tileSize);
-              this.add
-                .text(x, y, this.registry.get("mysteryValue"), {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-            } else if (isBlueTile) {
-              tile = this.add
-                .image(x, y, "previousblue")
-                .setDisplaySize(tileSize, tileSize);
-              this.add
-                .text(x, y, this.registry.get("mysteryValue"), {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-            } else {
-              tile = this.add
-                .image(x, y, "roundmystery")
-                .setDisplaySize(tileSize, tileSize);
-            }
-          } else if (
-            this.registry.get("playerBlueClickedPos").includes(tileIndex)
-          ) {
-            tile = this.add
-              .image(x, y, "previousblue")
-              .setDisplaySize(tileSize, tileSize);
-            this.add
-              .text(
-                x,
-                y,
-                tileIndex === this.registry.get("trapPos")
-                  ? this.registry.get("trapValue")
-                  : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
-                {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                }
-              )
-              .setOrigin(0.5, 0.5);
-          } else if (tileIndex === this.registry.get("round5RewardPos")) {
-            tile = this.add
-              .image(x, y, "roundreward")
-              .setDisplaySize(tileSize, tileSize);
-          } else if (
-            this.registry.get("playerRedClickedPos").includes(tileIndex)
-          ) {
-            tile = this.add
-              .image(x, y, "previousred")
-              .setDisplaySize(tileSize, tileSize);
-            this.add
-              .text(
-                x,
-                y,
-                tileIndex === this.registry.get("trapPos")
-                  ? this.registry.get("trapValue")
-                  : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
-                {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                }
-              )
-              .setOrigin(0.5, 0.5);
-          } else if (tileIndex === this.registry.get("round2RewardPos")) {
-            const isRedTile = this.registry
-              .get("playerRedClickedPos")
-              .includes(tileIndex);
-
-            const isBlueTile = this.registry
-              .get("playerBlueClickedPos")
-              .includes(tileIndex);
-            if (isRedTile) {
-              tile = this.add
-                .image(x, y, "previousred")
+                .image(x, y, "revealedRedMysteryTile")
                 .setDisplaySize(tileSize, tileSize);
               this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
@@ -482,7 +386,89 @@ const Round7 = {
                 .setOrigin(0.5, 0.5);
             } else if (isBlueTile) {
               tile = this.add
-                .image(x, y, "previousblue")
+                .image(x, y, "revealedBlueMysteryTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else {
+              tile = this.add
+                .image(x, y, "roundmystery")
+                .setDisplaySize(tileSize, tileSize);
+            }
+          }
+
+          else if (tileIndex === this.registry.get("trapPos") || tileIndex === this.registry.get("trapPos2")) {
+            const isRedTile = this.registry
+              .get("playerRedClickedPos")
+              .includes(tileIndex);
+
+            const isBlueTile = this.registry
+              .get("playerBlueClickedPos")
+              .includes(tileIndex);
+            if (isRedTile) {
+              tile = this.add
+                .image(x, y, "revealedRedTrapTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else if (isBlueTile) {
+              tile = this.add
+                .image(x, y, "revealedBlueTrapTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else {
+              tile = this.add
+                .image(x, y, "unreveal")
+                .setDisplaySize(tileSize, tileSize);
+            }
+          }
+
+          else if (tileIndex === this.registry.get("round2RewardPos")) {
+            const isRedTile = this.registry
+              .get("playerRedClickedPos")
+              .includes(tileIndex);
+
+            const isBlueTile = this.registry
+              .get("playerBlueClickedPos")
+              .includes(tileIndex);
+            if (isRedTile) {
+              tile = this.add
+                .image(x, y, "redRewardTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else if (isBlueTile) {
+              tile = this.add
+                .image(x, y, "blueRewardTile")
                 .setDisplaySize(tileSize, tileSize);
               this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
@@ -498,7 +484,93 @@ const Round7 = {
                 .image(x, y, "roundreward")
                 .setDisplaySize(tileSize, tileSize);
             }
-          } else {
+
+
+          }
+
+
+          else if (tileIndex === this.registry.get("round5RewardPos")) {
+            const isRedTile = this.registry
+              .get("playerRedClickedPos")
+              .includes(tileIndex);
+
+            const isBlueTile = this.registry
+              .get("playerBlueClickedPos")
+              .includes(tileIndex);
+            if (isRedTile) {
+              tile = this.add
+                .image(x, y, "redRewardTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else if (isBlueTile) {
+              tile = this.add
+                .image(x, y, "blueRewardTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else {
+              tile = this.add
+                .image(x, y, "roundreward")
+                .setDisplaySize(tileSize, tileSize);
+            }
+          }
+
+          else if (this.registry.get("playerBlueClickedPos").includes(tileIndex)) {
+            tile = this.add
+              .image(x, y, "previousblue")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(
+                x,
+                y,
+                this.registry.get("gridValue")[tileIndex],
+                {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                }
+              )
+              .setOrigin(0.5, 0.5);
+          }
+
+          else if (this.registry.get("playerRedClickedPos").includes(tileIndex)) {
+            tile = this.add
+              .image(x, y, "previousred")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(
+                x,
+                y,
+                this.registry.get("gridValue")[tileIndex],
+                {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                }
+              )
+              .setOrigin(0.5, 0.5);
+          }
+
+          else {
             tile = this.add
               .image(x, y, "unreveal")
               .setDisplaySize(tileSize, tileSize);
@@ -539,6 +611,7 @@ const Round7 = {
     initialTileRender();
 
     const updateTiles = () => {
+      let tileIndex = 0;
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
@@ -574,7 +647,9 @@ const Round7 = {
                 fontWeight: "bold",
               })
               .setOrigin(0.5, 0.5);
-          } else if (tileIndex === this.registry.get("mysteryPos")) {
+          }
+
+          else if (tileIndex === this.registry.get("mysteryPos")) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
               .includes(tileIndex);
@@ -584,98 +659,7 @@ const Round7 = {
               .includes(tileIndex);
             if (isRedTile) {
               tile = this.add
-                .image(x, y, "previousred")
-                .setDisplaySize(tileSize, tileSize);
-              this.add
-                .text(x, y, this.registry.get("mysteryValue"), {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-            } else if (isBlueTile) {
-              tile = this.add
-                .image(x, y, "previousblue")
-                .setDisplaySize(tileSize, tileSize);
-              this.add
-                .text(x, y, this.registry.get("mysteryValue"), {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-            } else {
-              tile = this.add
-                .image(x, y, "roundmystery")
-                .setDisplaySize(tileSize, tileSize);
-            }
-          } else if (
-            this.registry.get("playerBlueClickedPos").includes(tileIndex)
-          ) {
-            tile = this.add
-              .image(x, y, "previousblue")
-              .setDisplaySize(tileSize, tileSize);
-            this.add
-              .text(
-                x,
-                y,
-                tileIndex === this.registry.get("trapPos")
-                  ? this.registry.get("trapValue")
-                  : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
-                {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                }
-              )
-              .setOrigin(0.5, 0.5);
-          } else if (tileIndex === this.registry.get("round5RewardPos")) {
-            tile = this.add
-              .image(x, y, "roundreward")
-              .setDisplaySize(tileSize, tileSize);
-          } else if (
-            this.registry.get("playerRedClickedPos").includes(tileIndex)
-          ) {
-            tile = this.add
-              .image(x, y, "previousred")
-              .setDisplaySize(tileSize, tileSize);
-            this.add
-              .text(
-                x,
-                y,
-                tileIndex === this.registry.get("trapPos")
-                  ? this.registry.get("trapValue")
-                  : tileIndex === this.registry.get("trapPos2")
-                  ? this.registry.get("trapValue2")
-                  : this.registry.get("gridValue")[tileIndex],
-                {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                }
-              )
-              .setOrigin(0.5, 0.5);
-          } else if (tileIndex === this.registry.get("round2RewardPos")) {
-            const isRedTile = this.registry
-              .get("playerRedClickedPos")
-              .includes(tileIndex);
-
-            const isBlueTile = this.registry
-              .get("playerBlueClickedPos")
-              .includes(tileIndex);
-            if (isRedTile) {
-              tile = this.add
-                .image(x, y, "previousred")
+                .image(x, y, "revealedRedMysteryTile")
                 .setDisplaySize(tileSize, tileSize);
               this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
@@ -688,7 +672,89 @@ const Round7 = {
                 .setOrigin(0.5, 0.5);
             } else if (isBlueTile) {
               tile = this.add
-                .image(x, y, "previousblue")
+                .image(x, y, "revealedBlueMysteryTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else {
+              tile = this.add
+                .image(x, y, "roundmystery")
+                .setDisplaySize(tileSize, tileSize);
+            }
+          }
+
+          else if (tileIndex === this.registry.get("trapPos") || tileIndex === this.registry.get("trapPos2")) {
+            const isRedTile = this.registry
+              .get("playerRedClickedPos")
+              .includes(tileIndex);
+
+            const isBlueTile = this.registry
+              .get("playerBlueClickedPos")
+              .includes(tileIndex);
+            if (isRedTile) {
+              tile = this.add
+                .image(x, y, "revealedRedTrapTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else if (isBlueTile) {
+              tile = this.add
+                .image(x, y, "revealedBlueTrapTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else {
+              tile = this.add
+                .image(x, y, "unreveal")
+                .setDisplaySize(tileSize, tileSize);
+            }
+          }
+
+          else if (tileIndex === this.registry.get("round2RewardPos")) {
+            const isRedTile = this.registry
+              .get("playerRedClickedPos")
+              .includes(tileIndex);
+
+            const isBlueTile = this.registry
+              .get("playerBlueClickedPos")
+              .includes(tileIndex);
+            if (isRedTile) {
+              tile = this.add
+                .image(x, y, "redRewardTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else if (isBlueTile) {
+              tile = this.add
+                .image(x, y, "blueRewardTile")
                 .setDisplaySize(tileSize, tileSize);
               this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
@@ -704,7 +770,90 @@ const Round7 = {
                 .image(x, y, "roundreward")
                 .setDisplaySize(tileSize, tileSize);
             }
-          } else {
+          }
+
+          else if (tileIndex === this.registry.get("round5RewardPos")) {
+            const isRedTile = this.registry
+              .get("playerRedClickedPos")
+              .includes(tileIndex);
+
+            const isBlueTile = this.registry
+              .get("playerBlueClickedPos")
+              .includes(tileIndex);
+            if (isRedTile) {
+              tile = this.add
+                .image(x, y, "redRewardTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else if (isBlueTile) {
+              tile = this.add
+                .image(x, y, "blueRewardTile")
+                .setDisplaySize(tileSize, tileSize);
+              this.add
+                .text(x, y, this.registry.get("gridValue")[tileIndex], {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                })
+                .setOrigin(0.5, 0.5);
+            } else {
+              tile = this.add
+                .image(x, y, "roundreward")
+                .setDisplaySize(tileSize, tileSize);
+            }
+          }
+
+          else if (this.registry.get("playerBlueClickedPos").includes(tileIndex)) {
+            tile = this.add
+              .image(x, y, "previousblue")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(
+                x,
+                y,
+                this.registry.get("gridValue")[tileIndex],
+                {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                }
+              )
+              .setOrigin(0.5, 0.5);
+          }
+
+          else if (this.registry.get("playerRedClickedPos").includes(tileIndex)) {
+            tile = this.add
+              .image(x, y, "previousred")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(
+                x,
+                y,
+                this.registry.get("gridValue")[tileIndex],
+                {
+                  fontSize: "24px",
+                  fontFamily: "Space Grotesk",
+                  color: "#ffffff",
+                  align: "center",
+                  fontWeight: "bold",
+                }
+              )
+              .setOrigin(0.5, 0.5);
+          }
+
+          else {
             tile = this.add
               .image(x, y, "unreveal")
               .setDisplaySize(tileSize, tileSize);
@@ -723,291 +872,363 @@ const Round7 = {
 
           tileIndex++;
         }
+      }
+    };
 
-        const handleClickTile = (index, x, y) => {
-          if (!isPlayerInteractionAllowed && !isBotInteractionAllowed) {
-            console.log("No Touch");
-            return;
-          }
-
-          const playerBlueClickedPos =
-            this.registry.get("playerBlueClickedPos") || [];
-          const playerRedClickedPos =
-            this.registry.get("playerRedClickedPos") || [];
-          const allClickedPositions = [
-            ...playerBlueClickedPos,
-            ...playerRedClickedPos,
-          ];
-
-          if (allClickedPositions.includes(index)) {
-            console.log("already revealed!");
-            return;
-          }
-
-          totalClicked++;
-
-          // Get the clicked player's last position
-          let lastPosition =
-            currentPlayer === "blue"
-              ? this.registry.get("playerBlueClickedPos").length > 0
-                ? this.registry.get("playerBlueClickedPos").slice(-1)[0]
-                : undefined
-              : this.registry.get("playerRedClickedPos").length > 0
-              ? this.registry.get("playerRedClickedPos").slice(-1)[0]
-              : undefined;
-
-          // Helper function to check if the move is valid
-          const isAdjacent = (lastPos, newPos) => {
-            const lastRow = Math.floor(lastPos / gridSize);
-            const lastCol = lastPos % gridSize;
-            const newRow = Math.floor(newPos / gridSize);
-            const newCol = newPos % gridSize;
-
-            // Check if the new position is adjacent to the last position (horizontal, vertical, or diagonal)
-            const rowDiff = Math.abs(lastRow - newRow);
-            const colDiff = Math.abs(lastCol - newCol);
-            return rowDiff <= 1 && colDiff <= 1;
-          };
-
-          // If the player hasn't clicked any tile yet, or it's their first move, allow the click
-          if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
-            const currentPlayerKey =
-              currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
-            const currentPlayerScore = this.registry.get(currentPlayerKey);
-
-            this.registry.set(
-              currentPlayerKey,
-              currentPlayerScore + this.registry.get("gridValue")[index]
-            );
-
-            if (currentPlayer === "red") {
-              player2Score.setText(this.registry.get("playerRedScore") + " points");
-            } else {
-              player1Score.setText(this.registry.get("playerBlueScore") + " points");
-            }
-
-            // Update the tile and move the player
-            if (index === this.registry.get("mysteryPos")) {
-              console.log("Mystery tile clicked!");
-              tile = this.add
-                .image(x, y, currentPlayer === "red" ? "red" : "blue")
-                .setDisplaySize(tileSize, tileSize);
-              this.add
-                .text(x, y, this.registry.get("mysteryValue"), {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-              currentPlayer === "blue"
-                ? this.registry.set("playerBlueClickedPos", [
-                    ...(this.registry.get("playerBlueClickedPos") || []),
-                    index,
-                  ])
-                : this.registry.set("playerRedClickedPos", [
-                    ...(this.registry.get("playerRedClickedPos") || []),
-                    index,
-                  ]);
-            } else if (this.registry.get("revealedPos").includes(index)) {
-              console.log("Revealed tile clicked!");
-              tile = this.add
-                .image(x, y, currentPlayer === "red" ? "red" : "blue")
-                .setDisplaySize(tileSize, tileSize);
-              this.add
-                .text(x, y, this.registry.get("gridValue")[index], {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-              currentPlayer === "blue"
-                ? this.registry.set("playerBlueClickedPos", [
-                    ...(this.registry.get("playerBlueClickedPos") || []),
-                    index,
-                  ])
-                : this.registry.set("playerRedClickedPos", [
-                    ...(this.registry.get("playerRedClickedPos") || []),
-                    index,
-                  ]);
-            } else if (index === this.registry.get("trapPos")) {
-              tile = this.add
-                .image(x, y, "roundtrap")
-                .setDisplaySize(tileSize, tileSize);
-              this.time.delayedCall(500, () => {
-                tile = this.add
-                  .image(x, y, currentPlayer === "red" ? "blue" : "red")
-                  .setDisplaySize(tileSize, tileSize);
-                this.add
-                  .text(x, y, this.registry.get("trapValue"), {
-                    fontSize: "24px",
-                    fontFamily: "Space Grotesk",
-                    color: "#ffffff",
-                    align: "center",
-                    fontWeight: "bold",
-                  })
-                  .setOrigin(0.5, 0.5);
-              });
-            } else {
-              console.log("Unrevealed tile clicked!");
-              tile = this.add
-                .image(x, y, currentPlayer === "red" ? "red" : "blue")
-                .setDisplaySize(tileSize, tileSize);
-              this.add
-                .text(x, y, this.registry.get("gridValue")[index], {
-                  fontSize: "24px",
-                  fontFamily: "Space Grotesk",
-                  color: "#ffffff",
-                  align: "center",
-                  fontWeight: "bold",
-                })
-                .setOrigin(0.5, 0.5);
-              currentPlayer === "blue"
-                ? this.registry.set("playerBlueClickedPos", [
-                    ...(this.registry.get("playerBlueClickedPos") || []),
-                    index,
-                  ])
-                : this.registry.set("playerRedClickedPos", [
-                    ...(this.registry.get("playerRedClickedPos") || []),
-                    index,
-                  ]);
-            }
-
-            // Toggle the player and update the UI
-
-            turnText.setText(
-              currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
-            );
-            caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
-            caretArrow.setTexture(
-              currentPlayer === "blue" ? "caretleft" : "caretright"
-            );
-            Bg.setTexture(
-              currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
-            );
-
-            if (currentPlayer === "blue" && !botClicked && isRedBot) {
-              isPlayerInteractionAllowed = false;
-              this.time.delayedCall(1000, botPlay);
-            }
-
-            currentPlayer = currentPlayer === "red" ? "blue" : "red";
-
-            const allRevealedPos = [
-              ...this.registry.get("playerRedClickedPos"),
-              ...this.registry.get("playerBlueClickedPos"),
-            ];
-            const isRedLocked = isLockedFunc(
-              this.registry.get("playerRedClickedPos").slice(-1),
-              allRevealedPos
-            );
-            const isBlueLocked = isLockedFunc(
-              this.registry.get("playerBlueClickedPos").slice(-1),
-              allRevealedPos
-            );
-
-            if (isRedLocked || isBlueLocked) {
-              this.time.delayedCall(2000, () => {
-                stateText.setText("Ending...");
-                this.registry.set("currentRound", 6);
-                this.scene.launch("GridLocked");
-              });
-            }
-
-            socket.emit("clicked_tile", {
-              playerRedClickedPos: this.registry.get("playerRedClickedPos"),
-              playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
-              currentPlayer: currentPlayer,
-              currentPlayerScore:
-                currentPlayer === "red"
-                  ? this.registry.get("playerBlueScore")
-                  : this.registry.get("playerRedScore"),
-              totalClicked: totalClicked,
-            });
-
-
-            if (isRedBot) {
-              if (totalClicked == clickLimit) {
-                tilesGroup.children.iterate((tile) => {
-                  tile.disableInteractive();
-                });
-                this.time.delayedCall(2000, () => {
-                  stateText.setText("Ending...");
-                  this.registry.set("currentRound", 7);
-                  if (
-                    this.registry.get("playerRedScore") >
-                    this.registry.get("playerBlueScore")
-                  ) {
-                    console.log(
-                      "Red player has a higher score:",
-                      this.registry.get("playerRedScore")
-                    );
-                    this.scene.launch("Defeat");
-                  } else if (
-                    this.registry.get("playerRedScore") <
-                    this.registry.get("playerBlueScore")
-                  ) {
-                    console.log(
-                      "Blue player has a higher score:",
-                      this.registry.get("playerBlueScore")
-                    );
-                    this.scene.launch("Victory");
-                  } else {
-                    console.log(
-                      "Both players have the same score:",
-                      this.registry.get("playerRedScore")
-                    );
     
-                    this.scene.launch("RoundLoading");
-                  }
-                });
-              }
+    const handleClickTile = (index, x, y) => {
+      if (!isPlayerInteractionAllowed && !isBotInteractionAllowed) {
+        console.log("No Touch");
+        return;
+      }
+
+      const playerBlueClickedPos =
+        this.registry.get("playerBlueClickedPos") || [];
+      const playerRedClickedPos =
+        this.registry.get("playerRedClickedPos") || [];
+      const allClickedPositions = [
+        ...playerBlueClickedPos,
+        ...playerRedClickedPos,
+      ];
+
+      if (allClickedPositions.includes(index)) {
+        console.log("already revealed!");
+        return;
+      }
+
+      totalClicked++;
+
+      // Get the clicked player's last position
+      let lastPosition =
+        currentPlayer === "blue"
+          ? this.registry.get("playerBlueClickedPos").length > 0
+            ? this.registry.get("playerBlueClickedPos").slice(-1)[0]
+            : undefined
+          : this.registry.get("playerRedClickedPos").length > 0
+          ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+          : undefined;
+
+      // Helper function to check if the move is valid
+      const isAdjacent = (lastPos, newPos) => {
+        const lastRow = Math.floor(lastPos / gridSize);
+        const lastCol = lastPos % gridSize;
+        const newRow = Math.floor(newPos / gridSize);
+        const newCol = newPos % gridSize;
+
+        // Check if the new position is adjacent to the last position (horizontal, vertical, or diagonal)
+        const rowDiff = Math.abs(lastRow - newRow);
+        const colDiff = Math.abs(lastCol - newCol);
+        return rowDiff <= 1 && colDiff <= 1;
+      };
+
+      // If the player hasn't clicked any tile yet, or it's their first move, allow the click
+      if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
+        const currentPlayerKey =
+          currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+        const currentPlayerScore = this.registry.get(currentPlayerKey);
+
+        this.registry.set(
+          currentPlayerKey,
+          currentPlayerScore + this.registry.get("gridValue")[index]
+        );
+
+        if (currentPlayer === "red") {
+          player2Score.setText(this.registry.get("playerRedScore") + " points");
+        } else {
+          player1Score.setText(this.registry.get("playerBlueScore") + " points");
+        }
+
+        // Update the tile and move the player
+        if (index === this.registry.get("mysteryPos")) {
+          turnText.setText("Mystery tile clicked!");
+          console.log("Mystery tile clicked!");
+          this.add
+            .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
+            .setDisplaySize(tileSize, tileSize);
+          this.time.delayedCall('500', () => {
+            if (this.registry.get("mysteryValue") === "number") {
+              const updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = this.registry.get("mysteryValue");
+              this.registry.set("gridValue", updatedGridValue);
             }
+            this.add
+              .image(x, y, currentPlayer === "red" ? "revealedBlueMysteryTile" : "revealedRedMysteryTile")
+              .setDisplaySize(tileSize, tileSize);
+            this.add
+              .text(x, y, this.registry.get("gridValue")[index], {
+                fontSize: "24px",
+                fontFamily: "Space Grotesk",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              })
+              .setOrigin(0.5, 0.5);
+          });
+          currentPlayer === "blue"
+            ? this.registry.set("playerBlueClickedPos", [
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
+            : this.registry.set("playerRedClickedPos", [
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
+        }
+
+        else if (this.registry.get("revealedPos").includes(index)) {
+          console.log("Revealed tile clicked!");
+          this.add
+            .image(x, y, currentPlayer === "red" ? "red" : "blue")
+            .setDisplaySize(tileSize, tileSize);
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
+          currentPlayer === "blue"
+            ? this.registry.set("playerBlueClickedPos", [
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
+            : this.registry.set("playerRedClickedPos", [
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
+        }
+
+        else if (index === this.registry.get("trapPos")) {
+          turnText.setText("Trap tile clicked!");
+          console.log("Clicked trap tile");
+          this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
+          this.time.delayedCall(500, () => {
+            this.add
+              .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
+              .setDisplaySize(tileSize, tileSize);
+            if (this.registry.get("trapValue") === "number") {
+              console.log("number")
+              this.registry.get("trapValue")
+              const updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = this.registry.get("trapValue");
+              this.registry.set("gridValue", updatedGridValue);
+            }
+            else {
+              this.registry.get("gridValue")[index];
+            }
+            this.add
+              .text(x, y, this.registry.get("gridValue")[index], {
+                fontSize: "24px",
+                fontFamily: "Space Grotesk",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              })
+              .setOrigin(0.5, 0.5);
+          });
+          currentPlayer === "blue"
+            ? this.registry.set("playerBlueClickedPos", [
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
+            : this.registry.set("playerRedClickedPos", [
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
+        }
 
 
+        else if (index === this.registry.get("trapPos2")) {
+          turnText.setText("Trap tile clicked!");
+          console.log("Clicked trap tile2");
+          this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
+          this.time.delayedCall(500, () => {
+            this.add
+              .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
+              .setDisplaySize(tileSize, tileSize);
+            if (this.registry.get("trapValue2") === "number") {
+              console.log("number")
+              this.registry.get("trapValue2")
+              const updatedGridValue = [...this.registry.get("gridValue")];
+              updatedGridValue[index] = this.registry.get("trapValue2");
+              this.registry.set("gridValue", updatedGridValue);
+            }
+            else {
+              this.registry.get("gridValue")[index];
+            }
+            this.add
+              .text(x, y, this.registry.get("gridValue")[index], {
+                fontSize: "24px",
+                fontFamily: "Space Grotesk",
+                color: "#ffffff",
+                align: "center",
+                fontWeight: "bold",
+              })
+              .setOrigin(0.5, 0.5);
+          });
 
-          } else {
-            console.log("Invalid move");
+          currentPlayer === "blue"
+            ? this.registry.set("playerBlueClickedPos", [
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
+            : this.registry.set("playerRedClickedPos", [
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
+        }
+
+        else if (index === this.registry.get("round2RewardPos")) {
+          turnText.setText("Reward tile clicked!");
+          console.log("round2Reward tile clicked");
+          this.add
+            .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
+            .setDisplaySize(tileSize, tileSize);
+          if (this.registry.get("round2RewardValue") === "number") {
+            const updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = this.registry.get("round2RewardValue");
+            this.registry.set("gridValue", updatedGridValue);
           }
-        };
-
-        socket.on("update_game_state", (newState) => {
-          console.log("round2");
-          this.registry.set(
-            "playerBlueClickedPos",
-            newState.playerBlueClickedPos
-          );
-          this.registry.set(
-            "playerRedClickedPos",
-            newState.playerRedClickedPos
-          );
-          currentPlayer = newState.currentPlayer;
-          turnText.setText(
-            currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn"
-          );
-          caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
-          caretArrow.setTexture(
-            currentPlayer === "red" ? "caretright" : "caretleft"
-          );
-          Bg.setTexture(
-            currentPlayer === "red" ? "battleredbg" : "battlebluebg"
-          );
-
-          if (newState.isYourTurnID === socket.id) {
-            isPlayerInteractionAllowed = true;
-          } else {
-            isPlayerInteractionAllowed = false;
+          else {
+            this.registry.get("gridValue")[index];
           }
-          if (currentPlayer === "red") {
-            player1Score.setText(newState.currentPlayerScore);
-          } else {
-            player2Score.setText(newState.currentPlayerScore);
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
+          currentPlayer === "blue"
+            ? this.registry.set("playerBlueClickedPos", [
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
+            : this.registry.set("playerRedClickedPos", [
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
+        }
+
+        else if (index === this.registry.get("round5RewardPos")) {
+          turnText.setText("Reward tile clicked!");
+          console.log("round5Reward tile clicked");
+          this.add
+            .image(x, y, currentPlayer === "blue" ? "blueRewardTile" : "redRewardTile")
+            .setDisplaySize(tileSize, tileSize);
+          if (this.registry.get("round5RewardValue") === "number") {
+            const updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[index] = this.registry.get("round5RewardValue");
+            this.registry.set("gridValue", updatedGridValue);
           }
-          updateTiles();
-          if (newState.totalClicked == 2) {
+          else {
+            this.registry.get("gridValue")[index];
+          }
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
+          currentPlayer === "blue"
+            ? this.registry.set("playerBlueClickedPos", [
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
+            : this.registry.set("playerRedClickedPos", [
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
+        }
+
+        else {
+          this.add
+            .image(x, y, currentPlayer === "red" ? "red" : "blue")
+            .setDisplaySize(tileSize, tileSize);
+          this.add
+            .text(x, y, this.registry.get("gridValue")[index], {
+              fontSize: "24px",
+              fontFamily: "Space Grotesk",
+              color: "#ffffff",
+              align: "center",
+              fontWeight: "bold",
+            })
+            .setOrigin(0.5, 0.5);
+          currentPlayer === "blue"
+            ? this.registry.set("playerBlueClickedPos", [
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
+            : this.registry.set("playerRedClickedPos", [
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
+        }
+
+        // Toggle the player and update the UI
+        // turnText.setText(
+        //   currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
+        // );
+        caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
+        caretArrow.setTexture(
+          currentPlayer === "blue" ? "caretleft" : "caretright"
+        );
+        Bg.setTexture(
+          currentPlayer === "blue" ? "battlebluebg" : "battleredbg"
+        );
+
+        if (currentPlayer === "blue" && !botClicked && isRedBot) {
+          isPlayerInteractionAllowed = false;
+          this.time.delayedCall(1000, botPlay);
+        }
+
+        currentPlayer = currentPlayer === "red" ? "blue" : "red";
+
+        const allRevealedPos = [
+          ...this.registry.get("playerRedClickedPos"),
+          ...this.registry.get("playerBlueClickedPos"),
+        ];
+        const isRedLocked = isLockedFunc(
+          this.registry.get("playerRedClickedPos").slice(-1),
+          allRevealedPos
+        );
+        const isBlueLocked = isLockedFunc(
+          this.registry.get("playerBlueClickedPos").slice(-1),
+          allRevealedPos
+        );
+
+        if (isRedLocked || isBlueLocked) {
+          if(isRedLocked) this.registry.set("isRedLocked", true);
+          if(isBlueLocked) this.registry.set("isBlueLocked", true);
+          this.time.delayedCall(2000, () => {
+            stateText.setText("Ending...");
+            this.registry.set("currentRound", 6);
+            this.scene.launch("GridLocked");
+          });
+        }
+
+        socket.emit("clicked_tile", {
+          updatedGridValue: this.registry.get("gridValue"),
+          playerRedClickedPos: this.registry.get("playerRedClickedPos"),
+          playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
+          currentPlayer: currentPlayer,
+          currentPlayerScore:
+            currentPlayer === "red"
+              ? this.registry.get("playerBlueScore")
+              : this.registry.get("playerRedScore"),
+          totalClicked: totalClicked,
+        });
+
+
+        if (isRedBot) {
+          if (totalClicked == clickLimit) {
             tilesGroup.children.iterate((tile) => {
               tile.disableInteractive();
             });
@@ -1042,9 +1263,82 @@ const Round7 = {
               }
             });
           }
-        });
+        }
+      } else {
+        console.log("Invalid move");
       }
     };
+
+    socket.on("update_game_state", (newState) => {
+      this.registry.set("gridValue", newState.updatedGridValue);
+      this.registry.set(
+        "playerBlueClickedPos",
+        newState.playerBlueClickedPos
+      );
+      this.registry.set(
+        "playerRedClickedPos",
+        newState.playerRedClickedPos
+      );
+      currentPlayer = newState.currentPlayer;
+      turnText.setText(
+        currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn"
+      );
+      caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+      caretArrow.setTexture(
+        currentPlayer === "red" ? "caretright" : "caretleft"
+      );
+      Bg.setTexture(
+        currentPlayer === "red" ? "battleredbg" : "battlebluebg"
+      );
+
+      if (newState.isYourTurnID === socket.id) {
+        isPlayerInteractionAllowed = true;
+      } else {
+        isPlayerInteractionAllowed = false;
+      }
+      if (currentPlayer === "red") {
+        player1Score.setText(newState.currentPlayerScore);
+      } else {
+        player2Score.setText(newState.currentPlayerScore);
+      }
+      updateTiles();
+      if (newState.totalClicked == 2) {
+        tilesGroup.children.iterate((tile) => {
+          tile.disableInteractive();
+        });
+        this.time.delayedCall(2000, () => {
+          stateText.setText("Ending...");
+          this.registry.set("currentRound", 7);
+          if (
+            this.registry.get("playerRedScore") >
+            this.registry.get("playerBlueScore")
+          ) {
+            console.log(
+              "Red player has a higher score:",
+              this.registry.get("playerRedScore")
+            );
+            this.scene.launch("Defeat");
+          } else if (
+            this.registry.get("playerRedScore") <
+            this.registry.get("playerBlueScore")
+          ) {
+            console.log(
+              "Blue player has a higher score:",
+              this.registry.get("playerBlueScore")
+            );
+            this.scene.launch("Victory");
+          } else {
+            console.log(
+              "Both players have the same score:",
+              this.registry.get("playerRedScore")
+            );
+
+            this.scene.launch("RoundLoading");
+          }
+        });
+      }
+    });
+
   },
   update: function () {},
 };

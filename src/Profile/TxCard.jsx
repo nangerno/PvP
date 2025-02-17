@@ -25,12 +25,12 @@ const TxCard = {
       .setOrigin(0.5, 0.5);
       this.add.image(200, 550, "TxTabs");
       const TxList = ["Deposits", "Withdrawals", "Battles"];
-      const xStart = 85
+      const xStart = 85;
       let currentActiveText = null;
-
+      const xCord = [85, 208, 320]
       TxList.forEach((value, index) => {
         let TxObject = this.add
-          .text(xStart + index * 120, 550, value, {
+          .text(xCord[index], 550, value, {
             fontSize: "21px",
             fontFamily: "Space Grotesk",
             color: "#ffffff",

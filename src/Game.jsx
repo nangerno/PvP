@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Phaser from "phaser";
 import Home from "./Home";
-import SelectWager from "./Home/SelectWager";
+
 import Matching from "./Home/Matching";
 import MatchingFound from "./Home/MatchingFound";
 import BattleFooter from "./Home/BattleFooter";
@@ -21,11 +21,12 @@ import GridLocked from "./Home/GridLocked";
 import DataScene from "./Data/DataScene";
 import Dash from "./Data/Dash";
 import LeaderBoard from "./Data/LeaderBoard";
-import Deposit from "./Home/Deposit/Deposit";
+import DepositScene from "./Home/Deposit/DepositScene";
 import DepositQR from "./Home/Deposit/DepositQR";
 import DepositCard from "./Home/Deposit/DepositCard";
 import DepositedCard from "./Home/Deposit/DepositedCard";
 import PlaceWager from "./Home/Deposit/PlaceWager";
+import SelectWager from "./Home/Deposit/SelectWager";
 import AcceptWager from "./Home/Deposit/AcceptWager";
 import WaitingRoomCard from "./Home/Deposit/WaitingRoomCard";
 import StakeScene from "./Stake/StakeScene";
@@ -54,7 +55,6 @@ const Game = () => {
   useEffect(() => {
     const config = {
       type: Phaser.AUTO,
-      // type: Phaser.CANVAS,
       width: 400,
       height: 800,
       parent: gameRef.current,
@@ -64,22 +64,9 @@ const Game = () => {
 
       backgroundColor: "#021744",
       scale: {
-        mode: Phaser.Scale.FIT,
+        mode: Phaser.Scale.HEIGHT_CONTROLS_WIDTH,
         autoCenter: Phaser.Scale.CENTER_BOTH,
-        // min: {
-        //     width: 400,
-        //     height: 800
-        // },
-        // max: {
-        //     width: 800,
-        //     height: 1600
-        // }
       },
-      // pixelArt: true,
-      // loader: {
-      //   baseURL: 'https://i.ibb.co/t8p496v/',
-      //   crossOrigin: 'anonymous'
-      // },
       resolution: window.devicePixelRatio || 1,
       scene: [
         Home,
@@ -89,7 +76,7 @@ const Game = () => {
         Dash,
         LeaderBoard,
 
-        Deposit,
+        DepositScene,
         DepositQR,
         DepositCard,
         DepositedCard,
@@ -149,11 +136,15 @@ const Game = () => {
       game.destroy(true);
     };
   }, []);
+
   return (
     <div
       style={{
-        width: "100vw",
-        height: "100vh",
+        width: "100%",
+        height: "100%",
+        position: "absolute",
+        top: 0,
+        left: 0,
         overflow: "hidden",
       }}
     >

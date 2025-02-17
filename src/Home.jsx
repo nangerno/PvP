@@ -15,7 +15,7 @@ const Home = {
   },
   create: function () {
     console.log("is desktop?", this.sys.game.device.os.desktop);
-    this.scene.start("Deposit");
+    this.scene.start("DepositScene");
   },
   update: function () {},
 };
