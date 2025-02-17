@@ -85,6 +85,8 @@ const Round5 = {
       this.registry.set("round5RewardPos", round5RewardPos);
 
       round5RewardValue = getRandomRewardValue();
+      this.registry.set("round5RewardPos", round5RewardPos);
+      this.registry.set("round5RewardValue", round5RewardValue);
     }
 
     else {
@@ -1427,6 +1429,7 @@ const Round5 = {
         }
 
         socket.emit("clicked_tile", {
+          updatedGridValue: this.registry.get("gridValue"),
           playerRedClickedPos: this.registry.get("playerRedClickedPos"),
           playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
           currentPlayer: currentPlayer,
@@ -1503,7 +1506,7 @@ const Round5 = {
     };
 
     socket.on("update_game_state", (newState) => {
-      console.log("round2");
+      this.registry.set("gridValue", newState.updatedGridValue);
       this.registry.set("playerBlueClickedPos", newState.playerBlueClickedPos);
       this.registry.set("playerRedClickedPos", newState.playerRedClickedPos);
       currentPlayer = newState.currentPlayer;

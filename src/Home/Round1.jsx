@@ -29,6 +29,7 @@ const Round1 = {
       "revealedRedMysteryTile",
       "revealedBlueTrapTile",
       "revealedRedTrapTile",
+      "PoisonedBadge",
     ];
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
@@ -98,6 +99,7 @@ const Round1 = {
       140,
       currentPlayer === "blue" ? "caretleft" : "caretright"
     );
+    
     const player1 = this.add.image(100, 120, "player1");
     const player1Name = this.add
       .text(100, 150, "Mark Miles", {
@@ -124,6 +126,12 @@ const Round1 = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
+
+    
+    if(this.registry.get("poisoned")) {
+      const poisonedBadge = currentPlayer==="red"?this.add.image(315, 135, "PoisonedBadge"):this.add.image(115, 135, "PoisonedBadge");
+      this.registry.set("poisoned", false);
+    }
     const player2Score = this.add
       .text(300, 170, `${point2} points`, {
         fontSize: "20px",
@@ -918,6 +926,7 @@ const Round1 = {
         }
 
         socket.emit("clicked_tile", {
+          updatedGridValue: this.registry.get("gridValue"),
           playerRedClickedPos: this.registry.get("playerRedClickedPos"),
           playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
           currentPlayer: currentPlayer,
@@ -966,6 +975,7 @@ const Round1 = {
     };
 
     socket.on("update_game_state", (newState) => {
+      this.registry.set("gridValue", newState.updatedGridValue);
       this.registry.set("playerBlueClickedPos", newState.playerBlueClickedPos);
       this.registry.set("playerRedClickedPos", newState.playerRedClickedPos);
       currentPlayer = newState.currentPlayer;

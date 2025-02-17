@@ -1215,6 +1215,7 @@ const Round7 = {
         }
 
         socket.emit("clicked_tile", {
+          updatedGridValue: this.registry.get("gridValue"),
           playerRedClickedPos: this.registry.get("playerRedClickedPos"),
           playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
           currentPlayer: currentPlayer,
@@ -1269,7 +1270,7 @@ const Round7 = {
     };
 
     socket.on("update_game_state", (newState) => {
-      console.log("round2");
+      this.registry.set("gridValue", newState.updatedGridValue);
       this.registry.set(
         "playerBlueClickedPos",
         newState.playerBlueClickedPos
