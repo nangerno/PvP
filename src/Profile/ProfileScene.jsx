@@ -60,7 +60,7 @@ const ProfileScene = {
 
     this.add.image(200, 40, "editProfile");
     this.add
-      .text(200, 80, "Username: Keefe", {
+      .text(200, 80, "Username: Mark", {
         fontSize: "15px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

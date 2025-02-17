@@ -148,16 +148,13 @@ const Round6 = {
       })
       .setOrigin(0.5, 0.5);
 
-    let gameStarted = false;
-
     this.time.addEvent({
       delay: 1000,
       callback: () => {
         if (counter > 0) {
           counter--;
           counterText.setText(`${counter}`);
-        } else if (!gameStarted) {
-          gameStarted = true;
+        } else {
           nonPlay();
         }
       },

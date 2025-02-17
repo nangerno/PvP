@@ -69,7 +69,7 @@ const ChangeNameCard = {
         })
         .setOrigin(0.5, 0.5);
         this.add
-        .text(200, 330, "Current Username: Keefe", {
+        .text(200, 330, "Current Username: Mark", {
           fontSize: "18px",
           fontFamily: "Space Grotesk",
           align: "center",
