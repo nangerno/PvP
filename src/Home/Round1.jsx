@@ -714,7 +714,7 @@ const Round1 = {
               .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
               .setDisplaySize(tileSize, tileSize);
             if (this.registry.get("trapValue") === "number") {
-              console.log("number")
+              console.log(this.registry.get("trapValue"))
               this.registry.get("trapValue")
               const updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[index] = this.registry.get("trapValue");
@@ -807,7 +807,8 @@ const Round1 = {
         }
 
 
-
+        console.log(this.registry.get("playerRedClickedPos"));
+        console.log(this.registry.get("playerBlueClickedPos"));
         // this.time.delayedCall(1000, () => {
         //   turnText.setText(
         //     currentPlayer === "blue" ? "Liky's Turn" : "Mark’s Turn"
@@ -832,7 +833,8 @@ const Round1 = {
           playerRedClickedPos: this.registry.get("playerRedClickedPos"),
           playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
           currentPlayer: currentPlayer,
-          currentPlayerScore: currentPlayer === 'red' ? this.registry.get("playerBlueScore") : this.registry.get("playerRedScore"),
+          playerRedScore: this.registry.get("playerRedScore"),
+          playerBlueScore: this.registry.get("playerBlueScore"),
           totalClicked: totalClicked,
         });
 
@@ -893,9 +895,11 @@ const Round1 = {
         isPlayerInteractionAllowed = false;
       }
       if (currentPlayer === "red") {
-        player1Score.setText(newState.currentPlayerScore);
+        player1Score.setText(newState.playerBlueScore);
+        player2Score.setText(newState.playerRedScore);
       } else {
-        player2Score.setText(newState.currentPlayerScore);
+        player1Score.setText(newState.playerRedScore);
+        player2Score.setText(newState.playerBlueScore);
       }
       updateTiles();
       if (newState.totalClicked == 2) {

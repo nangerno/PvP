@@ -200,11 +200,11 @@ const StartGame = {
           }
         };
 
-        const getFinalValue = (reward) => {
-          if (typeof reward.value === "object" && reward.value !== null) {
-            return reward.value.value;
+        const getFinalValue = (orginValue) => {
+          if (typeof orginValue.value === "object" && orginValue.value !== null) {
+            return orginValue.value.value;
           }
-          return reward.value;
+          return orginValue.value;
         };
 
         while (revealedPositions.length < 2) {
