@@ -81,7 +81,7 @@ const StakeScene = {
           this.scene.stop("Success");
           this.scene.stop("Failed");
           this.scene.stop("OverviewScene");
-          this.scene.start("Deposit");
+          this.scene.start("DepositScene");
         } else if (i == 1) {
           this.scene.stop("StakeCard");
           this.scene.stop("Staking");
