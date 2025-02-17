@@ -323,6 +323,8 @@ const Round7 = {
   };
 
     const initialTileRender = () => {
+      let tileIndex = 0;
+      
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
@@ -609,6 +611,7 @@ const Round7 = {
     initialTileRender();
 
     const updateTiles = () => {
+      let tileIndex = 0;
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
@@ -1212,6 +1215,7 @@ const Round7 = {
         }
 
         socket.emit("clicked_tile", {
+          updatedGridValue: this.registry.get("gridValue"),
           playerRedClickedPos: this.registry.get("playerRedClickedPos"),
           playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
           currentPlayer: currentPlayer,
@@ -1266,7 +1270,7 @@ const Round7 = {
     };
 
     socket.on("update_game_state", (newState) => {
-      console.log("round2");
+      this.registry.set("gridValue", newState.updatedGridValue);
       this.registry.set(
         "playerBlueClickedPos",
         newState.playerBlueClickedPos

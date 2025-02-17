@@ -200,13 +200,6 @@ const StartGame = {
           }
         };
 
-        const getFinalValue = (orginValue) => {
-          if (typeof orginValue.value === "object" && orginValue.value !== null) {
-            return orginValue.value.value;
-          }
-          return orginValue.value;
-        };
-
         while (revealedPositions.length < 2) {
           const randomPos = getRandomPosition(0, 15);
           if (!revealedPositions.includes(randomPos)) {
@@ -249,10 +242,9 @@ const StartGame = {
         );
         this.registry.set("trapPos2", trapPos2);
 
-        // let mysteryValue = getFinalValue(getRandomMysteryValue());
         let mysteryValue = getRandomMysteryValue();
-        let trapValue = getFinalValue(getRandomTrapValue());
-        let trapValue2 = getFinalValue(getRandomTrapValue());
+        let trapValue = getRandomTrapValue();
+        let trapValue2 = getRandomTrapValue();
         this.registry.set("mysteryValue", mysteryValue);
         this.registry.set("trapValue", trapValue);
         this.registry.set("trapValue2", trapValue2);
