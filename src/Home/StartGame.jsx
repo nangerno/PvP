@@ -249,7 +249,8 @@ const StartGame = {
         );
         this.registry.set("trapPos2", trapPos2);
 
-        let mysteryValue = getFinalValue(getRandomMysteryValue());
+        // let mysteryValue = getFinalValue(getRandomMysteryValue());
+        let mysteryValue = getRandomMysteryValue();
         let trapValue = getFinalValue(getRandomTrapValue());
         let trapValue2 = getFinalValue(getRandomTrapValue());
         this.registry.set("mysteryValue", mysteryValue);

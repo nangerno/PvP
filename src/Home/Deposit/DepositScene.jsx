@@ -1,8 +1,8 @@
 
 import socket from "../../socket";
 
-const Deposit = {
-  key: "Deposit",
+const DepositScene = {
+  key: "DepositScene",
   preload: function () {
     const assets = [
       "bg",
@@ -89,7 +89,7 @@ const Deposit = {
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
           this.scene.stop("DepositQR");
-          this.scene.stop("Deposit");
+          this.scene.stop("DepositScene");
           this.scene.stop("BattleFooter");
           this.scene.stop("Matching");
           this.scene.stop("MatchingFound");
@@ -102,7 +102,7 @@ const Deposit = {
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
           this.scene.stop("DepositQR");
-          this.scene.stop("Deposit");
+          this.scene.stop("DepositScene");
           this.scene.stop("Matching");
           this.scene.stop("MatchingFound");
           this.scene.start("StakeScene");
@@ -113,7 +113,7 @@ const Deposit = {
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
           this.scene.stop("DepositQR");
-          this.scene.stop("Deposit");
+          this.scene.stop("DepositScene");
           this.scene.stop("Matching");
           this.scene.stop("MatchingFound");
           this.scene.start("FriendScene");
@@ -124,7 +124,7 @@ const Deposit = {
           this.scene.stop("DepositCard");
           this.scene.stop("DepositedCard");
           this.scene.stop("DepositQR");
-          this.scene.stop("Deposit");
+          this.scene.stop("DepositScene");
           this.scene.stop("Matching");
           this.scene.stop("MatchingFound");
           this.scene.start("ProfileScene");
@@ -139,4 +139,4 @@ const Deposit = {
   },
 };
 
-export default Deposit;
+export default DepositScene;

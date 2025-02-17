@@ -34,7 +34,7 @@ const ProfileDepositCard = {
     create: function () {
       this.add.image(200, 400, "depositCardBg");
       this.add.image(70, 300, "depositCardLogo");
-      this.add.text(110, 280, "Keefe", {
+      this.add.text(110, 280, "Mark", {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

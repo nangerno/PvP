@@ -60,7 +60,7 @@ const DepositedCard = {
   
       this.add.image(200, 400, "depositedCardBg");
       this.add.image(70, 260, "depositCardLogo");
-      this.add.text(110, 240, "Keefe", {
+      this.add.text(110, 240, "Mark", {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

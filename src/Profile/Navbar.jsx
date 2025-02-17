@@ -80,7 +80,7 @@ const Navbar = {
     });
     this.add.image(200, 50, "editProfile");
     this.add
-      .text(200, 90, "Username: Keefe", {
+      .text(200, 90, "Username: Mark", {
         fontSize: "15px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Phaser from "phaser";
 import Home from "./Home";
-import SelectWager from "./Home/SelectWager";
+
 import Matching from "./Home/Matching";
 import MatchingFound from "./Home/MatchingFound";
 import BattleFooter from "./Home/BattleFooter";
@@ -21,11 +21,12 @@ import GridLocked from "./Home/GridLocked";
 import DataScene from "./Data/DataScene";
 import Dash from "./Data/Dash";
 import LeaderBoard from "./Data/LeaderBoard";
-import Deposit from "./Home/Deposit/Deposit";
+import DepositScene from "./Home/Deposit/DepositScene";
 import DepositQR from "./Home/Deposit/DepositQR";
 import DepositCard from "./Home/Deposit/DepositCard";
 import DepositedCard from "./Home/Deposit/DepositedCard";
 import PlaceWager from "./Home/Deposit/PlaceWager";
+import SelectWager from "./Home/Deposit/SelectWager";
 import AcceptWager from "./Home/Deposit/AcceptWager";
 import WaitingRoomCard from "./Home/Deposit/WaitingRoomCard";
 import StakeScene from "./Stake/StakeScene";
@@ -75,7 +76,7 @@ const Game = () => {
         Dash,
         LeaderBoard,
 
-        Deposit,
+        DepositScene,
         DepositQR,
         DepositCard,
         DepositedCard,
