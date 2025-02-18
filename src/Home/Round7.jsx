@@ -1014,10 +1014,10 @@ const Round7 = {
             }
             else if (this.registry.get("mysteryValue").value.type === "DP") {
               anouncerText = "Double points next turn";
-              anouncerValue = this.registry.get("mysteryValue").value.value;
-              let updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = anouncerValue;
-              this.registry.set("gridValue", updatedGridValue);
+              // anouncerValue = this.registry.get("mysteryValue").value.value;
+              // let updatedGridValue = [...this.registry.get("gridValue")];
+              // updatedGridValue[index] = anouncerValue;
+              // this.registry.set("gridValue", updatedGridValue);
             }
           }
           else {
@@ -1217,10 +1217,10 @@ const Round7 = {
 
           else if (this.registry.get("round2RewardValue").type === "DP") {
             anouncerText = "Double points next turn";
-            anouncerValue = this.registry.get("round2RewardValue").value;
-            let updatedGridValue = [...this.registry.get("gridValue")];
-            updatedGridValue[index] = anouncerValue;
-            this.registry.set("gridValue", updatedGridValue);
+            // anouncerValue = this.registry.get("round2RewardValue").value;
+            // let updatedGridValue = [...this.registry.get("gridValue")];
+            // updatedGridValue[index] = anouncerValue;
+            // this.registry.set("gridValue", updatedGridValue);
           }
           this.add
             .text(x, y, this.registry.get("gridValue")[index], {
@@ -1269,10 +1269,10 @@ const Round7 = {
 
           else if (this.registry.get("round5RewardValue").type === "DP") {
             anouncerText = "Double points next turn";
-            anouncerValue = this.registry.get("round5RewardValue").value;
-            let updatedGridValue = [...this.registry.get("gridValue")];
-            updatedGridValue[index] = anouncerValue;
-            this.registry.set("gridValue", updatedGridValue);
+            // anouncerValue = this.registry.get("round5RewardValue").value;
+            // let updatedGridValue = [...this.registry.get("gridValue")];
+            // updatedGridValue[index] = anouncerValue;
+            // this.registry.set("gridValue", updatedGridValue);
           }
           this.add
             .text(x, y, this.registry.get("gridValue")[index], {
@@ -1364,7 +1364,7 @@ const Round7 = {
           if (isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             stateText.setText("Ending...");
-            this.registry.set("currentRound", 6);
+            this.registry.set("currentRound", 7);
             this.scene.launch("GridLocked");
           });
         }

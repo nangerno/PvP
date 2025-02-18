@@ -713,10 +713,15 @@ const Round1 = {
             }
             else if (this.registry.get("mysteryValue").value.type === "DP") {
               anouncerText = "Double points next turn";
-              anouncerValue = this.registry.get("mysteryValue").value.value;
-              let updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = anouncerValue;
-              this.registry.set("gridValue", updatedGridValue);
+              this.registry.set("double", {
+                currentPlayer: currentPlayer,
+                currentRound: this.registry.get("currentRound") + 1,
+                enable: true
+              });
+              // anouncerValue = this.registry.get("mysteryValue").value.value;
+              // let updatedGridValue = [...this.registry.get("gridValue")];
+              // updatedGridValue[index] = anouncerValue;
+              // this.registry.set("gridValue", updatedGridValue);
             }
           }
           else {
@@ -735,7 +740,6 @@ const Round1 = {
               this.registry.set("gridValue", updatedGridValue);
             }
           }
-
 
 
           this.add
@@ -970,13 +974,23 @@ const Round1 = {
               allRevealedPos
             );
 
-            if (isRedLocked || isBlueLocked) {
+            if (isRedLocked) {
               this.time.delayedCall(2000, () => {
                 stateText.setText("Ending...");
                 this.registry.set("currentRound", 1);
+                this.registry.set("isRedLocked", true);
                 this.scene.launch("GridLocked");
               });
-            } else {
+            } 
+            else if(isBlueLocked) {
+              this.time.delayedCall(2000, () => {
+                stateText.setText("Ending...");
+                this.registry.set("currentRound", 1);
+                this.registry.set("isBlueLocked", true);
+                this.scene.launch("GridLocked");
+              });
+            }
+            else {
               this.time.delayedCall(2000, () => {
                 stateText.setText("Ending...");
                 this.registry.set("currentRound", 1);

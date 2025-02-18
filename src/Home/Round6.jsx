@@ -939,7 +939,6 @@ const Round6 = {
         return;
       }
 
-      // Get the clicked player's last position
       let lastPosition =
         currentPlayer === "blue"
           ? this.registry.get("playerBlueClickedPos").length > 0
@@ -949,20 +948,16 @@ const Round6 = {
             ? this.registry.get("playerRedClickedPos").slice(-1)[0]
             : undefined;
 
-      // Helper function to check if the move is valid
       const isAdjacent = (lastPos, newPos) => {
         const lastRow = Math.floor(lastPos / gridSize);
         const lastCol = lastPos % gridSize;
         const newRow = Math.floor(newPos / gridSize);
         const newCol = newPos % gridSize;
-
-        // Check if the new position is adjacent to the last position (horizontal, vertical, or diagonal)
         const rowDiff = Math.abs(lastRow - newRow);
         const colDiff = Math.abs(lastCol - newCol);
         return rowDiff <= 1 && colDiff <= 1;
       };
 
-      // If the player hasn't clicked any tile yet, or it's their first move, allow the click
       if (lastPosition === undefined || isAdjacent(lastPosition, index)) {
         totalClicked++;
         let anouncerText = '';
@@ -1022,10 +1017,10 @@ const Round6 = {
             }
             else if (this.registry.get("mysteryValue").value.type === "DP") {
               anouncerText = "Double points next turn";
-              anouncerValue = this.registry.get("mysteryValue").value.value;
-              let updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = anouncerValue;
-              this.registry.set("gridValue", updatedGridValue);
+              // anouncerValue = this.registry.get("mysteryValue").value.value;
+              // let updatedGridValue = [...this.registry.get("gridValue")];
+              // updatedGridValue[index] = anouncerValue;
+              // this.registry.set("gridValue", updatedGridValue);
             }
           }
           else {
@@ -1225,10 +1220,10 @@ const Round6 = {
 
           else if (this.registry.get("round2RewardValue").type === "DP") {
             anouncerText = "Double points next turn";
-            anouncerValue = this.registry.get("round2RewardValue").value;
-            let updatedGridValue = [...this.registry.get("gridValue")];
-            updatedGridValue[index] = anouncerValue;
-            this.registry.set("gridValue", updatedGridValue);
+            // anouncerValue = this.registry.get("round2RewardValue").value;
+            // let updatedGridValue = [...this.registry.get("gridValue")];
+            // updatedGridValue[index] = anouncerValue;
+            // this.registry.set("gridValue", updatedGridValue);
           }
           this.add
             .text(x, y, this.registry.get("gridValue")[index], {
@@ -1277,10 +1272,10 @@ const Round6 = {
 
           else if (this.registry.get("round5RewardValue").type === "DP") {
             anouncerText = "Double points next turn";
-            anouncerValue = this.registry.get("round5RewardValue").value;
-            let updatedGridValue = [...this.registry.get("gridValue")];
-            updatedGridValue[index] = anouncerValue;
-            this.registry.set("gridValue", updatedGridValue);
+            // anouncerValue = this.registry.get("round5RewardValue").value;
+            // let updatedGridValue = [...this.registry.get("gridValue")];
+            // updatedGridValue[index] = anouncerValue;
+            // this.registry.set("gridValue", updatedGridValue);
           }
           this.add
             .text(x, y, this.registry.get("gridValue")[index], {

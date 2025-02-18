@@ -934,10 +934,10 @@ const Round4 = {
             }
             else if (this.registry.get("mysteryValue").value.type === "DP") {
               anouncerText = "Double points next turn";
-              anouncerValue = this.registry.get("mysteryValue").value.value;
-              let updatedGridValue = [...this.registry.get("gridValue")];
-              updatedGridValue[index] = anouncerValue;
-              this.registry.set("gridValue", updatedGridValue);
+              // anouncerValue = this.registry.get("mysteryValue").value.value;
+              // let updatedGridValue = [...this.registry.get("gridValue")];
+              // updatedGridValue[index] = anouncerValue;
+              // this.registry.set("gridValue", updatedGridValue);
             }
           }
           else {
@@ -1137,10 +1137,10 @@ const Round4 = {
 
           else if (this.registry.get("round2RewardValue").type === "DP") {
             anouncerText = "Double points next turn";
-            anouncerValue = this.registry.get("round2RewardValue").value;
-            let updatedGridValue = [...this.registry.get("gridValue")];
-            updatedGridValue[index] = anouncerValue;
-            this.registry.set("gridValue", updatedGridValue);
+            // anouncerValue = this.registry.get("round2RewardValue").value;
+            // let updatedGridValue = [...this.registry.get("gridValue")];
+            // updatedGridValue[index] = anouncerValue;
+            // this.registry.set("gridValue", updatedGridValue);
           }
           this.add
             .text(x, y, this.registry.get("gridValue")[index], {
@@ -1271,14 +1271,23 @@ const Round4 = {
               allRevealedPos
             );
 
-            if (isRedLocked || isBlueLocked) {
+            if (isRedLocked) {
               this.time.delayedCall(2000, () => {
-                socket.off("update_game_state");
                 stateText.setText("Ending...");
                 this.registry.set("currentRound", 4);
+                this.registry.set("isRedLocked", true);
                 this.scene.launch("GridLocked");
               });
-            } else {
+            } 
+            else if(isBlueLocked) {
+              this.time.delayedCall(2000, () => {
+                stateText.setText("Ending...");
+                this.registry.set("currentRound", 4);
+                this.registry.set("isBlueLocked", true);
+                this.scene.launch("GridLocked");
+              });
+            }
+            else {
               this.time.delayedCall(2000, () => {
                 socket.off("update_game_state");
                 stateText.setText("Ending...");

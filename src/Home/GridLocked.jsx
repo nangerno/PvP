@@ -18,8 +18,11 @@ const GridLocked = {
       console.log("completed playing video")
     }, this)
 
+    let whichScene = null;
+    if(this.registry.get("isRedLocked")) whichScene = "VICTORY";
+    if(this.registry.get("isBlueLocked")) whichScene = "DEFEAT";
     this.add
-      .text(200, 360, this.registry.get("isRedLocked")?"VICTORY":"DEFEAT", {
+      .text(200, 360, whichScene, {
         fontSize: "bold 48px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
