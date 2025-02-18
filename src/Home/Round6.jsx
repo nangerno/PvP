@@ -129,7 +129,12 @@ const Round6 = {
       })
       .setOrigin(0.5, 0.5);
 
-    let counter = 20;
+    if(this.registry.get("poisoned") && this.registry.get("currentRound") + 1 <= this.registry.get("poisonedRound") + 2) {
+      const poisonedBadge = currentPlayer==="red"?this.add.image(315, 135, "PoisonedBadge"):this.add.image(115, 135, "PoisonedBadge");
+    } else this.registry.set("poisoned", false);
+
+    let counter = this.registry.get("addTimeEnable") ? 25 : 20;
+
     const counterText = this.add
       .text(200, 160, `${counter}`, {
         fontSize: "32px",
@@ -996,6 +1001,7 @@ const Round6 = {
             }
             else if (this.registry.get("mysteryValue").value.type === "P") {
               anouncerText = "Poisoned for each turn";
+              this.registry.set("poisonedRound", this.registry.get("currentRound"));
               this.registry.set("poisoned", true);
             }
             else if (this.registry.get("mysteryValue").value.type === "HP") {
@@ -1116,6 +1122,7 @@ const Round6 = {
           }
           else if (this.registry.get("trapValue").type === "P") {
             anouncerText = "Poisoned for each turn";
+            this.registry.set("poisonedRound", this.registry.get("currentRound"));
             this.registry.set("poisoned", true);
           }
           this.add
@@ -1166,6 +1173,7 @@ const Round6 = {
           }
           else if (this.registry.get("trapValue2").type === "P") {
             anouncerText = "Poisoned for each turn";
+            this.registry.set("poisonedRound", this.registry.get("currentRound"));
             this.registry.set("poisoned", true);
           }
 

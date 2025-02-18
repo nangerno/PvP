@@ -38,6 +38,7 @@ const Round1 = {
     let currentPlayer = this.game.config.firstPlayer;
     let point1 = this.registry.get("playerBlueScore");
     let point2 = this.registry.get("playerRedScore");
+    this.registry.set("poisoned", false);
     this.registry.set("originGridValue", this.registry.get("gridValue"));
 
     const Bg = this.add.image(
@@ -691,6 +692,7 @@ const Round1 = {
             }
             else if (this.registry.get("mysteryValue").value.type === "P") {
               anouncerText = "Poisoned for each turn";
+              this.registry.set("poisonedRound", this.registry.get("currentRound"));
               this.registry.set("poisoned", true);
             }
             else if (this.registry.get("mysteryValue").value.type === "HP") {
@@ -811,6 +813,7 @@ const Round1 = {
           }
           else if (this.registry.get("trapValue").type === "P") {
             anouncerText = "Poisoned for each turn";
+            this.registry.set("poisonedRound", this.registry.get("currentRound"));
             this.registry.set("poisoned", true);
           }
           this.add
@@ -861,6 +864,7 @@ const Round1 = {
           }
           else if (this.registry.get("trapValue2").type === "P") {
             anouncerText = "Poisoned for each turn";
+            this.registry.set("poisonedRound", this.registry.get("currentRound"));
             this.registry.set("poisoned", true);
           }
 
