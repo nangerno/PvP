@@ -1495,9 +1495,12 @@ const Round5 = {
                 this.registry.get("playerBlueClickedPos").slice(-1),
                 allRevealedPos
               );
-  
+
               if (isRedLocked || isBlueLocked) {
+                if(isRedLocked) this.registry.set("isRedLocked", true);
+                if(isBlueLocked) this.registry.set("isBlueLocked", true);
                 this.time.delayedCall(2000, () => {
+                  socket.off("update_game_state");
                   stateText.setText("Ending...");
                   this.registry.set("currentRound", 5);
                   this.scene.launch("GridLocked");
@@ -1507,32 +1510,7 @@ const Round5 = {
                   socket.off("update_game_state");
                   stateText.setText("Ending...");
                   this.registry.set("currentRound", 5);
-                  if (
-                    this.registry.get("playerRedScore") >
-                    this.registry.get("playerBlueScore")
-                  ) {
-                    console.log(
-                      "Red player has a higher score:",
-                      this.registry.get("playerRedScore")
-                    );
-                    this.scene.launch("Defeat");
-                  } else if (
-                    this.registry.get("playerRedScore") <
-                    this.registry.get("playerBlueScore")
-                  ) {
-                    console.log(
-                      "Blue player has a higher score:",
-                      this.registry.get("playerBlueScore")
-                    );
-                    this.scene.launch("Victory");
-                  } else {
-                    console.log(
-                      "Both players have the same score:",
-                      this.registry.get("playerRedScore")
-                    );
-  
-                    this.scene.launch("RoundLoading");
-                  }
+                  this.scene.launch("RoundLoading");
                 });
               }
             }
