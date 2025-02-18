@@ -1189,8 +1189,7 @@ const Round4 = {
           currentPlayerScore + (this.registry.get("gridValue")[index]==="x2"?this.registry.get("originGridValue")[index]:this.registry.get("gridValue")[index])
         );
 
-        player1Score.setText(this.registry.get("playerBlueScore") + " points");
-        player2Score.setText(this.registry.get("playerRedScore") + " points");
+        currentPlayer === "red"?player2Score.setText(this.registry.get("playerRedScore") + " points"):player1Score.setText(this.registry.get("playerBlueScore") + " points");
 
         turnText.setText(anouncerText)
         // turnText.setText(
@@ -1304,11 +1303,16 @@ const Round4 = {
       } else {
         isPlayerInteractionAllowed = false;
       }
-      if (currentPlayer === "red") {
-        player1Score.setText(newState.currentPlayerScore);
-      } else {
-        player2Score.setText(newState.currentPlayerScore);
+      
+      if(newState.currentPlayer === "red") {
+        this.registry.set("playerBlueScore", newState.currentPlayerScore);
+        player1Score.setText(newState.currentPlayerScore + " points");
       }
+      else {
+        this.registry.set("playerRedScore", newState.currentPlayerScore);
+        player2Score.setText(newState.currentPlayerScore  + " points");
+      }
+
       updateTiles();
       if (newState.totalClicked == 2) {
         tilesGroup.children.iterate((tile) => {

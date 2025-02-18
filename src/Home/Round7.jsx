@@ -194,9 +194,9 @@ const Round7 = {
     };
 
     let lastPosition =
-    this.registry.get("playerRedClickedPos").length > 0
-      ? this.registry.get("playerRedClickedPos").slice(-1)[0]
-      : undefined;
+      this.registry.get("playerRedClickedPos").length > 0
+        ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+        : undefined;
     let botClicked = false;
     let isPlayerInteractionAllowed = true;
     let isBotInteractionAllowed = false;
@@ -236,7 +236,7 @@ const Round7 = {
       if (botChoice === null) return;
       isBotInteractionAllowed = true;
       this.registry.get("playerRedClickedPos").push(botChoice);
-      counter =21;
+      counter = 21;
       if (this.registry.get("playerBlueClickedPos").length >= 7) {
         totalClicked = 2;
         if (totalClicked == clickLimit) {
@@ -309,7 +309,7 @@ const Round7 = {
       let currentScore = this.registry.get("playerBlueScore");
       this.registry.set("playerBlueScore", currentScore + this.registry.get("gridValue")[botChoice]);
       player1Score.setText(this.registry.get("playerBlueScore") + " points");
-      
+
       this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
       currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
       turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
@@ -321,14 +321,14 @@ const Round7 = {
       updateTiles();
 
       console.log("totalclicked", totalClicked)
-      if(this.registry.get("isRedBot") && totalClicked != clickLimit) {
+      if (this.registry.get("isRedBot") && totalClicked != clickLimit) {
         counter = 21;
         this.time.delayedCall(3000, () => {
           botPlay();
         });
       }
       if (this.game.config.firstPlayer == 'red') {
-        
+
         tilesGroup.children.iterate((tile) => {
           tile.disableInteractive();
         });
@@ -364,13 +364,13 @@ const Round7 = {
 
     const initialTileRender = () => {
       let tileIndex = 0;
-      
+
       for (let row = 0; row < gridSize; row++) {
         for (let col = 0; col < gridSize; col++) {
           const x = startX + col * (tileSize + spacing);
           const y = startY + row * (tileSize + spacing);
           let tile;
-          
+
           if (this.registry.get("revealedPos").includes(tileIndex)) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
@@ -938,8 +938,8 @@ const Round7 = {
             ? this.registry.get("playerBlueClickedPos").slice(-1)[0]
             : undefined
           : this.registry.get("playerRedClickedPos").length > 0
-          ? this.registry.get("playerRedClickedPos").slice(-1)[0]
-          : undefined;
+            ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+            : undefined;
       const isAdjacent = (lastPos, newPos) => {
         const lastRow = Math.floor(lastPos / gridSize);
         const lastCol = lastPos % gridSize;
@@ -1318,11 +1318,10 @@ const Round7 = {
 
         this.registry.set(
           currentPlayerKey,
-          currentPlayerScore + (this.registry.get("gridValue")[index]==="x2"?this.registry.get("originGridValue")[index]:this.registry.get("gridValue")[index])
+          currentPlayerScore + (this.registry.get("gridValue")[index] === "x2" ? this.registry.get("originGridValue")[index] : this.registry.get("gridValue")[index])
         );
 
-        player1Score.setText(this.registry.get("playerBlueScore") + " points");
-        player2Score.setText(this.registry.get("playerRedScore") + " points");
+        currentPlayer === "red" ? player2Score.setText(this.registry.get("playerRedScore") + " points") : player1Score.setText(this.registry.get("playerBlueScore") + " points");
 
         caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
         caretArrow.setTexture(
@@ -1353,8 +1352,8 @@ const Round7 = {
         );
 
         if (isRedLocked || isBlueLocked) {
-          if(isRedLocked) this.registry.set("isRedLocked", true);
-          if(isBlueLocked) this.registry.set("isBlueLocked", true);
+          if (isRedLocked) this.registry.set("isRedLocked", true);
+          if (isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
             stateText.setText("Ending...");
             this.registry.set("currentRound", 6);
@@ -1391,7 +1390,7 @@ const Round7 = {
                   "Red player has a higher score:",
                   this.registry.get("playerRedScore")
                 );
-                this.scene.launch("Defeat");
+                this.scene.launch(socket.id === newState.isYourTurnID ? "Victory" : "Defeat");
               } else if (
                 this.registry.get("playerRedScore") <
                 this.registry.get("playerBlueScore")
@@ -1400,14 +1399,12 @@ const Round7 = {
                   "Blue player has a higher score:",
                   this.registry.get("playerBlueScore")
                 );
-                this.scene.launch("Victory");
+                this.scene.launch(socket.id === newState.isYourTurnID ? "Victory" : "Defeat");
               } else {
                 console.log(
                   "Both players have the same score:",
                   this.registry.get("playerRedScore")
                 );
-
-                this.scene.launch("RoundLoading");
               }
             });
           }
@@ -1444,11 +1441,16 @@ const Round7 = {
       } else {
         isPlayerInteractionAllowed = false;
       }
-      if (currentPlayer === "red") {
-        player1Score.setText(newState.currentPlayerScore);
-      } else {
-        player2Score.setText(newState.currentPlayerScore);
+
+      if (newState.currentPlayer === "red") {
+        this.registry.set("playerBlueScore", newState.currentPlayerScore);
+        player1Score.setText(newState.currentPlayerScore + " points");
       }
+      else {
+        this.registry.set("playerRedScore", newState.currentPlayerScore);
+        player2Score.setText(newState.currentPlayerScore + " points");
+      }
+
       updateTiles();
       if (newState.totalClicked == 2) {
         tilesGroup.children.iterate((tile) => {
@@ -1488,7 +1490,7 @@ const Round7 = {
     });
 
   },
-  update: function () {},
+  update: function () { },
 };
 
 export default Round7;

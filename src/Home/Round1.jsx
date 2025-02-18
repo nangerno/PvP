@@ -921,12 +921,8 @@ const Round1 = {
           currentPlayerScore + (this.registry.get("gridValue")[index]==="x2"?this.registry.get("originGridValue")[index]:this.registry.get("gridValue")[index])
         );
 
-        console.log("currentPlayer", currentPlayer);
-        console.log("redScore", this.registry.get("playerRedScore"));
-        console.log("blueScore", this.registry.get("playerBlueScore"));
-        
-        player1Score.setText(this.registry.get("playerBlueScore") + " points");
-        player2Score.setText(this.registry.get("playerRedScore") + " points");
+        currentPlayer === "red"?player2Score.setText(this.registry.get("playerRedScore") + " points"):player1Score.setText(this.registry.get("playerBlueScore") + " points");
+
         caretArrow.setPosition(currentPlayer === "blue" ? 230 : 170, 140);
         caretArrow.setTexture(
           currentPlayer === "blue" ? "caretright" : "caretleft"
@@ -947,8 +943,7 @@ const Round1 = {
           playerRedClickedPos: this.registry.get("playerRedClickedPos"),
           playerBlueClickedPos: this.registry.get("playerBlueClickedPos"),
           currentPlayer: currentPlayer,
-          playerRedScore: this.registry.get("playerRedScore"),
-          playerBlueScore: this.registry.get("playerBlueScore"),
+          currentPlayerScore: currentPlayer==="red"?this.registry.get("playerBlueScore"):this.registry.get("playerRedScore"),
           totalClicked: totalClicked,
         });
 
@@ -1008,9 +1003,20 @@ const Round1 = {
       } else {
         isPlayerInteractionAllowed = false;
       }
-      player1Score.setText(newState.playerBlueScore);
-      player2Score.setText(newState.playerRedScore);
+
+      console.log("blueScore", this.registry.get("playerBlueScore"));
+      console.log("redScore", this.registry.get("playerRedScore"));
+
+      if(newState.currentPlayer === "red") {
+        this.registry.set("playerBlueScore", newState.currentPlayerScore);
+        player1Score.setText(newState.currentPlayerScore + " points");
+      }
+      else {
+        this.registry.set("playerRedScore", newState.currentPlayerScore);
+        player2Score.setText(newState.currentPlayerScore  + " points");
+      }
       updateTiles();
+
       if (newState.totalClicked == 2) {
         tilesGroup.children.iterate((tile) => {
           tile.disableInteractive();
