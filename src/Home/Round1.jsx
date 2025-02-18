@@ -66,6 +66,7 @@ const Round1 = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
+
     const turnText = this.add
       .text(200, 210, "It's your turn!", {
         fontSize: "24px",
@@ -132,6 +133,7 @@ const Round1 = {
       const poisonedBadge = currentPlayer==="red"?this.add.image(315, 135, "PoisonedBadge"):this.add.image(115, 135, "PoisonedBadge");
       this.registry.set("poisoned", false);
     }
+
     const player2Score = this.add
       .text(300, 170, `${point2} points`, {
         fontSize: "20px",
@@ -246,6 +248,7 @@ const Round1 = {
       if (botChoice === null) return;
       isBotInteractionAllowed = true;
       this.registry.get("playerRedClickedPos").push(botChoice);
+      counter = 21;
       if (this.registry.get("playerBlueClickedPos").length >= 1) {
         totalClicked = 2;
         if (totalClicked == clickLimit) {
@@ -311,6 +314,12 @@ const Round1 = {
     const nonPlay = () => {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
+      totalClicked++;
+
+      let currentScore = this.registry.get("playerBlueScore");
+      this.registry.set("playerBlueScore", currentScore + this.registry.get("gridValue")[botChoice]);
+      player1Score.setText(this.registry.get("playerBlueScore") + " points");
+      
       this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
       currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
       turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
@@ -320,7 +329,15 @@ const Round1 = {
       );
       Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
       updateTiles();
+
+      if(this.registry.get("isRedBot") && totalClicked != clickLimit) {
+        counter = 21;
+        this.time.delayedCall(3000, () => {
+          botPlay();
+        });
+      }
       if (this.game.config.firstPlayer == 'red') {
+        
         tilesGroup.children.iterate((tile) => {
           tile.disableInteractive();
         });
@@ -641,7 +658,6 @@ const Round1 = {
         
         let anouncerText = '';
         let anouncerValue = null;
-        let originGridValue = null;
         if (index === this.registry.get("mysteryPos")) {
           this.add
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
@@ -905,12 +921,12 @@ const Round1 = {
           currentPlayerScore + (this.registry.get("gridValue")[index]==="x2"?this.registry.get("originGridValue")[index]:this.registry.get("gridValue")[index])
         );
 
-        if (currentPlayer === "red") {
-          player2Score.setText(this.registry.get("playerRedScore") + " points");
-        } else {
-          player1Score.setText(this.registry.get("playerBlueScore") + " points");
-        }
-
+        console.log("currentPlayer", currentPlayer);
+        console.log("redScore", this.registry.get("playerRedScore"));
+        console.log("blueScore", this.registry.get("playerBlueScore"));
+        
+        player1Score.setText(this.registry.get("playerBlueScore") + " points");
+        player2Score.setText(this.registry.get("playerRedScore") + " points");
         caretArrow.setPosition(currentPlayer === "blue" ? 230 : 170, 140);
         caretArrow.setTexture(
           currentPlayer === "blue" ? "caretright" : "caretleft"
@@ -992,13 +1008,8 @@ const Round1 = {
       } else {
         isPlayerInteractionAllowed = false;
       }
-      if (currentPlayer === "red") {
-        player1Score.setText(newState.playerBlueScore);
-        player2Score.setText(newState.playerRedScore);
-      } else {
-        player1Score.setText(newState.playerRedScore);
-        player2Score.setText(newState.playerBlueScore);
-      }
+      player1Score.setText(newState.playerBlueScore);
+      player2Score.setText(newState.playerRedScore);
       updateTiles();
       if (newState.totalClicked == 2) {
         tilesGroup.children.iterate((tile) => {

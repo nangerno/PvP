@@ -11,7 +11,6 @@ const GridLocked = {
     this.load.video("loading", "loading.mp4");
   },
   create: function () {
-
     const video = this.add.video(200, 400, 'loading').setOrigin(0.5, 0.5);
     video.setDisplaySize(110, 120);
     video.play(true);

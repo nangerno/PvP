@@ -3,18 +3,9 @@ import socket from "../socket";
 const Round6 = {
   key: "Round6",
   preload: function () {
-    // this.load.setPath("assets");
     const assets = [
-      "bg",
-      "card",
-      "match-bg",
-      "logo-background",
-      "logo",
-      "progressbar",
-      "confirmbutton",
       "player1",
       "player2",
-      "home-background",
       "battlebg",
       "battlebluebg",
       "battleredbg",
@@ -81,7 +72,7 @@ const Round6 = {
     const beforeButton = this.add.image(50, 40, "arrowleft");
     beforeButton.setInteractive();
     beforeButton.on("pointerdown", () => {
-      this.scene.stop("Round1");
+      this.scene.stop("Round6");
       this.scene.stop("BattleFooter");
       this.scene.stop("RoundLoading");
       this.scene.start("DepositedCard");
@@ -237,12 +228,14 @@ const Round6 = {
       }
       return availableTiles;
     };
+
     const botPlay = () => {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       if (botChoice === null) return;
       isBotInteractionAllowed = true;
       this.registry.get("playerRedClickedPos").push(botChoice);
+      counter = 21;
       if (this.registry.get("playerBlueClickedPos").length >= 6) {
         totalClicked = 2;
         if (totalClicked == clickLimit) {
@@ -311,15 +304,61 @@ const Round6 = {
     const nonPlay = () => {
       const availableTiles = getAvailableTiles();
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
-      this.registry
-        .get(
-          currentPlayer === "red"
-            ? "playerRedClickedPos"
-            : "playerBlueClickedPos"
-        )
-        .push(botChoice);
-      currentPlayer = currentPlayer === "red" ? "blue" : "red";
+      totalClicked++;
+      let currentScore = this.registry.get("playerBlueScore");
+      this.registry.set("playerBlueScore", currentScore + this.registry.get("gridValue")[botChoice]);
+      player1Score.setText(this.registry.get("playerBlueScore") + " points");
+      
+      this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
+      currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
+      turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
+      caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+      caretArrow.setTexture(
+        currentPlayer === "red" ? "caretright" : "caretleft"
+      );
+      Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
       updateTiles();
+
+      console.log("totalclicked", totalClicked)
+      if(this.registry.get("isRedBot") && totalClicked != clickLimit) {
+        counter = 21;
+        this.time.delayedCall(3000, () => {
+          botPlay();
+        });
+      }
+      if (this.game.config.firstPlayer == 'red') {
+        
+        tilesGroup.children.iterate((tile) => {
+          tile.disableInteractive();
+        });
+
+        const allRevealedPos = [
+          ...this.registry.get("playerRedClickedPos"),
+          ...this.registry.get("playerBlueClickedPos"),
+        ];
+        const isRedLocked = isLockedFunc(
+          this.registry.get("playerRedClickedPos").slice(-1),
+          allRevealedPos
+        );
+        const isBlueLocked = isLockedFunc(
+          this.registry.get("playerBlueClickedPos").slice(-1),
+          allRevealedPos
+        );
+
+        if (isRedLocked || isBlueLocked) {
+          this.time.delayedCall(2000, () => {
+            stateText.setText("Ending...");
+            this.registry.set("currentRound", 1);
+            this.scene.launch("GridLocked");
+          });
+        } else {
+          this.time.delayedCall(2000, () => {
+            stateText.setText("Ending...");
+            this.registry.set("currentRound", 1);
+            this.scene.launch("RoundLoading");
+          });
+        }
+      }
     };
 
     const initialTileRender = () => {
@@ -924,7 +963,6 @@ const Round6 = {
         let anouncerText = '';
         let anouncerValue = null;
 
-        // Update the tile and move the player
         if (index === this.registry.get("mysteryPos")) {
           this.add
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
@@ -1101,7 +1139,6 @@ const Round6 = {
             ]);
         }
 
-
         else if (index === this.registry.get("trapPos2")) {
           console.log("Clicked trap tile2");
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
@@ -1152,7 +1189,6 @@ const Round6 = {
               index,
             ]);
         }
-
 
         else if (index === this.registry.get("round2RewardPos")) {
           turnText.setText("Reward tile clicked!");
@@ -1205,7 +1241,6 @@ const Round6 = {
               index,
             ]);
         }
-
 
         else if (index === this.registry.get("round5RewardPos")) {
           turnText.setText("Reward tile clicked!");
@@ -1284,8 +1319,6 @@ const Round6 = {
             ]);
         }
 
-
-
         const currentPlayerKey =
           currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
         const currentPlayerScore = this.registry.get(currentPlayerKey);
@@ -1295,16 +1328,11 @@ const Round6 = {
           currentPlayerScore + (this.registry.get("gridValue")[index]==="x2"?this.registry.get("originGridValue")[index]:this.registry.get("gridValue")[index])
         );
 
-        if (currentPlayer === "red") {
-          player2Score.setText(this.registry.get("playerRedScore") + " points");
-        } else {
-          player1Score.setText(this.registry.get("playerBlueScore") + " points");
-        }
+        player1Score.setText(this.registry.get("playerBlueScore") + " points");
+        player2Score.setText(this.registry.get("playerRedScore") + " points");
 
         turnText.setText(anouncerText);
-        // turnText.setText(
-        //   currentPlayer === "blue" ? "Mark's Turn" : "Lily’s Turn"
-        // );
+
         caretArrow.setPosition(currentPlayer === "blue" ? 170 : 230, 140);
         caretArrow.setTexture(
           currentPlayer === "blue" ? "caretleft" : "caretright"
