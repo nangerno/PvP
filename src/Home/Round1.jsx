@@ -34,11 +34,11 @@ const Round1 = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
-    console.log(this.registry.get("trapValue"));
     let isRedBot = this.registry.get("isRedBot");
     let currentPlayer = this.game.config.firstPlayer;
     let point1 = this.registry.get("playerBlueScore");
     let point2 = this.registry.get("playerRedScore");
+    this.registry.set("originGridValue", this.registry.get("gridValue"));
 
     const Bg = this.add.image(
       200,
@@ -635,12 +635,13 @@ const Round1 = {
         const colDiff = Math.abs(lastCol - newCol);
         return rowDiff <= 1 && colDiff <= 1;
       };
-
+      
       if ((lastPosition === undefined || isAdjacent(lastPosition, index)) || (lastPosition === undefined || this.registry.get("teleportEnable"))) {
         totalClicked++;
         
         let anouncerText = '';
         let anouncerValue = null;
+        let originGridValue = null;
         if (index === this.registry.get("mysteryPos")) {
           this.add
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
@@ -822,7 +823,7 @@ const Round1 = {
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
           
           this.add
-            .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
+            .image(x, y, currentPlayer === "red" ? "revealedRedTrapTile" : "revealedBlueTrapTile")
             .setDisplaySize(tileSize, tileSize);
 
           if (this.registry.get("trapValue2").type === "NP") {
@@ -901,7 +902,7 @@ const Round1 = {
 
         this.registry.set(
           currentPlayerKey,
-          currentPlayerScore + this.registry.get("gridValue")[index]
+          currentPlayerScore + (this.registry.get("gridValue")[index]==="x2"?this.registry.get("originGridValue")[index]:this.registry.get("gridValue")[index])
         );
 
         if (currentPlayer === "red") {

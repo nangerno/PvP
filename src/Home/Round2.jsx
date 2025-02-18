@@ -1079,7 +1079,7 @@ const Round2 = {
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
 
           this.add
-            .image(x, y, currentPlayer === "red" ? "revealedBlueTrapTile" : "revealedRedTrapTile")
+            .image(x, y, currentPlayer === "red" ? "revealedRedTrapTile" : "revealedBlueTrapTile")
             .setDisplaySize(tileSize, tileSize);
 
           if (this.registry.get("trapValue2").type === "NP") {
@@ -1215,7 +1215,7 @@ const Round2 = {
 
         this.registry.set(
           currentPlayerKey,
-          currentPlayerScore + this.registry.get("gridValue")[index]
+          currentPlayerScore + (this.registry.get("gridValue")[index]==="x2"?this.registry.get("originGridValue")[index]:this.registry.get("gridValue")[index])
         );
 
 
