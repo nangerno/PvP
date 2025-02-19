@@ -1217,10 +1217,7 @@ const Round7 = {
 
           else if (this.registry.get("round2RewardValue").type === "DP") {
             anouncerText = "Double points next turn";
-            // anouncerValue = this.registry.get("round2RewardValue").value;
-            // let updatedGridValue = [...this.registry.get("gridValue")];
-            // updatedGridValue[index] = anouncerValue;
-            // this.registry.set("gridValue", updatedGridValue);
+
           }
           this.add
             .text(x, y, this.registry.get("gridValue")[index], {
@@ -1269,10 +1266,7 @@ const Round7 = {
 
           else if (this.registry.get("round5RewardValue").type === "DP") {
             anouncerText = "Double points next turn";
-            // anouncerValue = this.registry.get("round5RewardValue").value;
-            // let updatedGridValue = [...this.registry.get("gridValue")];
-            // updatedGridValue[index] = anouncerValue;
-            // this.registry.set("gridValue", updatedGridValue);
+
           }
           this.add
             .text(x, y, this.registry.get("gridValue")[index], {

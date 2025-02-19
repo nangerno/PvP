@@ -34,6 +34,8 @@ const DepositScene = {
     assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
   },
   create: function () {
+    socket.removeAllListeners();
+
     const Bg = this.add.image(200, 400, "bg");
     Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
 
@@ -51,13 +53,6 @@ const DepositScene = {
       .setOrigin(0.5, 0.5);
 
     this.scene.launch("DepositCard");
-
-    
-    
-    
-    
-
-
     
     // Main menu
     const menuBackground = this.add.image(200, 770, "menu");

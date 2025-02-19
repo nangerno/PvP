@@ -71,7 +71,20 @@ const SelectWager = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    button2.on("pointerdown", () => {});
+    button2.on("pointerdown", () => {
+      this.scene.stop("SelectWager");
+      this.scene.launch("PlaceWager");
+    });
+    button2.on("pointerover", () => {
+      graphics2.clear();
+      graphics2.fillStyle(0x12bbcb, 1);
+      graphics2.fillRoundedRect(205, 330, 150, 87, 20);
+    });
+    button2.on("pointerout", () => {
+      graphics2.clear();
+      graphics2.fillStyle(0x12bbcb, 0.5);
+      graphics2.fillRoundedRect(205, 330, 150, 87, 20);
+    });
 
     // Button 3 (50,000 TLY)
     const graphics3 = this.add.graphics();
@@ -89,7 +102,21 @@ const SelectWager = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    button3.on("pointerdown", () => {});
+    button3.on("pointerdown", () => {
+      this.scene.stop("SelectWager");
+      this.scene.launch("PlaceWager");
+    });
+    button3.on("pointerover", () => {
+      graphics3.clear();
+      graphics3.fillStyle(0x12bbcb, 1);
+      graphics3.fillRoundedRect(43, 430, 150, 87, 20);
+    });
+    button3.on("pointerout", () => {
+      graphics3.clear();
+      graphics3.fillStyle(0x12bbcb, 0.5);
+      graphics3.fillRoundedRect(43, 430, 150, 87, 20);
+    });
+
 
     // Button 4 (100,000 TLY)
     const graphics4 = this.add.graphics();
@@ -107,7 +134,21 @@ const SelectWager = {
         align: "center",
       })
       .setOrigin(0.5, 0.5);
-    button4.on("pointerdown", () => {});
+    button4.on("pointerdown", () => {
+      this.scene.stop("SelectWager");
+      this.scene.launch("PlaceWager");
+    });
+    button4.on("pointerover", () => {
+      graphics4.clear();
+      graphics4.fillStyle(0x12bbcb, 1);
+      graphics4.fillRoundedRect(205, 430, 150, 87, 20);
+    });
+    button4.on("pointerout", () => {
+      graphics4.clear();
+      graphics4.fillStyle(0x12bbcb, 0.5);
+      graphics4.fillRoundedRect(205, 430, 150, 87, 20);
+    });
+
   },
 };
 
