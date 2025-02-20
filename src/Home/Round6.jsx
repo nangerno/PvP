@@ -1423,9 +1423,6 @@ const Round6 = {
             });
           }
         }
-
-
-
       } else {
         console.log("Invalid move");
       }

@@ -327,64 +327,42 @@ const Round5 = {
               this.registry.get("playerBlueClickedPos").slice(-1),
               allRevealedPos
             );
-  
-            // if (isRedLocked || isBlueLocked) {
-            //   this.time.delayedCall(2000, () => {
-            //     stateText.setText("Ending...");
-            //     this.registry.set("currentRound", 5);
-            //     this.scene.launch("GridLocked");
-            //   });
-            // } else {
-            this.time.delayedCall(2000, () => {
-              socket.off("update_game_state");
-              stateText.setText("Ending...");
-              this.registry.set("currentRound", 5);
-              if (
-                this.registry.get("playerRedScore") >
-                this.registry.get("playerBlueScore")
-              ) {
-                console.log(
-                  "Red player has a higher score:",
-                  this.registry.get("playerRedScore")
-                );
-                this.scene.launch("Defeat");
-              } else if (
-                this.registry.get("playerRedScore") <
-                this.registry.get("playerBlueScore")
-              ) {
-                console.log(
-                  "Blue player has a higher score:",
-                  this.registry.get("playerBlueScore")
-                );
-                this.scene.launch("Victory");
-              } else {
-                console.log(
-                  "Both players have the same score:",
-                  this.registry.get("playerRedScore")
-                );
-  
+
+            if (isRedLocked || isBlueLocked) {
+              this.time.delayedCall(2000, () => {
+                socket.off("update_game_state");
+                stateText.setText("Ending...");
+                this.registry.set("currentRound", 5);
+                this.scene.launch("GridLocked");
+              });
+            } else {
+              this.time.delayedCall(2000, () => {
+                socket.off("update_game_state");
+                stateText.setText("Ending...");
+                this.registry.set("currentRound", 5);
                 this.scene.launch("RoundLoading");
-              }
-            });
+              });
+            }
           }
-        } else totalClicked++;
-        let currentScore = this.registry.get("playerRedScore");
-        this.registry.set(
-          "playerRedScore",
-          currentScore + this.registry.get("gridValue")[botChoice]
-        );
-        player2Score.setText(this.registry.get("playerRedScore") + " points");
-        isBotInteractionAllowed = false;
-        botClicked = true;
-  
-        currentPlayer = "blue";
-        turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
-        caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
-        caretArrow.setTexture(
-          currentPlayer === "red" ? "caretright" : "caretleft"
-        );
-        Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
-        updateTiles();
+        } 
+        else totalClicked++;
+          let currentScore = this.registry.get("playerRedScore");
+          this.registry.set(
+            "playerRedScore",
+            currentScore + this.registry.get("gridValue")[botChoice]
+          );
+          player2Score.setText(this.registry.get("playerRedScore") + " points");
+          isBotInteractionAllowed = false;
+          botClicked = true;
+    
+          currentPlayer = "blue";
+          turnText.setText(currentPlayer === "red" ? "Liky's Turn" : "Mark’s Turn");
+          caretArrow.setPosition(currentPlayer === "red" ? 230 : 170, 140);
+          caretArrow.setTexture(
+            currentPlayer === "red" ? "caretright" : "caretleft"
+          );
+          Bg.setTexture(currentPlayer === "red" ? "battleredbg" : "battlebluebg");
+          updateTiles();
       };
   
       if (isRedBot && currentPlayer === "red" && !botClicked) {
@@ -442,13 +420,13 @@ const Round5 = {
           if (isRedLocked || isBlueLocked) {
             this.time.delayedCall(2000, () => {
               stateText.setText("Ending...");
-              this.registry.set("currentRound", 1);
+              this.registry.set("currentRound", 5);
               this.scene.launch("GridLocked");
             });
           } else {
             this.time.delayedCall(2000, () => {
               stateText.setText("Ending...");
-              this.registry.set("currentRound", 1);
+              this.registry.set("currentRound", 5);
               this.scene.launch("RoundLoading");
             });
           }
@@ -616,8 +594,6 @@ const Round5 = {
                   .image(x, y, "roundreward")
                   .setDisplaySize(tileSize, tileSize);
               }
-  
-  
             }
   
   
@@ -1595,7 +1571,7 @@ const Round5 = {
     }
     if(this.registry.get("isRedBot")) startRound();
   },
-  update: function () { },
+  update: function () {},
 };
 
 export default Round5;
