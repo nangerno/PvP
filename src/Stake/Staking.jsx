@@ -56,8 +56,8 @@ const Staking = {
       button.setTexture(isTLY ? "TLY" : "TLYLP");
       TLY_Text.setColor(isTLY ? "#ffffff" : "rgba(255,255,255,0.5)");
       TLYLP_Text.setColor(!isTLY ? "#ffffff" : "rgba(255,255,255,0.5)");
-      addText.setText(isTLY ? "Add TLY LP Tokens" : "Add TLY");
-      addText.setX(isTLY ? 130 : 90);
+      addText.setText(isTLY ? "Add TLY LP Tokens" : "Add TLY Tokens");
+      addText.setX(isTLY ? 130 : 120);
     };
     
     const TLYLP_Text = this.add
@@ -77,7 +77,7 @@ const Staking = {
       .setOrigin(0.5, 0.5);
 
     const addText = this.add
-      .text(isTLY ? 130 : 90, 310, isTLY ? "Add TLY LP Tokens" : "Add TLY", {
+      .text(isTLY ? 130 : 120, 310, isTLY ? "Add TLY LP Tokens" : "Add TLY Tokens", {
         fontSize: "16px",
         fontFamily: "Space Grotesk",
         align: "center",
