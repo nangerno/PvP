@@ -44,14 +44,8 @@ const StartGame = {
       this.registry.set("trapValue2", data.pre_data.trapValue2);
       this.registry.set("revealedPos", data.pre_data.revealedPositions);
       this.registry.set("gridValue", data.pre_data.gridValue);
-      this.registry.set(
-        "playerRedClickedPos",
-        data.pre_data.playerRedClickedPos
-      );
-      this.registry.set(
-        "playerBlueClickedPos",
-        data.pre_data.playerBlueClickedPos
-      );
+      this.registry.set("playerRedClickedPos", data.pre_data.playerRedClickedPos);
+      this.registry.set("playerBlueClickedPos", data.pre_data.playerBlueClickedPos);
       this.registry.set("isHeads", data.pre_data.isHeads);
       startGame();
     });
@@ -127,18 +121,17 @@ const StartGame = {
       let tileIndex = 0;
 
       if (this.registry.get("isRedBot")) {
-        const getRandomPosition = (min, max) =>
-          Math.floor(Math.random() * (max - min + 1)) + min;
+        const getRandomPosition = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
         let revealedPositions = [];
         let mysteryTilePos;
-        let gridValue = Array.from({ length: 16 }, () =>
-          getRandomPosition(2, 5)
-        );
+        let gridValue = Array.from({ length: 16 }, () => getRandomPosition(2, 5));
         this.registry.set("gridValue", gridValue);
+        
         let trapPos, trapPos2;
         this.registry.set("playerRedClickedPos", []);
         this.registry.set("playerBlueClickedPos", []);
         let isHeads = Math.random() > 0.5;
+        
         this.registry.set("isHeads", isHeads);
 
         const getRandomTrapValue = () => {
@@ -309,19 +302,17 @@ const StartGame = {
         });
       };
       throwCoin();
-      this.game.config.firstPlayer = this.registry.get("isHeads")
-        ? "blue"
-        : "red";
+      this.game.config.firstPlayer = this.registry.get("isHeads")? "blue" : "red";
       this.time.delayedCall(3000, () => {
         this.add
           .text(
             200,
-            210,
+            220,
             this.registry.get("isHeads")
               ? "You flipped Heads!"
               : "You flipped Tails!",
             {
-              fontSize: "24px",
+              fontSize: "18px",
               fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
@@ -360,7 +351,7 @@ const StartGame = {
             430,
             "2 tiles have been revealed.\n1 mystery tile has been added to the Grid.\nThere are 2 hidden traps. Beware!",
             {
-              fontSize: "20px",
+              fontSize: "18px",
               fontFamily: "Space Grotesk",
               color: "#ffffff",
               align: "center",
@@ -384,7 +375,7 @@ const StartGame = {
           )
           .setOrigin(0.5, 0.5);
           
-        this.time.delayedCall(2000, () => {
+        this.time.delayedCall(4000, () => {
           this.registry.set("playerBlueScore", 0);
           this.registry.set("playerRedScore", 0);
           this.scene.start("Round1");
@@ -395,11 +386,8 @@ const StartGame = {
     this.registry.set("isRedLocked", false);
     this.registry.set("isBlueLocked", false);
 
-
     if(this.registry.get("isRedBot")) startGame();
-  },
-
-  update: function () {},
+  }
 };
 
 export default StartGame;

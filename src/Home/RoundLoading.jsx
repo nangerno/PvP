@@ -56,11 +56,10 @@ const RoundLoading = {
     
     this.add
       .text(200, 430, roundTitle[this.registry.get("currentRound")], {
-        fontSize: "20px",
+        fontSize: "18px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
-        // wordWrap: { width: 400, useAdvancedWrap: true },
       })
       .setOrigin(0.5, 0.5);
 
