@@ -134,8 +134,9 @@ const Round3 = {
 
     const poisonedRedBadge = this.add.image(315, 135, "PoisonedBadge").setVisible(false);
     const poisonedBlueBadge = this.add.image(115, 135, "PoisonedBadge").setVisible(false);
-    if(this.registry.get("poisoned").poisoned && this.registry.get("poisoned").currentRound + 2 >= this.registry.get("currentRound") + 1) {
-      this.registry.get("poisoned").currentPlayer=="red"?poisonedRedBadge.setVisible(true):poisonedBlueBadge.setVisible(false);
+    if (this.registry.get("poisoned").poisoned && this.registry.get("poisoned").currentRound + 2 >= this.registry.get("currentRound") + 1) {
+      this.registry.get("poisoned").currentPlayer == "red" ? poisonedRedBadge.setVisible(true) : poisonedRedBadge.setVisible(false);
+      this.registry.get("poisoned").currentPlayer == "blue" ? poisonedBlueBadge.setVisible(true) : poisonedBlueBadge.setVisible(false);
     }
     else {
       this.registry.set("poisoned", {
@@ -265,13 +266,13 @@ const Round3 = {
 
       counter = 21;
 
-      if(this.registry.get("playerBlueClickedPos").length >= 3) {
+      if (this.registry.get("playerBlueClickedPos").length >= 3) {
         totalClicked = 2;
         if (totalClicked == clickLimit) {
           tilesGroup.children.iterate((tile) => {
             tile.disableInteractive();
           });
-  
+
           const allRevealedPos = [
             ...this.registry.get("playerRedClickedPos"),
             ...this.registry.get("playerBlueClickedPos"),
@@ -284,7 +285,7 @@ const Round3 = {
             this.registry.get("playerBlueClickedPos").slice(-1),
             allRevealedPos
           );
-  
+
           if (isRedLocked || isBlueLocked) {
             this.time.delayedCall(2000, () => {
               socket.off("update_game_state");
@@ -332,13 +333,13 @@ const Round3 = {
 
       isBotInteractionAllowed = false;
       botClicked = true;
-      
+
       currentPlayer = 'blue';
 
       updateTiles();
     };
 
-    
+
     if (isRedBot && currentPlayer === "red" && !botClicked) {
       isPlayerInteractionAllowed = false;
       this.time.delayedCall(2000, () => {
@@ -356,10 +357,10 @@ const Round3 = {
       let currentScore = this.registry.get("playerBlueScore");
       this.registry.set("playerBlueScore", currentScore + this.registry.get("gridValue")[botChoice]);
       player1Score.setText(this.registry.get("playerBlueScore") + " points");
-      
+
       this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
       currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
-      
+
       if (currentPlayer === "blue" && totalClicked !== clickLimit) {
         player1Score.setShadow(2, 2, '#23CD75', 10);
         player1Name.setShadow(2, 2, '#23CD75', 10);
@@ -370,8 +371,7 @@ const Round3 = {
         caretArrow.setTexture("caretleft");
         Bg.setTexture("battlebluebg");
       }
-      else if (currentPlayer === "red" && totalClicked !== clickLimit) 
-      {
+      else if (currentPlayer === "red" && totalClicked !== clickLimit) {
         player2Score.setShadow(2, 2, '#23CD75', 10);
         player2Name.setShadow(2, 2, '#23CD75', 10);
         player1Score.setShadow(0, 0, null, 0);
@@ -384,14 +384,14 @@ const Round3 = {
 
       updateTiles();
 
-      if(this.registry.get("isRedBot") && totalClicked != clickLimit) {
+      if (this.registry.get("isRedBot") && totalClicked != clickLimit) {
         counter = 21;
         this.time.delayedCall(3000, () => {
           botPlay();
         });
       }
       if (this.game.config.firstPlayer == 'red') {
-        
+
         tilesGroup.children.iterate((tile) => {
           tile.disableInteractive();
         });
@@ -464,8 +464,8 @@ const Round3 = {
                 fontWeight: "bold",
               })
               .setOrigin(0.5, 0.5);
-          } 
-          
+          }
+
           else if (tileIndex === this.registry.get("mysteryPos")) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
@@ -505,8 +505,8 @@ const Round3 = {
                 .image(x, y, "roundmystery")
                 .setDisplaySize(tileSize, tileSize);
             }
-          } 
-          
+          }
+
           else if (tileIndex === this.registry.get("trapPos") || tileIndex === this.registry.get("trapPos2")) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
@@ -519,7 +519,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "revealedRedTrapTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -532,7 +532,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "revealedBlueTrapTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -547,7 +547,7 @@ const Round3 = {
                 .setDisplaySize(tileSize, tileSize);
             }
           }
-          
+
           else if (tileIndex === this.registry.get("round2RewardPos")) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
@@ -560,7 +560,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "redRewardTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -573,7 +573,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "blueRewardTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -584,10 +584,10 @@ const Round3 = {
                 .setOrigin(0.5, 0.5);
             } else {
               tile = this.add
-              .image(x, y, "roundreward")
-              .setDisplaySize(tileSize, tileSize);
+                .image(x, y, "roundreward")
+                .setDisplaySize(tileSize, tileSize);
             }
-          } 
+          }
 
           else if (this.registry.get("playerBlueClickedPos").includes(tileIndex)) {
             tile = this.add
@@ -607,8 +607,8 @@ const Round3 = {
                 }
               )
               .setOrigin(0.5, 0.5);
-          } 
-          
+          }
+
           else if (this.registry.get("playerRedClickedPos").includes(tileIndex)) {
             tile = this.add
               .image(x, y, "previousred")
@@ -627,8 +627,8 @@ const Round3 = {
                 }
               )
               .setOrigin(0.5, 0.5);
-          } 
-          
+          }
+
           else {
             tile = this.add
               .image(x, y, "unreveal")
@@ -648,7 +648,7 @@ const Round3 = {
             );
           }
 
-          else if( isRedBot && currentPlayer == 'blue' ) {
+          else if (isRedBot && currentPlayer == 'blue') {
             tile.on(
               "pointerdown",
               ((index) => {
@@ -703,8 +703,8 @@ const Round3 = {
                 fontWeight: "bold",
               })
               .setOrigin(0.5, 0.5);
-          } 
-          
+          }
+
           else if (tileIndex === this.registry.get("mysteryPos")) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
@@ -744,8 +744,8 @@ const Round3 = {
                 .image(x, y, "roundmystery")
                 .setDisplaySize(tileSize, tileSize);
             }
-          } 
-                
+          }
+
           else if (tileIndex === this.registry.get("trapPos") || tileIndex === this.registry.get("trapPos2")) {
             const isRedTile = this.registry
               .get("playerRedClickedPos")
@@ -758,7 +758,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "revealedRedTrapTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -771,7 +771,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "revealedBlueTrapTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -799,7 +799,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "redRewardTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -812,7 +812,7 @@ const Round3 = {
               tile = this.add
                 .image(x, y, "blueRewardTile")
                 .setDisplaySize(tileSize, tileSize);
-                this.add
+              this.add
                 .text(x, y, this.registry.get("gridValue")[tileIndex], {
                   fontSize: "24px",
                   fontFamily: "Space Grotesk",
@@ -823,12 +823,12 @@ const Round3 = {
                 .setOrigin(0.5, 0.5);
             } else {
               tile = this.add
-              .image(x, y, "roundreward")
-              .setDisplaySize(tileSize, tileSize);
+                .image(x, y, "roundreward")
+                .setDisplaySize(tileSize, tileSize);
             }
-            
-            
-          } 
+
+
+          }
 
           else if (this.registry.get("playerBlueClickedPos").includes(tileIndex)) {
             tile = this.add
@@ -848,8 +848,8 @@ const Round3 = {
                 }
               )
               .setOrigin(0.5, 0.5);
-          } 
-          
+          }
+
           else if (this.registry.get("playerRedClickedPos").includes(tileIndex)) {
             tile = this.add
               .image(x, y, "previousred")
@@ -868,8 +868,8 @@ const Round3 = {
                 }
               )
               .setOrigin(0.5, 0.5);
-          } 
-          
+          }
+
           else {
             tile = this.add
               .image(x, y, "unreveal")
@@ -918,8 +918,8 @@ const Round3 = {
             ? this.registry.get("playerBlueClickedPos").slice(-1)[0]
             : undefined
           : this.registry.get("playerRedClickedPos").length > 0
-          ? this.registry.get("playerRedClickedPos").slice(-1)[0]
-          : undefined;
+            ? this.registry.get("playerRedClickedPos").slice(-1)[0]
+            : undefined;
 
       const isAdjacent = (lastPos, newPos) => {
         const lastRow = Math.floor(lastPos / gridSize);
@@ -932,7 +932,7 @@ const Round3 = {
       };
 
       if ((lastPosition === undefined || isAdjacent(lastPosition, index)) || (lastPosition === undefined || this.registry.get("teleportEnable"))) {
-        
+
         totalClicked++;
 
         let anouncerText = '';
@@ -944,7 +944,7 @@ const Round3 = {
             .image(x, y, currentPlayer === "red" ? "redMysteryTile" : "blueMysteryTile")
             .setDisplaySize(tileSize, tileSize);
 
-          if(isRedBot && currentPlayer === "red") tempText = "Your opponent selected a mystery tile";
+          if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a mystery tile";
           else tempText = "You selected a mystery tile";
 
           if (typeof this.registry.get("mysteryValue").value === "object" && this.registry.get("mysteryValue").value !== null) {
@@ -964,7 +964,7 @@ const Round3 = {
 
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
-              if(currentPlayer === "red") {
+              if (currentPlayer === "red") {
                 this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
               }
               else {
@@ -998,7 +998,7 @@ const Round3 = {
               anouncerValue = this.registry.get("mysteryValue").value.value;
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
-              if(currentPlayer === "red") {
+              if (currentPlayer === "red") {
                 this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
               }
               else {
@@ -1054,10 +1054,10 @@ const Round3 = {
               index,
             ]);
         }
-        
+
         else if (this.registry.get("revealedPos").includes(index)) {
           console.log("Revealed tile clicked!");
-          if(isRedBot && currentPlayer === "red") tempText = "Your opponent selected a revealed tile";
+          if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a revealed tile";
           else tempText = "You selected a revealed tile";
           anouncerText = `Revealed tile: ${this.registry.get("gridValue")[index]} points`;
           this.add
@@ -1082,10 +1082,10 @@ const Round3 = {
               index,
             ]);
         }
-        
+
         else if (index === this.registry.get("trapPos")) {
           console.log("Clicked trap tile");
-          if(isRedBot && currentPlayer === "red") tempText = "Your opponent selected a trap tile";
+          if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a trap tile";
           else tempText = "You selected a trap tile";
 
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
@@ -1107,7 +1107,7 @@ const Round3 = {
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[index] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
-            if(currentPlayer === "red") {
+            if (currentPlayer === "red") {
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
               this.registry.set("playerRedScore", currentRedScore + this.registry.get("mysteryValue").value.value);
@@ -1155,9 +1155,9 @@ const Round3 = {
         else if (index === this.registry.get("trapPos2")) {
           console.log("Clicked trap tile2");
 
-          if(isRedBot && currentPlayer === "red") tempText = "Your opponent selected a trap tile";
+          if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a trap tile";
           else tempText = "You selected a trap tile";
-          
+
           this.add.image(x, y, "roundtrap").setDisplaySize(tileSize, tileSize);
 
           this.add
@@ -1180,8 +1180,8 @@ const Round3 = {
 
             let currentRedScore = this.registry.get("playerRedScore");
             let currentBlueScore = this.registry.get("playerBlueScore");
-            
-            if(currentPlayer === "red") {
+
+            if (currentPlayer === "red") {
               this.registry.set("playerRedScore", currentRedScore + this.registry.get("mysteryValue").value.value);
               this.registry.set("playerBlueScore", currentBlueScore - this.registry.get("mysteryValue").value.value);
             }
@@ -1222,10 +1222,10 @@ const Round3 = {
               index,
             ]);
         }
-        
+
         else if (index === this.registry.get("round2RewardPos")) {
           console.log("round2Reward tile clicked");
-          if(isRedBot && currentPlayer === "red") tempText = "Your opponent selected a reward tile";
+          if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a reward tile";
           else tempText = "You selected a reward tile";
 
           this.add
@@ -1248,7 +1248,7 @@ const Round3 = {
             anouncerValue = this.registry.get("round2RewardValue").value;
             let currentRedScore = this.registry.get("playerRedScore");
             let currentBlueScore = this.registry.get("playerBlueScore");
-            if(currentPlayer === "red") {
+            if (currentPlayer === "red") {
               this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
             }
             else {
@@ -1300,13 +1300,13 @@ const Round3 = {
             .setOrigin(0.5, 0.5);
           currentPlayer === "blue"
             ? this.registry.set("playerBlueClickedPos", [
-                ...(this.registry.get("playerBlueClickedPos") || []),
-                index,
-              ])
+              ...(this.registry.get("playerBlueClickedPos") || []),
+              index,
+            ])
             : this.registry.set("playerRedClickedPos", [
-                ...(this.registry.get("playerRedClickedPos") || []),
-                index,
-              ]);
+              ...(this.registry.get("playerRedClickedPos") || []),
+              index,
+            ]);
         }
 
         const currentPlayerKey =
@@ -1318,7 +1318,7 @@ const Round3 = {
           currentPlayerScore + this.registry.get("gridValue")[index]
         );
 
-        currentPlayer === "red" ? player2Score.setText(this.registry.get("playerRedScore") + " points"):player1Score.setText(this.registry.get("playerBlueScore") + " points");
+        currentPlayer === "red" ? player2Score.setText(this.registry.get("playerRedScore") + " points") : player1Score.setText(this.registry.get("playerBlueScore") + " points");
 
         if (currentPlayer === "blue" && totalClicked !== clickLimit) {
           player2Score.setShadow(2, 2, '#23CD75', 10);
@@ -1330,17 +1330,17 @@ const Round3 = {
           caretArrow.setTexture("caretright");
           Bg.setTexture("battleredbg");
         }
-        else if(currentPlayer ==="red" && totalClicked !== clickLimit) {
-            player1Score.setShadow(2, 2, '#23CD75', 10);
-            player1Name.setShadow(2, 2, '#23CD75', 10);
-            player2Score.setShadow(0, 0, null, 0);
-            player2Name.setShadow(0, 0, null, 0);
-            turnText.setText(`Your opponent gained ${this.registry.get("gridValue")[index]} points`);
-            caretArrow.setPosition(170, 140);
-            caretArrow.setTexture("caretleft");
-            Bg.setTexture("battlebluebg");
+        else if (currentPlayer === "red" && totalClicked !== clickLimit) {
+          player1Score.setShadow(2, 2, '#23CD75', 10);
+          player1Name.setShadow(2, 2, '#23CD75', 10);
+          player2Score.setShadow(0, 0, null, 0);
+          player2Name.setShadow(0, 0, null, 0);
+          turnText.setText(`Your opponent gained ${this.registry.get("gridValue")[index]} points`);
+          caretArrow.setPosition(170, 140);
+          caretArrow.setTexture("caretleft");
+          Bg.setTexture("battlebluebg");
         }
-        
+
         turnText.setText(tempText + "\n" + anouncerText);
         currentPlayer = currentPlayer === "red" ? "blue" : "red";
 
@@ -1361,12 +1361,12 @@ const Round3 = {
           totalClicked: totalClicked,
         });
 
-        if(isRedBot) {
+        if (isRedBot) {
           if (totalClicked == clickLimit) {
             tilesGroup.children.iterate((tile) => {
               tile.disableInteractive();
             });
-    
+
             const allRevealedPos = [
               ...this.registry.get("playerRedClickedPos"),
               ...this.registry.get("playerBlueClickedPos"),
@@ -1379,7 +1379,7 @@ const Round3 = {
               this.registry.get("playerBlueClickedPos").slice(-1),
               allRevealedPos
             );
-    
+
             if (isRedLocked) {
               this.time.delayedCall(2000, () => {
                 stateText.setText("Ending...");
@@ -1387,8 +1387,8 @@ const Round3 = {
                 this.registry.set("isRedLocked", true);
                 this.scene.launch("GridLocked");
               });
-            } 
-            else if(isBlueLocked) {
+            }
+            else if (isBlueLocked) {
               this.time.delayedCall(2000, () => {
                 stateText.setText("Ending...");
                 this.registry.set("currentRound", 3);
@@ -1416,7 +1416,7 @@ const Round3 = {
       this.registry.set("playerBlueClickedPos", newState.playerBlueClickedPos);
       this.registry.set("playerRedClickedPos", newState.playerRedClickedPos);
       currentPlayer = newState.currentPlayer;
-      
+
       if (newState.isYourTurnID === socket.id) {
         turnText.setText("It's your turn!");
         isPlayerInteractionAllowed = true;
@@ -1469,8 +1469,8 @@ const Round3 = {
         );
 
         if (isRedLocked || isBlueLocked) {
-          if(isRedLocked) this.registry.set("isRedLocked", true);
-          if(isBlueLocked) this.registry.set("isBlueLocked", true);
+          if (isRedLocked) this.registry.set("isRedLocked", true);
+          if (isBlueLocked) this.registry.set("isBlueLocked", true);
           this.time.delayedCall(2000, () => {
 
             socket.off("update_game_state");
