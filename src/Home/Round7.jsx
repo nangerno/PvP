@@ -264,6 +264,210 @@ const Round7 = {
       }
       else this.registry.get("playerBlueClickedPos").push(botChoice);
 
+
+
+
+
+      let tempText = '';
+      let anouncerText = '';
+      let anouncerValue = null;
+
+      if (botChoice === this.registry.get("mysteryPos")) {
+        if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a mystery tile";
+        else tempText = "You selected a mystery tile";
+      
+        if (typeof this.registry.get("mysteryValue").value === "object" && this.registry.get("mysteryValue").value !== null) {
+          if (this.registry.get("mysteryValue").value.type === "NP") {
+            anouncerText = `Trap: ${this.registry.get("mysteryValue").value.value} points`;
+            anouncerValue = this.registry.get("mysteryValue").value.value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[botChoice] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          else if (this.registry.get("mysteryValue").value.type === "RGP") {
+            anouncerText = `Lose ${this.registry.get("mysteryValue").value.value} points to opponent`;
+            anouncerValue = this.registry.get("mysteryValue").value.value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[botChoice] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+      
+            let currentRedScore = this.registry.get("playerRedScore");
+            let currentBlueScore = this.registry.get("playerBlueScore");
+            if (currentPlayer === "red") {
+              this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
+            }
+            else {
+              this.registry.set("playerRedScore", currentRedScore - anouncerValue);
+            }
+          }
+          else if (this.registry.get("mysteryValue").value.type === "X") {
+            anouncerText = "Lose random ability";
+          }
+          else if (this.registry.get("mysteryValue").value.type === "P") {
+            anouncerText = "Poisoned for each turn";
+            this.registry.set("poisoned", {
+              currentRound: 1,
+              currentPlayer: currentPlayer,
+              poisoned: true
+            });
+          }
+          else if (this.registry.get("mysteryValue").value.type === "HP") {
+            anouncerText = `High Points: ${this.registry.get("mysteryValue").value.value} points`;
+            anouncerValue = this.registry.get("mysteryValue").value.value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[botChoice] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          else if (this.registry.get("mysteryValue").value.type === "TP") {
+            anouncerText = "Gain 1 trap protection";
+          }
+      
+          else if (this.registry.get("mysteryValue").value.type === "SP") {
+            anouncerText = `Steal points: ${this.registry.get("mysteryValue").value.value} points`;
+            anouncerValue = this.registry.get("mysteryValue").value.value;
+            let currentRedScore = this.registry.get("playerRedScore");
+            let currentBlueScore = this.registry.get("playerBlueScore");
+            if (currentPlayer === "red") {
+              this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
+            }
+            else {
+              this.registry.set("playerRedScore", currentRedScore - anouncerValue);
+            }
+          }
+          else if (this.registry.get("mysteryValue").value.type === "DP") {
+            anouncerText = "x2 points next turn";
+            this.registry.set("doubled", {
+              currentRound: 1,
+              currentPlayer: currentPlayer,
+              enable: true
+            });
+          }
+        }
+        else {
+          if (this.registry.get("mysteryValue").type === "NE") {
+            anouncerText = "No Effect";
+            anouncerValue = this.registry.get("mysteryValue").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[botChoice] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+          else if (this.registry.get("mysteryValue").type === "M") {
+            anouncerText = `Mystery: ${this.registry.get("mysteryValue").value} points`;
+            anouncerValue = this.registry.get("mysteryValue").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[botChoice] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+        }
+      }
+      
+      else if (this.registry.get("revealedPos").includes(botChoice)) {
+        console.log("Revealed tile clicked!");
+        if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a revealed tile";
+        else tempText = "You selected a revealed tile";
+        anouncerText = `Revealed tile: ${this.registry.get("gridValue")[botChoice]} points`;
+      }
+      
+      else if (botChoice === this.registry.get("trapPos")) {
+        console.log("Clicked trap tile");
+        if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a trap tile";
+        else tempText = "You selected a trap tile";
+      
+        if (this.registry.get("trapValue").type === "NP") {
+          anouncerText = `Trap: ${this.registry.get("trapValue").value} points`;
+          anouncerValue = this.registry.get("trapValue").value;
+          let updatedGridValue = [...this.registry.get("gridValue")];
+          updatedGridValue[botChoice] = anouncerValue;
+          this.registry.set("gridValue", updatedGridValue);
+        }
+        else if (this.registry.get("trapValue").type === "RGP") {
+          anouncerText = `Random number: ${this.registry.get("trapValue").value} points`;
+          anouncerValue = this.registry.get("trapValue").value;
+          let updatedGridValue = [...this.registry.get("gridValue")];
+          updatedGridValue[botChoice] = anouncerValue;
+          this.registry.set("gridValue", updatedGridValue);
+          if (currentPlayer === "red") {
+            let currentRedScore = this.registry.get("playerRedScore");
+            let currentBlueScore = this.registry.get("playerBlueScore");
+            this.registry.set("playerRedScore", currentRedScore + this.registry.get("mysteryValue").value.value);
+            this.registry.set("playerBlueScore", currentBlueScore - this.registry.get("mysteryValue").value.value);
+          }
+          else {
+            let currentRedScore = this.registry.get("playerRedScore");
+            let currentBlueScore = this.registry.get("playerBlueScore");
+            this.registry.set("playerRedScore", currentRedScore - this.registry.get("mysteryValue").value.value);
+            this.registry.set("playerBlueScore", currentBlueScore + this.registry.get("mysteryValue").value.value);
+          }
+        }
+        else if (this.registry.get("trapValue").type === "X") {
+          anouncerText = "Lose random ability";
+        }
+        else if (this.registry.get("trapValue").type === "P") {
+          anouncerText = "Poisoned for each turn";
+          this.registry.set("poisoned", {
+            poisoned: true,
+            currentPlayer: currentPlayer,
+            currentRound: 1
+          });
+        }
+      }
+      
+      else if (botChoice === this.registry.get("trapPos2")) {
+        console.log("Clicked trap tile2");
+      
+        if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a trap tile";
+        else tempText = "You selected a trap tile";
+      
+        if (this.registry.get("trapValue2").type === "NP") {
+          anouncerText = `Trap: ${this.registry.get("trapValue2").value} points`;
+          anouncerValue = this.registry.get("trapValue2").value;
+          let updatedGridValue = [...this.registry.get("gridValue")];
+          updatedGridValue[botChoice] = anouncerValue;
+          this.registry.set("gridValue", updatedGridValue);
+        }
+        else if (this.registry.get("trapValue2").type === "RGP") {
+          anouncerText = `Random number: ${this.registry.get("trapValue2").value} points`;
+          anouncerValue = this.registry.get("trapValue2").value;
+          let updatedGridValue = [...this.registry.get("gridValue")];
+          updatedGridValue[botChoice] = anouncerValue;
+          this.registry.set("gridValue", updatedGridValue);
+      
+          let currentRedScore = this.registry.get("playerRedScore");
+          let currentBlueScore = this.registry.get("playerBlueScore");
+      
+          if (currentPlayer === "red") {
+            this.registry.set("playerRedScore", currentRedScore + this.registry.get("mysteryValue").value.value);
+            this.registry.set("playerBlueScore", currentBlueScore - this.registry.get("mysteryValue").value.value);
+          }
+          else {
+            this.registry.set("playerRedScore", currentRedScore - this.registry.get("mysteryValue").value.value);
+            this.registry.set("playerBlueScore", currentBlueScore + this.registry.get("mysteryValue").value.value);
+          }
+        }
+        else if (this.registry.get("trapValue2").type === "X") {
+          anouncerText = "Lose random ability";
+        }
+        else if (this.registry.get("trapValue2").type === "P") {
+          anouncerText = "Poisoned for each turn";
+          this.registry.set("poisoned", {
+            poisoned: true,
+            currentPlayer: currentPlayer,
+            currentRound: 1
+          });
+        }
+      }
+      
+      else {
+        console.log("Unrevealed tile clicked!");
+        if (isRedBot && currentPlayer === "red") anouncerText = `Your opponent gained ${this.registry.get("gridValue")[botChoice]} points`;
+        else anouncerText = `You gained ${this.registry.get("gridValue")[botChoice]} points`;
+        tempText = '';
+      }
+
+      turnText.setText(tempText + "\n" + anouncerText);
+
+
+
       counter = 21;
       if (this.registry.get("playerBlueClickedPos").length >= 7) {
         totalClicked = 2;
@@ -1423,6 +1627,10 @@ const Round7 = {
         }
 
         else {
+          console.log("Unrevealed tile clicked!");
+          if (isRedBot && currentPlayer === "red") tempText = `Your opponent gained ${this.registry.get("gridValue")[index]} points`;
+          else tempText = `You gained ${this.registry.get("gridValue")[index]} points`;
+          anouncerText = '';
           this.add
             .image(x, y, currentPlayer === "red" ? "red" : "blue")
             .setDisplaySize(tileSize, tileSize);

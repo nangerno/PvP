@@ -167,7 +167,7 @@ const StartGame = {
           } else if (randomNum < 75) {
             const stealPoints = Math.floor(Math.random() * 2) + 1;
             // Random number between 1 and 2
-            return { type: "SP", value: `S${stealPoints}` };
+            return { type: "SP", value: stealPoints };
           } else {
             // 25% chance: Double points next turn
             return { type: "DP", value: "x2" };

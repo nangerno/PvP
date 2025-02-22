@@ -52,7 +52,7 @@ const GuideScene = {
     });
     closeButton.on("pointerdown", () => {
       this.scene.stop("GuideScene");
-      this.scene.start("DepositScene");
+      this.scene.start("DepositedCard");
     });
   },
 };
