@@ -1692,28 +1692,28 @@ const Round6 = {
           this.time.delayedCall(1000, botPlay);
         }
 
-        const allRevealedPos = [
-          ...this.registry.get("playerRedClickedPos"),
-          ...this.registry.get("playerBlueClickedPos"),
-        ];
-        const isRedLocked = isLockedFunc(
-          this.registry.get("playerRedClickedPos").slice(-1),
-          allRevealedPos
-        );
-        const isBlueLocked = isLockedFunc(
-          this.registry.get("playerBlueClickedPos").slice(-1),
-          allRevealedPos
-        );
+        // const allRevealedPos = [
+        //   ...this.registry.get("playerRedClickedPos"),
+        //   ...this.registry.get("playerBlueClickedPos"),
+        // ];
+        // const isRedLocked = isLockedFunc(
+        //   this.registry.get("playerRedClickedPos").slice(-1),
+        //   allRevealedPos
+        // );
+        // const isBlueLocked = isLockedFunc(
+        //   this.registry.get("playerBlueClickedPos").slice(-1),
+        //   allRevealedPos
+        // );
 
-        if (isRedLocked || isBlueLocked) {
-          if (isRedLocked) this.registry.set("isRedLocked", true);
-          if (isBlueLocked) this.registry.set("isBlueLocked", true);
-          this.time.delayedCall(2000, () => {
-            stateText.setText("Ending...");
-            this.registry.set("currentRound", 6);
-            this.scene.launch("GridLocked");
-          });
-        }
+        // if (isRedLocked || isBlueLocked) {
+        //   if (isRedLocked) this.registry.set("isRedLocked", true);
+        //   if (isBlueLocked) this.registry.set("isBlueLocked", true);
+        //   this.time.delayedCall(2000, () => {
+        //     stateText.setText("Ending...");
+        //     this.registry.set("currentRound", 6);
+        //     this.scene.launch("GridLocked");
+        //   });
+        // }
 
         socket.emit("clicked_tile", {
           updatedGridValue: this.registry.get("gridValue"),
