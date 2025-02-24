@@ -302,7 +302,7 @@ const Round6 = {
           else if (this.registry.get("mysteryValue").value.type === "P") {
             anouncerText = "Poisoned for each turn";
             this.registry.set("poisoned", {
-              currentRound: 1,
+              currentRound: 6,
               currentPlayer: currentPlayer,
               poisoned: true
             });
@@ -333,7 +333,7 @@ const Round6 = {
           else if (this.registry.get("mysteryValue").value.type === "DP") {
             anouncerText = "x2 points next turn";
             this.registry.set("doubled", {
-              currentRound: 1,
+              currentRound: 6,
               currentPlayer: currentPlayer,
               enable: true
             });
@@ -403,7 +403,7 @@ const Round6 = {
           this.registry.set("poisoned", {
             poisoned: true,
             currentPlayer: currentPlayer,
-            currentRound: 1
+            currentRound: 6
           });
         }
       }
@@ -448,7 +448,85 @@ const Round6 = {
           this.registry.set("poisoned", {
             poisoned: true,
             currentPlayer: currentPlayer,
-            currentRound: 1
+            currentRound: 6
+          });
+        }
+      }
+
+      else if (botChoice === this.registry.get("round2RewardPos")) {
+        console.log("round2Reward tile clicked");
+        if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a reward tile";
+        else tempText = "You selected a reward tile";
+
+        if (this.registry.get("round2RewardValue").type === "HP") {
+          anouncerText = `High Points: ${this.registry.get("round2RewardValue").value} points`;
+          anouncerValue = this.registry.get("round2RewardValue").value;
+          let updatedGridValue = [...this.registry.get("gridValue")];
+          updatedGridValue[botChoice] = anouncerValue;
+          this.registry.set("gridValue", updatedGridValue);
+        }
+
+        else if (this.registry.get("round2RewardValue").type === "TP") {
+          anouncerText = "Gain 1 trap protection";
+        }
+        else if (this.registry.get("round2RewardValue").type === "SP") {
+          anouncerText = `Steal Points: ${this.registry.get("round2RewardValue").value} points`;
+          anouncerValue = this.registry.get("round2RewardValue").value;
+          let currentRedScore = this.registry.get("playerRedScore");
+          let currentBlueScore = this.registry.get("playerBlueScore");
+          if (currentPlayer === "red") {
+            this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
+          }
+          else {
+            this.registry.set("playerRedScore", currentRedScore - anouncerValue);
+          }
+        }
+
+        else if (this.registry.get("round2RewardValue").type === "DP") {
+          anouncerText = "x2 points next turn";
+          this.registry.set("doubled", {
+            currentRound: 6,
+            currentPlayer: currentPlayer,
+            enable: true
+          });
+        }
+      }
+
+      else if (botChoice === this.registry.get("round5RewardPos")) {
+        console.log("round5Reward tile clicked");
+        if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a reward tile";
+        else tempText = "You selected a reward tile";
+
+        if (this.registry.get("round5RewardValue").type === "HP") {
+          anouncerText = `High Points: ${this.registry.get("round5RewardValue").value} points`;
+          anouncerValue = this.registry.get("round5RewardValue").value;
+          let updatedGridValue = [...this.registry.get("gridValue")];
+          updatedGridValue[botChoice] = anouncerValue;
+          this.registry.set("gridValue", updatedGridValue);
+        }
+
+        else if (this.registry.get("round5RewardValue").type === "TP") {
+          anouncerText = "Gain 1 trap protection";
+        }
+        else if (this.registry.get("round5RewardValue").type === "SP") {
+          anouncerText = `Steal Points: ${this.registry.get("round5RewardValue").value} points`;
+          anouncerValue = this.registry.get("round5RewardValue").value;
+          let currentRedScore = this.registry.get("playerRedScore");
+          let currentBlueScore = this.registry.get("playerBlueScore");
+          if (currentPlayer === "red") {
+            this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
+          }
+          else {
+            this.registry.set("playerRedScore", currentRedScore - anouncerValue);
+          }
+        }
+
+        else if (this.registry.get("round5RewardValue").type === "DP") {
+          anouncerText = "x2 points next turn";
+          this.registry.set("doubled", {
+            currentRound: 6,
+            currentPlayer: currentPlayer,
+            enable: true
           });
         }
       }

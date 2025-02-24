@@ -338,9 +338,6 @@ const Round2 = {
         }
         else this.registry.get("playerBlueClickedPos").push(botChoice);
 
-
-
-
         let tempText = '';
         let anouncerText = '';
         let anouncerValue = null;
@@ -379,7 +376,7 @@ const Round2 = {
             else if (this.registry.get("mysteryValue").value.type === "P") {
               anouncerText = "Poisoned for each turn";
               this.registry.set("poisoned", {
-                currentRound: 1,
+                currentRound: 2,
                 currentPlayer: currentPlayer,
                 poisoned: true
               });
@@ -410,7 +407,7 @@ const Round2 = {
             else if (this.registry.get("mysteryValue").value.type === "DP") {
               anouncerText = "x2 points next turn";
               this.registry.set("doubled", {
-                currentRound: 1,
+                currentRound: 2,
                 currentPlayer: currentPlayer,
                 enable: true
               });
@@ -480,7 +477,7 @@ const Round2 = {
             this.registry.set("poisoned", {
               poisoned: true,
               currentPlayer: currentPlayer,
-              currentRound: 1
+              currentRound: 2
             });
           }
         }
@@ -525,7 +522,47 @@ const Round2 = {
             this.registry.set("poisoned", {
               poisoned: true,
               currentPlayer: currentPlayer,
-              currentRound: 1
+              currentRound: 2
+            });
+          }
+        }
+
+
+        else if (botChoice === this.registry.get("round2RewardPos")) {
+          console.log("round2Reward tile clicked");
+          if (isRedBot && currentPlayer === "red") tempText = "Your opponent selected a reward tile";
+          else tempText = "You selected a reward tile";
+
+          if (this.registry.get("round2RewardValue").type === "HP") {
+            anouncerText = `High Points: ${this.registry.get("round2RewardValue").value} points`;
+            anouncerValue = this.registry.get("round2RewardValue").value;
+            let updatedGridValue = [...this.registry.get("gridValue")];
+            updatedGridValue[botChoice] = anouncerValue;
+            this.registry.set("gridValue", updatedGridValue);
+          }
+
+          else if (this.registry.get("round2RewardValue").type === "TP") {
+            anouncerText = "Gain 1 trap protection";
+          }
+          else if (this.registry.get("round2RewardValue").type === "SP") {
+            anouncerText = `Steal Points: ${this.registry.get("round2RewardValue").value} points`;
+            anouncerValue = this.registry.get("round2RewardValue").value;
+            let currentRedScore = this.registry.get("playerRedScore");
+            let currentBlueScore = this.registry.get("playerBlueScore");
+            if (currentPlayer === "red") {
+              this.registry.set("playerBlueScore", currentBlueScore - anouncerValue);
+            }
+            else {
+              this.registry.set("playerRedScore", currentRedScore - anouncerValue);
+            }
+          }
+
+          else if (this.registry.get("round2RewardValue").type === "DP") {
+            anouncerText = "x2 points next turn";
+            this.registry.set("doubled", {
+              currentRound: 2,
+              currentPlayer: currentPlayer,
+              enable: true
             });
           }
         }
@@ -1608,6 +1645,30 @@ const Round2 = {
           if (currentPlayer === "red" && !botClicked && isRedBot) {
             isPlayerInteractionAllowed = false;
             this.time.delayedCall(2000, botPlay);
+          }
+
+
+          const allRevealedPos = [
+            ...this.registry.get("playerRedClickedPos"),
+            ...this.registry.get("playerBlueClickedPos"),
+          ];
+          const isRedLocked = isLockedFunc(
+            this.registry.get("playerRedClickedPos").slice(-1),
+            allRevealedPos
+          );
+          const isBlueLocked = isLockedFunc(
+            this.registry.get("playerBlueClickedPos").slice(-1),
+            allRevealedPos
+          );
+
+          if (isRedLocked || isBlueLocked) {
+            if (isRedLocked) this.registry.set("isRedLocked", true);
+            if (isBlueLocked) this.registry.set("isBlueLocked", true);
+            this.time.delayedCall(2000, () => {
+              stateText.setText("Ending...");
+              this.registry.set("currentRound", 2);
+              this.scene.launch("GridLocked");
+            });
           }
 
           socket.emit("clicked_tile", {

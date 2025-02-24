@@ -470,12 +470,12 @@ const Round1 = {
           });
         }
       }
-      
+            
       else {
         console.log("Unrevealed tile clicked!");
         if (isRedBot && currentPlayer === "red") tempText = `Your opponent gained ${this.registry.get("gridValue")[botChoice]} points`;
         else tempText = `You gained ${this.registry.get("gridValue")[botChoice]} points`;
-        anouncerText = ' ';
+        anouncerText = '';
       }
 
       turnText.setText(tempText + "\n" + anouncerText);
@@ -1216,7 +1216,7 @@ const Round1 = {
           console.log("Unrevealed tile clicked!");
           if (isRedBot && currentPlayer === "red") tempText = `Your opponent gained ${this.registry.get("gridValue")[index]} points`;
           else tempText = `You gained ${this.registry.get("gridValue")[index]} points`;
-          anouncerText = ' ';
+          anouncerText = '';
 
           this.add
             .image(x, y, currentPlayer === "red" ? "red" : "blue")
