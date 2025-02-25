@@ -20,14 +20,25 @@ const GridLocked = {
       console.log("completed playing video")
     }, this)
 
-    this.registry.get("detectColor").color === "red" ? "isRedLocked" : "isBlueLocked";
     
-    console.log(">>>???????", socket.id);
+    console.log()
+    let whichScene = null;
+    if(this.registry.get("detectColor").socketID === socket.id) {
+      whichScene = this.registry.get(this.registry.get("detectColor").color)?"DEFEAT":"VICTORY";
+    }
+    else {
+      whichScene = this.registry.get(this.registry.get("detectColor").color)?"VICTORY":"DEFEAT";
+    }
+
+    if(this.registry.get("isRedBot")) {
+      this.registry.get("isRedLocked")?"DEFEAT":"VICTORY";
+      this.registry.get("isBlueLocked")?"VICTORY":"DEFEAT";
+    }
 
     this.registry.set("isRedLocked", false);
     this.registry.set("isBlueLocked", false);
 
-    this.add.text(200, 360, this.registry.get("isRedLocked")?"VICTORY":"DEFEAT", {
+    this.add.text(200, 360, whichScene, {
         fontSize: "bold 48px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

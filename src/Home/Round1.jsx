@@ -49,7 +49,7 @@ const Round1 = {
     this.registry.set("originGridValue", this.registry.get("gridValue"));
     this.registry.set("detectColor", {
       socketID: this.registry.get("firstPlayerID"),
-      color: currentPlayer
+      color: currentPlayer=="red"?"isRedLocked":"isBlueLocked"
     });
 
     let tempPlayer = "";
