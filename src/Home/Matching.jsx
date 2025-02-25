@@ -41,18 +41,17 @@ const Matching = {
       
     socket.emit("play_request");
     socket.on("paired", (data) => {
-      console.log(`Paired with: ${data.me} & ${data.opponent}`);
-      this.registry.set("firstPlayerID", data.first_player);
-      const secondPlayerID = data.me === data.first_player ? data.opponent : data.first_player;
-      this.registry.set("secondPlayerID", secondPlayerID);
-      socket.emit("message", { text: "We are now paired! Let's play!" });
-      if (data.me !== data.opponent) {
-        this.time.delayedCall(3000, () => {
-          this.scene.stop("Matching");
-          this.scene.launch("MatchingFound");
+      console.log(`Paired with: ${data.player1} & ${data.player2}`);
 
-        });
-      }
+      this.registry.set("firstPlayerID", data.first_player);
+      this.registry.set("player1ID", data.player1);
+      this.registry.set("player2ID", data.player2);
+
+      socket.emit("message", { text: "We are now paired! Let's play!" });
+      this.time.delayedCall(3000, () => {
+        this.scene.stop("Matching");
+        this.scene.launch("MatchingFound");
+      });
     });
   },
   update: function () {},

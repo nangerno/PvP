@@ -1,3 +1,5 @@
+import socket from "../socket";
+
 const GridLocked = {
   key: "GridLocked",
   preload: function () {
@@ -18,19 +20,22 @@ const GridLocked = {
       console.log("completed playing video")
     }, this)
 
-    let whichScene = null;
-    if(this.registry.get("isRedLocked")) whichScene = "VICTORY";
-    if(this.registry.get("isBlueLocked")) whichScene = "DEFEAT";
-    this.add
-      .text(200, 360, whichScene, {
+    this.registry.get("detectColor").color === "red" ? "isRedLocked" : "isBlueLocked";
+    
+    console.log(">>>???????", socket.id);
+
+    this.registry.set("isRedLocked", false);
+    this.registry.set("isBlueLocked", false);
+
+    this.add.text(200, 360, this.registry.get("isRedLocked")?"VICTORY":"DEFEAT", {
         fontSize: "bold 48px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
         
-      })
-      .setOrigin(0.5, 0.5)
-      .setShadow(2, 2, "#23CD75", 10);
+    })
+    .setOrigin(0.5, 0.5)
+    .setShadow(2, 2, "#23CD75", 10);
     this.add
       .text(200, 400, "By Gridlock", {
         fontSize: "bold 24px",
@@ -79,10 +84,6 @@ const GridLocked = {
     nextMatchButton.on("pointerdown", () => {
       this.scene.stop(`Round${this.registry.get('currentRound')}`)
       this.scene.start("Matching");
-    });
-    this.time.delayedCall(2000, () => {
-      // this.scene.stop("Matching");
-      // this.scene.start("MatchingFound");
     });
   },
   update: function () {},
