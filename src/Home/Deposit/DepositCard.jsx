@@ -50,7 +50,11 @@ const DepositCard = {
         align: "center",
       });
       const copyIcon = this.add.image(285, 185, "copyIcon").setVisible(false);
-  
+      copyIcon.setInteractive();
+      copyIcon.on("pointerdown", async () => {
+        await navigator.clipboard.writeText(this.registry.get("userID"));
+      });
+      
       // Deposit Card
       this.add.image(200, 400, "depositCardBg");
       this.add.image(70, 260, "depositCardLogo");
@@ -126,6 +130,7 @@ const DepositCard = {
               console.log('Connected with Public Key:', publicKey);
               const hashedAddress = CryptoJS.SHA256(publicKey).toString().substring(0, 9);
               console.log("User ID:", hashedAddress);
+              this.registry.set("userID", hashedAddress);
               userID.setText("User ID: " + hashedAddress);
               copyIcon.setVisible(true);
               depositButton.setInteractive();
