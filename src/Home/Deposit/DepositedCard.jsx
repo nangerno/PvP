@@ -74,7 +74,7 @@ const DepositedCard = {
       });
       this.add.image(300, 260, "ArrowClockwise");
       this.add.image(340, 260, "player1");
-
+      
       const placeWagerButton = this.add.image(200, 340, "placeWagerButton");
       placeWagerButton.setInteractive();
       placeWagerButton.on("pointerdown", () => {

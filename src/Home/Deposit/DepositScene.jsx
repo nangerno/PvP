@@ -127,10 +127,6 @@ const DepositScene = {
       });
       menuContainer.add(icon);
     }
-
-
-
-
   },
 };
 

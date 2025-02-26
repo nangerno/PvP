@@ -1,3 +1,5 @@
+import * as CryptoJS from 'crypto-js';
+
 const DepositCard = {
     key: "DepositCard",
     preload: function () {
@@ -28,11 +30,12 @@ const DepositCard = {
         "ArrowClockwise",
         "blueButtonBg",
         "whiteButtonBg",
+        "ConnectWalletBtn"
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
-       
+      this.registry.set("userID", " N / A ");
       this.add.image(130, 170, "depositLogo");
       this.add.text(160, 150, "GRIDLOCK", {
         fontSize: "24px",
@@ -40,33 +43,32 @@ const DepositCard = {
         color: "#ffffff",
         align: "center",
       });
-      this.add.text(160, 180, "User ID: 123456789", {
+      const userID = this.add.text(160, 180, `User ID: ${this.registry.get("userID")}`, {
         fontSize: "13px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
-      this.add.image(285, 185, "copyIcon");
+      const copyIcon = this.add.image(285, 185, "copyIcon").setVisible(false);
   
       // Deposit Card
-  
       this.add.image(200, 400, "depositCardBg");
-      this.add.image(70, 300, "depositCardLogo");
-      this.add.text(110, 280, "Mark", {
+      this.add.image(70, 260, "depositCardLogo");
+      this.add.text(110, 240, "Mark", {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
-      this.add.text(110, 300, "0 TLY", {
+      this.add.text(110, 260, "0 TLY", {
         fontSize: "22px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       });
-      this.add.image(300, 300, "ArrowClockwise");
-      this.add.image(340, 300, "player1");
-      this.add.image(200, 420, "depositTabs");
+      this.add.image(300, 260, "ArrowClockwise");
+      this.add.image(340, 260, "player1");
+      this.add.image(200, 380, "depositTabs");
       
       let TLY = true;
       const updateTextAndButtons = () => {
@@ -80,21 +82,21 @@ const DepositCard = {
         TLYLPButton.setColor(!TLY ? "#ffffff" : "rgba(255,255,255,0.5)");
       }
   
-      const messageText = this.add.text(50, 350, "", {
+      const messageText = this.add.text(50, 320, "", {
         fontSize: "12px",
         fontFamily: "Space Grotesk",
         color: "#DA5E5E",
         align: "center",
       });
   
-      const TLYButton = this.add.text(160, 410, "TLY", {
+      const TLYButton = this.add.text(160, 370, "TLY", {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         align: "center",
-      });
+      })
       TLYButton.setInteractive();
   
-      const TLYLPButton = this.add.text(200, 410, "TLY LP", {
+      const TLYLPButton = this.add.text(198, 370, "TLY LP", {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         align: "center",
@@ -112,12 +114,39 @@ const DepositCard = {
   
       updateTextAndButtons();
 
-      const depositButton = this.add.image(200, 490, "depositButton");
-      depositButton.setInteractive();
-      depositButton.on("pointerdown", () => {
-        this.scene.stop("DepositCard");
-        this.scene.start("DepositQR");
+      const connectWalletBtn = this.add.image(200, 450, "ConnectWalletBtn");
+      connectWalletBtn.setInteractive();
+      connectWalletBtn.on("pointerdown", async () => {
+        if (typeof window !== 'undefined' && "solana" in window) {
+          const solWindow = window;
+          if (solWindow?.solana?.isPhantom) {
+            try {
+              const response = await solWindow.solana.connect();
+              const publicKey = response.publicKey.toString();
+              console.log('Connected with Public Key:', publicKey);
+              const hashedAddress = CryptoJS.SHA256(publicKey).toString().substring(0, 9);
+              console.log("User ID:", hashedAddress);
+              userID.setText("User ID: " + hashedAddress);
+              copyIcon.setVisible(true);
+              depositButton.setInteractive();
+              depositButton.setAlpha(1);
+              depositButton.on("pointerdown", () => {
+                this.scene.stop("DepositCard");
+                this.scene.start("DepositQR");
+              });
+            } catch (error) {
+              console.error("Error connecting to Phantom wallet:", error);
+            }
+          } else {
+            console.log("Phantom wallet not detected.");
+          }
+        } else {
+          console.log("Solana object not found in window.");
+        }
       });
+      
+      const depositButton = this.add.image(200, 515, "depositButton");
+      depositButton.setAlpha(0.5);
       
     },
   };

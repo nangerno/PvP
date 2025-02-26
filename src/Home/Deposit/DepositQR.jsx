@@ -26,8 +26,18 @@ const DepositQR = {
         align: "center",
       }).setOrigin(0.5, 0.5);
       downloadQRButton.setInteractive();
-      downloadQRButton.on("pointerdown", () => {
-        
+      downloadQRButton.on("pointerdown", async () => {
+        const response = await fetch("depositQR.png", {
+          mode: 'cors',
+        });
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "image.png";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
       });
       const copyAddressButton = this.add.image(280, 540, "whiteButtonBg");
       this.add.text(280, 540, "Copy address", {
