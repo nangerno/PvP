@@ -711,10 +711,8 @@ const Round5 = {
         const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
         totalClicked++;
 
-        let currentScore = this.registry.get("playerBlueScore");
-        this.registry.set("playerBlueScore", currentScore + this.registry.get("gridValue")[botChoice]);
+        this.registry.set("playerBlueScore", this.registry.get("playerBlueScore") + this.registry.get("gridValue")[botChoice]);
         player1Score.setText(this.registry.get("playerBlueScore") + " points");
-
         this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
         currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
 
@@ -738,6 +736,12 @@ const Round5 = {
           caretArrow.setTexture("caretright");
           Bg.setTexture("battleredbg");
         }
+        else if (currentPlayer === "red" && totalClicked === clickLimit) {
+          turnText.setText(`You gained ${this.registry.get("gridValue")[botChoice]} points`);
+        }
+        else if (currentPlayer === "blue" && totalClicked === clickLimit) {
+          turnText.setText(`You gained ${this.registry.get("gridValue")[botChoice]} points`);
+        }
 
         updateTiles();
 
@@ -747,7 +751,7 @@ const Round5 = {
             botPlay();
           });
         }
-        if (this.game.config.firstPlayer == 'red') {
+        if (this.game.config.firstPlayer !== 'red') {
           tilesGroup.children.iterate((tile) => {
             tile.disableInteractive();
           });
@@ -1066,6 +1070,28 @@ const Round5 = {
       let tempPlayer = "";
 
       const updateTiles = () => {
+        const allRevealedPos = [
+          ...this.registry.get("playerRedClickedPos"),
+          ...this.registry.get("playerBlueClickedPos"),
+        ];
+        const isRedLocked = isLockedFunc(
+          this.registry.get("playerRedClickedPos").slice(-1),
+          allRevealedPos
+        );
+        const isBlueLocked = isLockedFunc(
+          this.registry.get("playerBlueClickedPos").slice(-1),
+          allRevealedPos
+        );
+
+        if (isRedLocked || isBlueLocked) {
+          if (isRedLocked) this.registry.set("isRedLocked", true);
+          if (isBlueLocked) this.registry.set("isBlueLocked", true);
+          this.time.delayedCall(2000, () => {
+            stateText.setText("Ending...");
+            this.registry.set("currentRound", 5);
+            this.scene.launch("GridLocked");
+          });
+        }
         let tileIndex = 0;
         for (let row = 0; row < gridSize; row++) {
           for (let col = 0; col < gridSize; col++) {
@@ -1853,30 +1879,6 @@ const Round5 = {
           if (currentPlayer === "red" && !botClicked && isRedBot) {
             whichPlayer = "none";
             this.time.delayedCall(2000, botPlay);
-          }
-
-
-          const allRevealedPos = [
-            ...this.registry.get("playerRedClickedPos"),
-            ...this.registry.get("playerBlueClickedPos"),
-          ];
-          const isRedLocked = isLockedFunc(
-            this.registry.get("playerRedClickedPos").slice(-1),
-            allRevealedPos
-          );
-          const isBlueLocked = isLockedFunc(
-            this.registry.get("playerBlueClickedPos").slice(-1),
-            allRevealedPos
-          );
-
-          if (isRedLocked || isBlueLocked) {
-            if (isRedLocked) this.registry.set("isRedLocked", true);
-            if (isBlueLocked) this.registry.set("isBlueLocked", true);
-            this.time.delayedCall(2000, () => {
-              stateText.setText("Ending...");
-              this.registry.set("currentRound", 5);
-              this.scene.launch("GridLocked");
-            });
           }
 
           socket.emit("clicked_tile", {

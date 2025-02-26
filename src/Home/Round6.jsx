@@ -642,10 +642,8 @@ const Round6 = {
       const botChoice = Phaser.Utils.Array.GetRandom(availableTiles);
       totalClicked++;
 
-      let currentScore = this.registry.get("playerBlueScore");
-      this.registry.set("playerBlueScore", currentScore + this.registry.get("gridValue")[botChoice]);
+      this.registry.set("playerBlueScore", this.registry.get("playerBlueScore") + this.registry.get("gridValue")[botChoice]);
       player1Score.setText(this.registry.get("playerBlueScore") + " points");
-
       this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
       currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
 
@@ -669,6 +667,12 @@ const Round6 = {
         caretArrow.setTexture("caretright");
         Bg.setTexture("battleredbg");
       }
+      else if (currentPlayer === "red" && totalClicked === clickLimit) {
+        turnText.setText(`You gained ${this.registry.get("gridValue")[botChoice]} points`);
+      }
+      else if (currentPlayer === "blue" && totalClicked === clickLimit) {
+        turnText.setText(`You gained ${this.registry.get("gridValue")[botChoice]} points`);
+      }
 
       updateTiles();
 
@@ -678,7 +682,7 @@ const Round6 = {
           botPlay();
         });
       }
-      if (this.game.config.firstPlayer == 'red') {
+      if (this.game.config.firstPlayer !== 'red') {
         tilesGroup.children.iterate((tile) => {
           tile.disableInteractive();
         });

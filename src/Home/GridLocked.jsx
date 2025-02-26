@@ -31,8 +31,8 @@ const GridLocked = {
     }
 
     if(this.registry.get("isRedBot")) {
-      this.registry.get("isRedLocked")?"DEFEAT":"VICTORY";
-      this.registry.get("isBlueLocked")?"VICTORY":"DEFEAT";
+      this.registry.get("isRedLocked")?"VICTORY":"DEFEAT";
+      this.registry.get("isBlueLocked")?"DEFEAT":"VICTORY";
     }
 
     this.registry.set("isRedLocked", false);
