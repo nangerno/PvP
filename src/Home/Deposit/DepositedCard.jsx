@@ -48,7 +48,7 @@ const DepositedCard = {
         color: "#ffffff",
         align: "center",
       });
-      this.add.text(160, 180, "User ID: 123456789", {
+      this.add.text(160, 180, `User ID: ${this.registry.get("userID")}`, {
         fontSize: "13px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -60,7 +60,7 @@ const DepositedCard = {
   
       this.add.image(200, 400, "depositedCardBg");
       this.add.image(70, 260, "depositCardLogo");
-      this.add.text(110, 240, "Mark", {
+      this.add.text(110, 240, this.registry.get("userName"), {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

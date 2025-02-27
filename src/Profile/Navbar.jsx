@@ -89,7 +89,7 @@ const Navbar = {
       .setOrigin(0.5, 0.5);
     this.add.image(270, 90, "editIcon");
     this.add
-      .text(200, 110, "User ID: 123456789", {
+      .text(200, 110, `User ID: ${this.registry.get("userID")}`, {
         fontSize: "15px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",

@@ -1943,6 +1943,14 @@ const Round6 = {
         tilesGroup.children.iterate((tile) => {
           tile.disableInteractive();
         });
+
+        socket.emit("gameResult", {
+          winner: this.registry.get("player1ID"),
+          opponent: this.registry.get("player2ID"),
+          waggerAmount: 1000000,
+          winnerType: "gridLocked",
+        });
+        
         this.time.delayedCall(2000, () => {
           stateText.setText("Ending...");
           this.registry.set("currentRound", 6);

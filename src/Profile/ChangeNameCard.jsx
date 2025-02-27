@@ -1,3 +1,5 @@
+import InputText from 'phaser3-rex-plugins/plugins/inputtext.js';
+
 const ChangeNameCard = {
     key: "ChangeNameCard",
     preload: function () {
@@ -56,10 +58,12 @@ const ChangeNameCard = {
         "depositFailedCardBg",
         "changeNameCardBg",
         "depositButton",
+        "CommonButton"
       ];
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
+        this.registry.set("userName", this.registry.get("userName"));
         this.add.image(200, 400, "changeNameCardBg");
         this.add
         .text(200, 310, "Change Username", {
@@ -69,13 +73,39 @@ const ChangeNameCard = {
         })
         .setOrigin(0.5, 0.5);
         this.add
-        .text(200, 330, "Current Username: Mark", {
+        .text(200, 340, `Current Username: ${this.registry.get("userName")}`, {
+          fontSize: "15px",
+          fontFamily: "Space Grotesk",
+          align: "center",
+        }).setOrigin(0.5, 0.5);
+        var config = {
+          type: 'text',
+          placeholder: 'Enter New Username',
+          fontSize: '18px',
+          fontFamily: "Space Grotesk",
+          color: '#fff',
+          backgroundColor: 'rgba(18, 187, 203, 0.5)'
+        };
+        let newName = null;
+        var inputText = new InputText(this, 200, 390, 300, 50, config);
+        this.add.existing(inputText);
+        inputText.on('textchange', function(inputText){
+          newName = inputText.text;
+        });
+
+        const saveBtn = this.add.image(200, 450, "CommonButton");
+        this.add
+        .text(200, 450, "Save", {
           fontSize: "18px",
           fontFamily: "Space Grotesk",
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-        this.add.image(200, 450, "depositButton");
+        saveBtn.setInteractive();
+        saveBtn.on("pointerdown", () => {
+          this.registry.set("userName", newName);
+          this.scene.stop("ChangeNameCard");
+        })
     },
   };
   

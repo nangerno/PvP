@@ -82,8 +82,18 @@ const WalletCard = {
       })
       .setOrigin(0.5, 0.5);
       this.add.image(150, 240, "solIcon");
+      const simplifyAddress = (address, startLength = 4, endLength = 4) => {
+        if (address.length <= startLength + endLength) {
+          return address;
+        }
+        
+        const start = address.slice(0, startLength);
+        const end = address.slice(-endLength);
+        
+        return `${start}...${end}`;
+      }
       this.add
-      .text(210, 240, "dfas .... esfs", {
+      .text(210, 240, simplifyAddress(this.registry.get("walletAddress")), {
         fontSize: "16px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -157,7 +167,7 @@ const WalletCard = {
       withdrawButton.setInteractive();
       withdrawButton.on("pointerdown", () => {
         // this.scene.stop("WalletCard");
-        this.scene.launch("ProfileDepositCard");
+        // this.scene.launch("ProfileDepositCard");
       })
 
     },

@@ -25,7 +25,6 @@ const TxCard = {
       .setOrigin(0.5, 0.5);
       this.add.image(200, 550, "TxTabs");
       const TxList = ["Deposits", "Withdrawals", "Battles"];
-      const xStart = 85;
       let currentActiveText = null;
       const xCord = [85, 208, 320]
       TxList.forEach((value, index) => {
@@ -39,7 +38,7 @@ const TxCard = {
           .setOrigin(0.5, 0.5);
       
         TxObject.setInteractive();
-      
+        
         TxObject.on('pointerdown', () => {
           if (currentActiveText && currentActiveText !== TxObject) {
             currentActiveText.setShadow(0, 0, null, 0);

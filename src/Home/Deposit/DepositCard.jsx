@@ -1,4 +1,5 @@
 import * as CryptoJS from 'crypto-js';
+import socket from '../../socket';
 
 const DepositCard = {
     key: "DepositCard",
@@ -36,6 +37,9 @@ const DepositCard = {
     },
     create: function () {
       this.registry.set("userID", " N / A ");
+      this.registry.set("walletAddress", "0x000000000000000000000000000000000000000000");
+      this.registry.set("userName", "Mark");
+
       this.add.image(130, 170, "depositLogo");
       this.add.text(160, 150, "GRIDLOCK", {
         fontSize: "24px",
@@ -54,11 +58,11 @@ const DepositCard = {
       copyIcon.on("pointerdown", async () => {
         await navigator.clipboard.writeText(this.registry.get("userID"));
       });
-      
+
       // Deposit Card
       this.add.image(200, 400, "depositCardBg");
       this.add.image(70, 260, "depositCardLogo");
-      this.add.text(110, 240, "Mark", {
+      this.add.text(110, 240, this.registry.get("userName"), {
         fontSize: "18px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -129,8 +133,8 @@ const DepositCard = {
               const publicKey = response.publicKey.toString();
               console.log('Connected with Public Key:', publicKey);
               const hashedAddress = CryptoJS.SHA256(publicKey).toString().substring(0, 9);
-              console.log("User ID:", hashedAddress);
-              this.registry.set("userID", hashedAddress);
+              this.registry.set("userID", hashedAddress); 
+              this.registry.set("walletAddress", publicKey);
               userID.setText("User ID: " + hashedAddress);
               copyIcon.setVisible(true);
               depositButton.setInteractive();
@@ -139,6 +143,11 @@ const DepositCard = {
                 this.scene.stop("DepositCard");
                 this.scene.start("DepositQR");
               });
+
+              socket.emit("join", {
+                userID: hashedAddress
+              })
+
             } catch (error) {
               console.error("Error connecting to Phantom wallet:", error);
             }

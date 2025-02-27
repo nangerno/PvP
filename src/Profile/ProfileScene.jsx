@@ -60,7 +60,7 @@ const ProfileScene = {
 
     this.add.image(200, 40, "editProfile");
     this.add
-      .text(200, 80, "Username: Mark", {
+      .text(200, 80, `Username: ${this.registry.get("userName")}`, {
         fontSize: "15px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
@@ -73,7 +73,7 @@ const ProfileScene = {
       this.scene.launch("ChangeNameCard");
     });
     this.add
-      .text(200, 100, "User ID: 123456789", {
+      .text(200, 100, `User ID: ${this.registry.get("userID")}`, {
         fontSize: "15px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
