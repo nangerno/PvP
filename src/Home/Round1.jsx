@@ -46,6 +46,11 @@ const Round1 = {
       currentPlayer: null,
       currentRound: null
     });
+    this.registry.set("doubled", {
+      currentRound: null,
+      currentPlayer: null,
+      enable: false
+    });
     this.registry.set("originGridValue", this.registry.get("gridValue"));
     this.registry.set("detectColor", {
       socketID: this.registry.get("firstPlayerID"),
@@ -183,29 +188,44 @@ const Round1 = {
     }
 
     let counter = this.registry.get("addTimeEnable") ? 25 : 20;
-
-    const counterText = this.add
-      .text(200, 160, `${counter}`, {
-        fontSize: "32px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        align: "center",
-      })
-      .setOrigin(0.5, 0.5);
-
-    this.time.addEvent({
-      delay: 1000,
-      callback: () => {
-        if (counter > 0) {
-          counter--;
-          counterText.setText(`${counter}`);
-        } else {
-          nonPlay();
-          counter = 21;
-        }
-      },
-      loop: true,
+    let counterText;
+    let lastTime = Date.now();
+    
+    const startCounterTimer = () => {
+      this.counterTimer = this.time.addEvent({
+        delay: 1000,
+        callback: () => {
+          if (counter > 0) {
+            counter--;
+            counterText.setText(`${counter}`);
+          } else {
+            nonPlay();
+            counter = 21;
+          }
+        },
+        loop: true,
+      });
+    };
+    
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        lastTime = Date.now();
+      } else if (document.visibilityState === "visible") {
+        const currentTime = Date.now();
+        const elapsed = Math.floor((currentTime - lastTime) / 1000);
+        counter = Math.max(0, counter - elapsed);
+        counterText.setText(`${counter}`);
+      }
     });
+
+    counterText = this.add.text(200, 160, `${counter}`, {
+      fontSize: "32px",
+      fontFamily: "Space Grotesk",
+      color: "#ffffff",
+      align: "center",
+    }).setOrigin(0.5, 0.5);
+    
+    startCounterTimer.call(this);
 
     const tileSize = 60;
     const gridSize = 4;
@@ -528,6 +548,7 @@ const Round1 = {
       if (this.registry.get("playerBlueClickedPos").length >= 1) {
         totalClicked = 2;
         if (totalClicked == clickLimit) {
+          this.counterTimer.paused = true;
           tilesGroup.children.iterate((tile) => {
             tile.disableInteractive();
           });
@@ -614,7 +635,7 @@ const Round1 = {
       player1Score.setText(this.registry.get("playerBlueScore") + " points");
       this.registry.get(currentPlayer === "red" ? "playerRedClickedPos" : "playerBlueClickedPos").push(botChoice);
       currentPlayer = currentPlayer === "red" ? 'blue' : 'red';
-
+      
       if (currentPlayer === "blue" && totalClicked !== clickLimit) {
         player1Score.setShadow(2, 2, '#23CD75', 10);
         player1Name.setShadow(2, 2, '#23CD75', 10);
@@ -636,9 +657,11 @@ const Round1 = {
         Bg.setTexture("battleredbg");
       }
       else if (currentPlayer === "red" && totalClicked === clickLimit) {
+        this.counterTimer.paused = true;
         turnText.setText(`You gained ${this.registry.get("gridValue")[botChoice]} points`);
       }
       else if (currentPlayer === "blue" && totalClicked === clickLimit) {
+        this.counterTimer.paused = true;
         turnText.setText(`You gained ${this.registry.get("gridValue")[botChoice]} points`);
       }
 
@@ -1319,6 +1342,7 @@ const Round1 = {
             ]);
         }
 
+        let scoreMultiplier = 1;
 
         const currentPlayerKey =
           currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
@@ -1326,7 +1350,7 @@ const Round1 = {
 
         this.registry.set(
           currentPlayerKey,
-          currentPlayerScore + this.registry.get("gridValue")[index]
+          currentPlayerScore + (this.registry.get("gridValue")[index] * scoreMultiplier)
         );
 
         currentPlayer === "red" ? player2Score.setText(this.registry.get("playerRedScore") + " points") : player1Score.setText(this.registry.get("playerBlueScore") + " points");
@@ -1374,9 +1398,13 @@ const Round1 = {
           prevID: socket.id,
           announcerState: announcerState
         });
-
+        
+        
+        
         if (isRedBot) {
           if (totalClicked == clickLimit) {
+            this.counterTimer.paused = true;
+
             tilesGroup.children.iterate((tile) => {
               tile.disableInteractive();
             });
@@ -1497,6 +1525,7 @@ const Round1 = {
       updateTiles();
 
       if (newState.totalClicked == clickLimit) {
+        this.counterTimer.paused = true;
         tilesGroup.children.iterate((tile) => {
           tile.disableInteractive();
         });

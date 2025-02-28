@@ -221,28 +221,44 @@ const Round5 = {
       }
 
       let counter = this.registry.get("addTimeEnable") ? 25 : 20;
-      const counterText = this.add
-        .text(200, 160, `${counter}`, {
-          fontSize: "32px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          align: "center",
-        })
-        .setOrigin(0.5, 0.5);
-
-      this.time.addEvent({
-        delay: 1000,
-        callback: () => {
-          if (counter > 0) {
-            counter--;
-            counterText.setText(`${counter}`);
-          } else {
-            nonPlay();
-            counter = 21;
-          }
-        },
-        loop: true,
+      let counterText;
+      let lastTime = Date.now();
+      
+      const startCounterTimer = () => {
+        this.counterTimer = this.time.addEvent({
+          delay: 1000,
+          callback: () => {
+            if (counter > 0) {
+              counter--;
+              counterText.setText(`${counter}`);
+            } else {
+              nonPlay();
+              counter = 21;
+            }
+          },
+          loop: true,
+        });
+      };
+      
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          lastTime = Date.now();
+        } else if (document.visibilityState === "visible") {
+          const currentTime = Date.now();
+          const elapsed = Math.floor((currentTime - lastTime) / 1000);
+          counter = Math.max(0, counter - elapsed);
+          counterText.setText(`${counter}`);
+        }
       });
+  
+      counterText = this.add.text(200, 160, `${counter}`, {
+        fontSize: "32px",
+        fontFamily: "Space Grotesk",
+        color: "#ffffff",
+        align: "center",
+      }).setOrigin(0.5, 0.5);
+      
+      startCounterTimer.call(this);
 
       const tileSize = 60;
       const gridSize = 4;
@@ -1839,13 +1855,22 @@ const Round5 = {
               ]);
           }
 
-          const currentPlayerKey =
-            currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
+          let scoreMultiplier = 1;
+          if (this.registry.get("doubled").enable && this.registry.get("doubled").currentPlayer === currentPlayer && this.registry.get("doubled").currentRound === this.registry.get("currentRound")) {
+            scoreMultiplier = 2;
+            this.registry.set("doubled", { 
+              currentPlayer: null,
+              currentRound: null,
+              enable: false 
+            });
+          }
+        
+          const currentPlayerKey = currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
           const currentPlayerScore = this.registry.get(currentPlayerKey);
-
+        
           this.registry.set(
             currentPlayerKey,
-            currentPlayerScore + this.registry.get("gridValue")[index]
+            currentPlayerScore + (this.registry.get("gridValue")[index] * scoreMultiplier)
           );
 
           currentPlayer === "red" ? player2Score.setText(this.registry.get("playerRedScore") + " points") : player1Score.setText(this.registry.get("playerBlueScore") + " points");

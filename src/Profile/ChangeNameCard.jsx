@@ -95,7 +95,7 @@ const ChangeNameCard = {
 
         const saveBtn = this.add.image(200, 450, "CommonButton");
         this.add
-        .text(200, 450, "Save", {
+        .text(200, 450, "CONFIRM", {
           fontSize: "18px",
           fontFamily: "Space Grotesk",
           align: "center",
