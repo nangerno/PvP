@@ -36,10 +36,12 @@ const DepositCard = {
       assets.forEach((asset) => this.load.image(asset, `${asset}.png`));
     },
     create: function () {
+      const testing = true;
+      
       this.registry.set("userID", " N / A ");
       this.registry.set("walletAddress", "0x000000000000000000000000000000000000000000");
       this.registry.set("userName", "Mark");
-
+      
       this.add.image(130, 170, "depositLogo");
       this.add.text(160, 150, "GRIDLOCK", {
         fontSize: "24px",
@@ -161,7 +163,15 @@ const DepositCard = {
       
       const depositButton = this.add.image(200, 515, "depositButton");
       depositButton.setAlpha(0.5);
-      
+      depositButton.setInteractive();
+      if(testing) {
+        depositButton.setAlpha(1);
+        depositButton.on("pointerdown", () => {
+          this.scene.stop("DepositCard");
+          this.scene.start("DepositQR");
+        });
+      }
+
     },
   };
   
