@@ -187,6 +187,28 @@ const Round1 = {
       player1Name.setShadow(0, 0, null, 0);
     }
 
+    const poisonedRedBadge = this.add.image(315, 135, "PoisonedBadge").setVisible(false);
+      const poisonedBlueBadge = this.add.image(115, 135, "PoisonedBadge").setVisible(false);
+      if (this.registry.get("poisoned").poisoned && this.registry.get("poisoned").currentRound + 1 >= this.registry.get("currentRound") + 1) {
+        this.registry.get("poisoned").currentPlayer == "red" ? poisonedRedBadge.setVisible(true) : poisonedRedBadge.setVisible(false);
+        this.registry.get("poisoned").currentPlayer == "blue" ? poisonedBlueBadge.setVisible(true) : poisonedBlueBadge.setVisible(false);
+        let currentRedScore = this.registry.get("playerRedScore");
+        let currentBlueScore = this.registry.get("playerBlueScore");
+        if (currentPlayer === "red") {
+          this.registry.set("playerRedScore", currentRedScore - 1);
+        }
+        else {
+          this.registry.set("playerBlueScore", currentBlueScore - 1);
+        }
+      }
+      else {
+        this.registry.set("poisoned", {
+          poisoned: false,
+          currentPlayer: null,
+          currentRound: null
+        });
+      }
+
     let counter = this.registry.get("addTimeEnable") ? 25 : 20;
     let counterText;
     let lastTime = Date.now();
@@ -216,6 +238,7 @@ const Round1 = {
         counter = Math.max(0, counter - elapsed);
         counterText.setText(`${counter}`);
       }
+      this.scene.resume();
     });
 
     counterText = this.add.text(200, 160, `${counter}`, {
@@ -303,8 +326,8 @@ const Round1 = {
 
       for (let i = 0; i < gridSize * gridSize; i++) {
         if (
-          lastPosition === undefined ||
-          (!allClickedPositions.includes(i) && isAdjacent(lastPosition, i))
+          !allClickedPositions.includes(i) &&
+          (lastPosition === undefined || isAdjacent(lastPosition, i))
         ) {
           availableTiles.push(i);
         }
@@ -367,10 +390,12 @@ const Round1 = {
             let currentRedScore = this.registry.get("playerRedScore");
             let currentBlueScore = this.registry.get("playerBlueScore");
             if (currentPlayer === "red") {
-              this.registry.set("playerBlueScore", currentBlueScore - 1);
+              this.registry.set("playerRedScore", currentRedScore - 1);
+              poisonedRedBadge.setVisible(true);
             }
             else {
-              this.registry.set("playerRedScore", currentRedScore - 1);
+              this.registry.set("playerBlueScore", currentBlueScore - 1);
+              poisonedBlueBadge.setVisible(true);
             }
           }
           else if (this.registry.get("mysteryValue").value.type === "HP") {
@@ -474,10 +499,11 @@ const Round1 = {
           let currentRedScore = this.registry.get("playerRedScore");
           let currentBlueScore = this.registry.get("playerBlueScore");
           if (currentPlayer === "red") {
-            this.registry.set("playerBlueScore", currentBlueScore - 1);
-          }
-          else {
             this.registry.set("playerRedScore", currentRedScore - 1);
+            poisonedRedBadge.setVisible(true);
+          } else {
+            this.registry.set("playerBlueScore", currentBlueScore - 1);
+            poisonedBlueBadge.setVisible(true);
           }
         }
       }
@@ -527,10 +553,11 @@ const Round1 = {
           let currentRedScore = this.registry.get("playerRedScore");
           let currentBlueScore = this.registry.get("playerBlueScore");
           if (currentPlayer === "red") {
-            this.registry.set("playerBlueScore", currentBlueScore - 1);
-          }
-          else {
             this.registry.set("playerRedScore", currentRedScore - 1);
+            poisonedRedBadge.setVisible(true);
+          } else {
+            this.registry.set("playerBlueScore", currentBlueScore - 1);
+            poisonedBlueBadge.setVisible(true);
           }
         }
       }
@@ -958,7 +985,6 @@ const Round1 = {
         return;
       }
 
-
       tempPlayer = whichPlayer;
       whichPlayer === "player1" ? "player2" : "player1";
 
@@ -1049,10 +1075,11 @@ const Round1 = {
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
               if (currentPlayer === "red") {
-                this.registry.set("playerBlueScore", currentBlueScore - 1);
-              }
-              else {
                 this.registry.set("playerRedScore", currentRedScore - 1);
+                poisonedRedBadge.setVisible(true);
+              } else {
+                this.registry.set("playerBlueScore", currentBlueScore - 1);
+                poisonedBlueBadge.setVisible(true);
               }
             }
             else if (this.registry.get("mysteryValue").value.type === "HP") {
@@ -1169,28 +1196,29 @@ const Round1 = {
 
           if (this.registry.get("trapValue").type === "NP") {
             anouncerText = `Trap: ${this.registry.get("trapValue").value} points`;
-            anouncerValue = this.registry.get("trapValue").value;
+            anouncerValue = Number(this.registry.get("trapValue").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[index] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
           }
           else if (this.registry.get("trapValue").type === "RGP") {
-            anouncerText = `Random number: ${this.registry.get("trapValue").value} points`;
-            anouncerValue = this.registry.get("trapValue").value;
+            console.log("RGP", this.registry.get("trapValue").value);
+            anouncerText = `Random number: ${Number(this.registry.get("trapValue").value)} points`;
+            anouncerValue = Number(this.registry.get("trapValue").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[index] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
             if (currentPlayer === "red") {
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
-              this.registry.set("playerRedScore", currentRedScore + this.registry.get("mysteryValue").value.value);
-              this.registry.set("playerBlueScore", currentBlueScore - this.registry.get("mysteryValue").value.value);
+              this.registry.set("playerRedScore", currentRedScore + Number(this.registry.get("mysteryValue").value.value));
+              this.registry.set("playerBlueScore", currentBlueScore - Number(this.registry.get("mysteryValue").value.value));
             }
             else {
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
-              this.registry.set("playerRedScore", currentRedScore - this.registry.get("mysteryValue").value.value);
-              this.registry.set("playerBlueScore", currentBlueScore + this.registry.get("mysteryValue").value.value);
+              this.registry.set("playerRedScore", currentRedScore - Number(this.registry.get("mysteryValue").value.value));
+              this.registry.set("playerBlueScore", currentBlueScore + Number(this.registry.get("mysteryValue").value.value));
             }
           }
           else if (this.registry.get("trapValue").type === "X") {
@@ -1206,10 +1234,11 @@ const Round1 = {
             let currentRedScore = this.registry.get("playerRedScore");
             let currentBlueScore = this.registry.get("playerBlueScore");
             if (currentPlayer === "red") {
-              this.registry.set("playerBlueScore", currentBlueScore - 1);
-            }
-            else {
               this.registry.set("playerRedScore", currentRedScore - 1);
+              poisonedRedBadge.setVisible(true);
+            } else {
+              this.registry.set("playerBlueScore", currentBlueScore - 1);
+              poisonedBlueBadge.setVisible(true);
             }
           }
           this.add
@@ -1247,14 +1276,14 @@ const Round1 = {
 
           if (this.registry.get("trapValue2").type === "NP") {
             anouncerText = `Trap: ${this.registry.get("trapValue2").value} points`;
-            anouncerValue = this.registry.get("trapValue2").value;
+            anouncerValue = Number(this.registry.get("trapValue2").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[index] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
           }
           else if (this.registry.get("trapValue2").type === "RGP") {
             anouncerText = `Random number: ${this.registry.get("trapValue2").value} points`;
-            anouncerValue = this.registry.get("trapValue2").value;
+            anouncerValue = Number(this.registry.get("trapValue2").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[index] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
@@ -1284,10 +1313,11 @@ const Round1 = {
             let currentRedScore = this.registry.get("playerRedScore");
             let currentBlueScore = this.registry.get("playerBlueScore");
             if (currentPlayer === "red") {
-              this.registry.set("playerBlueScore", currentBlueScore - 1);
-            }
-            else {
               this.registry.set("playerRedScore", currentRedScore - 1);
+              poisonedRedBadge.setVisible(true);
+            } else {
+              this.registry.set("playerBlueScore", currentBlueScore - 1);
+              poisonedBlueBadge.setVisible(true);
             }
           }
 
