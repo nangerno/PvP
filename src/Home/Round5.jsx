@@ -223,7 +223,7 @@ const Round5 = {
       let counter = this.registry.get("addTimeEnable") ? 25 : 20;
       let counterText;
       let lastTime = Date.now();
-      
+
       const startCounterTimer = () => {
         this.counterTimer = this.time.addEvent({
           delay: 1000,
@@ -239,7 +239,7 @@ const Round5 = {
           loop: true,
         });
       };
-      
+
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "hidden") {
           lastTime = Date.now();
@@ -250,14 +250,14 @@ const Round5 = {
           counterText.setText(`${counter}`);
         }
       });
-  
+
       counterText = this.add.text(200, 160, `${counter}`, {
         fontSize: "32px",
         fontFamily: "Space Grotesk",
         color: "#ffffff",
         align: "center",
       }).setOrigin(0.5, 0.5);
-      
+
       startCounterTimer.call(this);
 
       const tileSize = 60;
@@ -303,10 +303,10 @@ const Round5 = {
       let botClicked = false;
       // PvP mode
       let whichPlayer = "none";
-      if (this.registry.get("firstPlayerID")===this.registry.get("player1ID")) {
+      if (this.registry.get("firstPlayerID") === this.registry.get("player1ID")) {
         whichPlayer = "player1";
-      } else if (this.registry.get("firstPlayerID")===this.registry.get("player2ID")) {
-          whichPlayer = "player2";
+      } else if (this.registry.get("firstPlayerID") === this.registry.get("player2ID")) {
+        whichPlayer = "player2";
       }
       // Vs Bot mode
       let isBotInteractionAllowed = false;
@@ -372,14 +372,14 @@ const Round5 = {
           if (typeof this.registry.get("mysteryValue").value === "object" && this.registry.get("mysteryValue").value !== null) {
             if (this.registry.get("mysteryValue").value.type === "NP") {
               anouncerText = `Trap: ${this.registry.get("mysteryValue").value.value} points`;
-              anouncerValue = this.registry.get("mysteryValue").value.value;
+              anouncerValue = Number(this.registry.get("mysteryValue").value.value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[botChoice] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
             }
             else if (this.registry.get("mysteryValue").value.type === "RGP") {
               anouncerText = `Lose ${this.registry.get("mysteryValue").value.value} points to opponent`;
-              anouncerValue = this.registry.get("mysteryValue").value.value;
+              anouncerValue = Number(this.registry.get("mysteryValue").value.value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[botChoice] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
@@ -415,7 +415,7 @@ const Round5 = {
             }
             else if (this.registry.get("mysteryValue").value.type === "HP") {
               anouncerText = `High Points: ${this.registry.get("mysteryValue").value.value} points`;
-              anouncerValue = this.registry.get("mysteryValue").value.value;
+              anouncerValue = Number(this.registry.get("mysteryValue").value.value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[botChoice] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
@@ -426,7 +426,7 @@ const Round5 = {
 
             else if (this.registry.get("mysteryValue").value.type === "SP") {
               anouncerText = `Steal points: ${this.registry.get("mysteryValue").value.value} points`;
-              anouncerValue = this.registry.get("mysteryValue").value.value;
+              anouncerValue = Number(this.registry.get("mysteryValue").value.value);
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
               if (currentPlayer === "red") {
@@ -448,14 +448,14 @@ const Round5 = {
           else {
             if (this.registry.get("mysteryValue").type === "NE") {
               anouncerText = "No Effect";
-              anouncerValue = this.registry.get("mysteryValue").value;
+              anouncerValue = Number(this.registry.get("mysteryValue").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[botChoice] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
             }
             else if (this.registry.get("mysteryValue").type === "M") {
               anouncerText = `Mystery: ${this.registry.get("mysteryValue").value} points`;
-              anouncerValue = this.registry.get("mysteryValue").value;
+              anouncerValue = Number(this.registry.get("mysteryValue").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[botChoice] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
@@ -477,14 +477,14 @@ const Round5 = {
 
           if (this.registry.get("trapValue").type === "NP") {
             anouncerText = `Trap: ${this.registry.get("trapValue").value} points`;
-            anouncerValue = this.registry.get("trapValue").value;
+            anouncerValue = Number(this.registry.get("trapValue").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[botChoice] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
           }
           else if (this.registry.get("trapValue").type === "RGP") {
             anouncerText = `Random number: ${this.registry.get("trapValue").value} points`;
-            anouncerValue = this.registry.get("trapValue").value;
+            anouncerValue = Number(this.registry.get("trapValue").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[botChoice] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
@@ -531,14 +531,14 @@ const Round5 = {
 
           if (this.registry.get("trapValue2").type === "NP") {
             anouncerText = `Trap: ${this.registry.get("trapValue2").value} points`;
-            anouncerValue = this.registry.get("trapValue2").value;
+            anouncerValue = Number(this.registry.get("trapValue2").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[botChoice] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
           }
           else if (this.registry.get("trapValue2").type === "RGP") {
             anouncerText = `Random number: ${this.registry.get("trapValue2").value} points`;
-            anouncerValue = this.registry.get("trapValue2").value;
+            anouncerValue = Number(this.registry.get("trapValue2").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[botChoice] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
@@ -584,7 +584,7 @@ const Round5 = {
 
           if (this.registry.get("round2RewardValue").type === "HP") {
             anouncerText = `High Points: ${this.registry.get("round2RewardValue").value} points`;
-            anouncerValue = this.registry.get("round2RewardValue").value;
+            anouncerValue = Number(this.registry.get("round2RewardValue").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[botChoice] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
@@ -595,7 +595,7 @@ const Round5 = {
           }
           else if (this.registry.get("round2RewardValue").type === "SP") {
             anouncerText = `Steal Points: ${this.registry.get("round2RewardValue").value} points`;
-            anouncerValue = this.registry.get("round2RewardValue").value;
+            anouncerValue = Number(this.registry.get("round2RewardValue").value);
             let currentRedScore = this.registry.get("playerRedScore");
             let currentBlueScore = this.registry.get("playerBlueScore");
             if (currentPlayer === "red") {
@@ -623,7 +623,7 @@ const Round5 = {
 
           if (this.registry.get("round5RewardValue").type === "HP") {
             anouncerText = `High Points: ${this.registry.get("round5RewardValue").value} points`;
-            anouncerValue = this.registry.get("round5RewardValue").value;
+            anouncerValue = Number(this.registry.get("round5RewardValue").value);
             let updatedGridValue = [...this.registry.get("gridValue")];
             updatedGridValue[botChoice] = anouncerValue;
             this.registry.set("gridValue", updatedGridValue);
@@ -634,7 +634,7 @@ const Round5 = {
           }
           else if (this.registry.get("round5RewardValue").type === "SP") {
             anouncerText = `Steal Points: ${this.registry.get("round5RewardValue").value} points`;
-            anouncerValue = this.registry.get("round5RewardValue").value;
+            anouncerValue = Number(this.registry.get("round5RewardValue").value);
             let currentRedScore = this.registry.get("playerRedScore");
             let currentBlueScore = this.registry.get("playerBlueScore");
             if (currentPlayer === "red") {
@@ -663,10 +663,6 @@ const Round5 = {
         }
 
         turnText.setText(tempText + "\n" + anouncerText);
-
-
-
-
 
         if (this.registry.get("playerBlueClickedPos").length >= 5) {
           totalClicked = 2;
@@ -747,7 +743,7 @@ const Round5 = {
           whichPlayer = "player1";
         });
       }
-  
+
 
       const nonPlay = () => {
         const availableTiles = getAvailableTiles();
@@ -1082,7 +1078,7 @@ const Round5 = {
 
             tile.setInteractive();
             tilesGroup.add(tile);
-            if (!isRedBot && this.registry.get("firstPlayerID")!==socket.id) {
+            if (!isRedBot && this.registry.get("firstPlayerID") !== socket.id) {
               tile.on(
                 "pointerdown",
                 ((index) => {
@@ -1447,7 +1443,7 @@ const Round5 = {
           let anouncerValue = null;
           let tempText = null;
           tempPlayer = whichPlayer;
-          whichPlayer === "player1" ? "player2":"player1";
+          whichPlayer === "player1" ? "player2" : "player1";
 
           if (index === this.registry.get("mysteryPos")) {
             this.add
@@ -1460,14 +1456,14 @@ const Round5 = {
             if (typeof this.registry.get("mysteryValue").value === "object" && this.registry.get("mysteryValue").value !== null) {
               if (this.registry.get("mysteryValue").value.type === "NP") {
                 anouncerText = `Trap: ${this.registry.get("mysteryValue").value.value} points`;
-                anouncerValue = this.registry.get("mysteryValue").value.value;
+                anouncerValue = Number(this.registry.get("mysteryValue").value.value);
                 let updatedGridValue = [...this.registry.get("gridValue")];
                 updatedGridValue[index] = anouncerValue;
                 this.registry.set("gridValue", updatedGridValue);
               }
               else if (this.registry.get("mysteryValue").value.type === "RGP") {
                 anouncerText = `Lose ${this.registry.get("mysteryValue").value.value} points to opponent`;
-                anouncerValue = this.registry.get("mysteryValue").value.value;
+                anouncerValue = Number(this.registry.get("mysteryValue").value.value);
                 let updatedGridValue = [...this.registry.get("gridValue")];
                 updatedGridValue[index] = anouncerValue;
                 this.registry.set("gridValue", updatedGridValue);
@@ -1503,7 +1499,7 @@ const Round5 = {
               }
               else if (this.registry.get("mysteryValue").value.type === "HP") {
                 anouncerText = `High Points: ${this.registry.get("mysteryValue").value.value} points`;
-                anouncerValue = this.registry.get("mysteryValue").value.value;
+                anouncerValue = Number(this.registry.get("mysteryValue").value.value);
                 let updatedGridValue = [...this.registry.get("gridValue")];
                 updatedGridValue[index] = anouncerValue;
                 this.registry.set("gridValue", updatedGridValue);
@@ -1514,7 +1510,7 @@ const Round5 = {
 
               else if (this.registry.get("mysteryValue").value.type === "SP") {
                 anouncerText = `Steal points: ${this.registry.get("mysteryValue").value.value} points`;
-                anouncerValue = this.registry.get("mysteryValue").value.value;
+                anouncerValue = Number(this.registry.get("mysteryValue").value.value);
                 let currentRedScore = this.registry.get("playerRedScore");
                 let currentBlueScore = this.registry.get("playerBlueScore");
                 if (currentPlayer === "red") {
@@ -1536,14 +1532,14 @@ const Round5 = {
             else {
               if (this.registry.get("mysteryValue").type === "NE") {
                 anouncerText = "No Effect";
-                anouncerValue = this.registry.get("mysteryValue").value;
+                anouncerValue = Number(this.registry.get("mysteryValue").value);
                 let updatedGridValue = [...this.registry.get("gridValue")];
                 updatedGridValue[index] = anouncerValue;
                 this.registry.set("gridValue", updatedGridValue);
               }
               else if (this.registry.get("mysteryValue").type === "M") {
                 anouncerText = `Mystery: ${this.registry.get("mysteryValue").value} points`;
-                anouncerValue = this.registry.get("mysteryValue").value;
+                anouncerValue = Number(this.registry.get("mysteryValue").value);
                 let updatedGridValue = [...this.registry.get("gridValue")];
                 updatedGridValue[index] = anouncerValue;
                 this.registry.set("gridValue", updatedGridValue);
@@ -1614,14 +1610,14 @@ const Round5 = {
 
             if (this.registry.get("trapValue").type === "NP") {
               anouncerText = `Trap: ${this.registry.get("trapValue").value} points`;
-              anouncerValue = this.registry.get("trapValue").value;
+              anouncerValue = Number(this.registry.get("trapValue").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[index] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
             }
             else if (this.registry.get("trapValue").type === "RGP") {
               anouncerText = `Random number: ${this.registry.get("trapValue").value} points`;
-              anouncerValue = this.registry.get("trapValue").value;
+              anouncerValue = Number(this.registry.get("trapValue").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[index] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
@@ -1693,14 +1689,14 @@ const Round5 = {
 
             if (this.registry.get("trapValue2").type === "NP") {
               anouncerText = `Trap: ${this.registry.get("trapValue2").value} points`;
-              anouncerValue = this.registry.get("trapValue2").value;
+              anouncerValue = Number(this.registry.get("trapValue2").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[index] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
             }
             else if (this.registry.get("trapValue2").type === "RGP") {
               anouncerText = `Random number: ${this.registry.get("trapValue2").value} points`;
-              anouncerValue = this.registry.get("trapValue2").value;
+              anouncerValue = Number(this.registry.get("trapValue2").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[index] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
@@ -1770,7 +1766,7 @@ const Round5 = {
 
             if (this.registry.get("round2RewardValue").type === "HP") {
               anouncerText = `High Points: ${this.registry.get("round2RewardValue").value} points`;
-              anouncerValue = this.registry.get("round2RewardValue").value;
+              anouncerValue = Number(this.registry.get("round2RewardValue").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[index] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
@@ -1781,7 +1777,7 @@ const Round5 = {
             }
             else if (this.registry.get("round2RewardValue").type === "SP") {
               anouncerText = `Steal Points: ${this.registry.get("round2RewardValue").value} points`;
-              anouncerValue = this.registry.get("round2RewardValue").value;
+              anouncerValue = Number(this.registry.get("round2RewardValue").value);
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
               if (currentPlayer === "red") {
@@ -1831,7 +1827,7 @@ const Round5 = {
 
             if (this.registry.get("round5RewardValue").type === "HP") {
               anouncerText = `High Points: ${this.registry.get("round5RewardValue").value} points`;
-              anouncerValue = this.registry.get("round5RewardValue").value;
+              anouncerValue = Number(this.registry.get("round5RewardValue").value);
               let updatedGridValue = [...this.registry.get("gridValue")];
               updatedGridValue[index] = anouncerValue;
               this.registry.set("gridValue", updatedGridValue);
@@ -1842,7 +1838,7 @@ const Round5 = {
             }
             else if (this.registry.get("round5RewardValue").type === "SP") {
               anouncerText = `Steal Points: ${this.registry.get("round5RewardValue").value} points`;
-              anouncerValue = this.registry.get("round5RewardValue").value;
+              anouncerValue = Number(this.registry.get("round5RewardValue").value);
               let currentRedScore = this.registry.get("playerRedScore");
               let currentBlueScore = this.registry.get("playerBlueScore");
               if (currentPlayer === "red") {
@@ -1912,16 +1908,16 @@ const Round5 = {
           let scoreMultiplier = 1;
           if (this.registry.get("doubled").enable && this.registry.get("doubled").currentPlayer === currentPlayer && this.registry.get("doubled").currentRound === this.registry.get("currentRound")) {
             scoreMultiplier = 2;
-            this.registry.set("doubled", { 
+            this.registry.set("doubled", {
               currentPlayer: null,
               currentRound: null,
-              enable: false 
+              enable: false
             });
           }
-        
+
           const currentPlayerKey = currentPlayer === "red" ? "playerRedScore" : "playerBlueScore";
           const currentPlayerScore = this.registry.get(currentPlayerKey);
-        
+
           this.registry.set(
             currentPlayerKey,
             currentPlayerScore + (this.registry.get("gridValue")[index] * scoreMultiplier)
@@ -2030,18 +2026,18 @@ const Round5 = {
         whichPlayer = newState.whichPlayer;
 
         let announcerState = newState.announcerState;
-  
-        if(newState.prevID !== socket.id) {
-          announcerState = announcerState.includes("You")?announcerState.replace("You", "Your opponent"):announcerState.replace("Your opponent", "You");
+
+        if (newState.prevID !== socket.id) {
+          announcerState = announcerState.includes("You") ? announcerState.replace("You", "Your opponent") : announcerState.replace("Your opponent", "You");
           turnText.setText(announcerState);
         }
         else if (newState.prevID === socket.id) {
           turnText.setText(announcerState);
         }
-  
-        if(newState.totalClicked !== clickLimit) {
+
+        if (newState.totalClicked !== clickLimit) {
           counter = 21;
-          if(newState.currentPlayer==="red") {
+          if (newState.currentPlayer === "red") {
             Bg.setTexture("battleredbg");
             this.registry.set("playerBlueScore", newState.currentPlayerScore);
             player1Score.setText(newState.currentPlayerScore + " points");
@@ -2065,10 +2061,10 @@ const Round5 = {
           }
         }
         else {
-          newState.currentPlayer==="red"?Bg.setTexture("battlebluebg"):Bg.setTexture("battleredbg");
-          if(newState.currentPlayer==="red") {
+          newState.currentPlayer === "red" ? Bg.setTexture("battlebluebg") : Bg.setTexture("battleredbg");
+          if (newState.currentPlayer === "red") {
             Bg.setTexture("battlebluebg");
-            
+
             this.registry.set("playerBlueScore", newState.currentPlayerScore);
             player1Score.setText(newState.currentPlayerScore + " points");
             caretArrow.setPosition(170, 140);
@@ -2110,7 +2106,7 @@ const Round5 = {
             this.registry.get("playerBlueClickedPos").slice(-1),
             allRevealedPos
           );
-          
+
 
           if (isRedLocked || isBlueLocked) {
             if (isRedLocked) this.registry.set("isRedLocked", true);

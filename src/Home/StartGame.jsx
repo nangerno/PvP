@@ -49,7 +49,7 @@ const StartGame = {
       this.registry.set("isHeads", data.pre_data.isHeads);
       startGame();
     });
-    
+
     const startGame = () => {
       const Bg = this.add.image(200, 400, "battlebg");
       Bg.setDisplaySize(this.cameras.main.width, this.cameras.main.height);
@@ -101,7 +101,7 @@ const StartGame = {
           align: "center",
         })
         .setOrigin(0.5, 0.5);
-        
+
       this.add
         .text(200, 160, 20, {
           fontSize: "32px",
@@ -126,12 +126,12 @@ const StartGame = {
         let mysteryTilePos;
         let gridValue = Array.from({ length: 16 }, () => getRandomPosition(2, 5));
         this.registry.set("gridValue", gridValue);
-        
+
         let trapPos, trapPos2;
         this.registry.set("playerRedClickedPos", []);
         this.registry.set("playerBlueClickedPos", []);
         let isHeads = Math.random() > 0.5;
-        
+
         this.registry.set("isHeads", isHeads);
 
         const getRandomTrapValue = () => {
@@ -302,7 +302,7 @@ const StartGame = {
         });
       };
       throwCoin();
-      this.game.config.firstPlayer = this.registry.get("isHeads")? "blue" : "red";
+      this.game.config.firstPlayer = this.registry.get("isHeads") ? "blue" : "red";
       this.time.delayedCall(3000, () => {
         this.add
           .text(
@@ -374,7 +374,7 @@ const StartGame = {
             }
           )
           .setOrigin(0.5, 0.5);
-          
+
         this.time.delayedCall(4000, () => {
           this.registry.set("playerBlueScore", 0);
           this.registry.set("playerRedScore", 0);
@@ -386,7 +386,7 @@ const StartGame = {
     this.registry.set("isRedLocked", false);
     this.registry.set("isBlueLocked", false);
 
-    if(this.registry.get("isRedBot")) startGame();
+    if (this.registry.get("isRedBot")) startGame();
   }
 };
 
